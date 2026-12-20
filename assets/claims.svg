@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="220" viewBox="0 0 540 220" role="img">
+<title>Share of the reported amount by claim frequency</title>
+<rect width="540" height="220" rx="12" fill="#102B3A"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="27" y="41" fill="#F2F8FB" font-weight="700" text-anchor="start" font-size="25">Reported amount by frequency</text>
+<text x="27" y="89" fill="#FFC48A" font-weight="700" text-anchor="start" font-size="29">72.4% at zero frequency</text>
+<rect x="27" y="112" width="486.00" height="17" fill="#71E2C5"/>
+<rect x="27" y="112" width="351.90" height="17" fill="#FFC48A"/>
+<rect x="27" y="149" width="13.00" height="13" fill="#FFC48A"/>
+<text x="52" y="163" fill="#C2D4DB" font-weight="400" text-anchor="start" font-size="20">Zero claim frequency</text>
+<text x="512" y="163" fill="#FFC48A" font-weight="700" text-anchor="end" font-size="21">$135.99M</text>
+<rect x="27" y="182" width="13.00" height="13" fill="#71E2C5"/>
+<text x="52" y="196" fill="#C2D4DB" font-weight="400" text-anchor="start" font-size="20">Positive claim frequency</text>
+<text x="512" y="196" fill="#71E2C5" font-weight="700" text-anchor="end" font-size="21">$51.82M</text>
+</g></svg>

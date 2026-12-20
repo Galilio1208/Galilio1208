@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="220" viewBox="0 0 540 220" role="img">
+<title>Eight synthetic invoices routed by the approval prototype</title>
+<rect width="540" height="220" rx="12" fill="#102B3A"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="27" y="41" fill="#F2F8FB" font-weight="700" text-anchor="start" font-size="25">Invoice approval rules</text>
+<text x="27" y="76" fill="#C2D4DB" font-weight="400" text-anchor="start" font-size="20">8 simulated cases · initial decisions</text>
+<text x="27" y="130" fill="#71E2C5" font-weight="700" text-anchor="start" font-size="42">2</text>
+<text x="27" y="162" fill="#F2F8FB" font-weight="400" text-anchor="start" font-size="21">Auto-match</text>
+<rect x="27" y="182" width="41.00" height="13" fill="#71E2C5"/>
+<rect x="75" y="182" width="41.00" height="13" fill="#71E2C5"/>
+<text x="195" y="130" fill="#C2D4DB" font-weight="700" text-anchor="start" font-size="42">3</text>
+<text x="195" y="162" fill="#F2F8FB" font-weight="400" text-anchor="start" font-size="21">Review</text>
+<rect x="195" y="182" width="41.00" height="13" fill="#C2D4DB"/>
+<rect x="243" y="182" width="41.00" height="13" fill="#C2D4DB"/>
+<rect x="291" y="182" width="41.00" height="13" fill="#C2D4DB"/>
+<text x="363" y="130" fill="#FFC48A" font-weight="700" text-anchor="start" font-size="42">3</text>
+<text x="363" y="162" fill="#F2F8FB" font-weight="400" text-anchor="start" font-size="21">Block</text>
+<rect x="363" y="182" width="41.00" height="13" fill="#FFC48A"/>
+<rect x="411" y="182" width="41.00" height="13" fill="#FFC48A"/>
+<rect x="459" y="182" width="41.00" height="13" fill="#FFC48A"/>
+</g></svg>

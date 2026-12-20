@@ -8,6 +8,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT / 'docs'
+OWNER = 'https://github.com/Galilio1208/'
 
 
 class Index(HTMLParser):
@@ -23,6 +24,29 @@ class Index(HTMLParser):
             self.ids.add(attrs['id'])
         if tag in ('a', 'img'):
             self.links.add(attrs.get('href', attrs.get('src')))
+
+
+def check_selection(profile, html):
+    """Keep the two public lists in sync, including their reading order."""
+    def repositories(block):
+        # A project title and its chart can both link to the same root.
+        links = re.findall(re.escape(OWNER) + r'([\w.-]+)(?=[")])', block)
+        return list(dict.fromkeys(links))
+
+    selected = profile.split('## Selected work\n', 1)[1].split('\n## ', 1)[0]
+    more = profile.split('## More case studies\n', 1)[1]
+    cards = re.findall(r'<article>(.*?)</article>', html, flags=re.S)
+    rows = html.split('id="list">', 1)[1].split('id="empty"', 1)[0]
+    projects = repositories(selected)
+    other = repositories(more)
+    assert len(cards) == len(projects) == 6
+    assert [repositories(card) for card in cards] == [[name] for name in projects]
+    assert len(other) == rows.count('class="row"') == 8
+    assert repositories(rows) == other
+    assert len(set(projects + other)) == 14
+    charts = re.findall(r'\]\((assets/[^)]+\.svg)\)', selected)
+    assert len(charts) == len(set(charts)) == 6
+    assert all((ROOT / path).is_file() for path in charts)
 
 
 def check():
@@ -50,6 +74,7 @@ def check():
     directory = ROOT / 'projects'
     sources = json.loads((directory / 'sources.json').read_text(encoding='utf-8'))
     profile = (ROOT / 'README.md').read_text(encoding='utf-8')
+    check_selection(profile, html)
     catalog = (directory / 'README.md').read_text(encoding='utf-8')
     assert len({row['repository'] for row in sources.values()}) == 6
     assert sum('sha256' in row for row in sources.values()) == 4
@@ -81,7 +106,8 @@ def check():
     assert len(rows) == 4
     assert [round(row[3]) for row in rows] == [360387, 209939, 153831, 90254]
     assert all(0 <= row[4] <= row[5] for row in rows)
-    print(f'Checked {len(index.links)} homepage targets, eight dashboard links and four order scopes.')
+    print(f'Checked six featured and eight additional projects, {len(index.links)} homepage '
+          'targets, eight dashboard links and four order scopes.')
 
 
 if __name__ == '__main__':
