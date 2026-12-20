@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="220" viewBox="0 0 540 220" role="img">
+<title>Worst modeled loss by dispatch trigger, California ISO</title>
+<rect width="540" height="220" rx="12" fill="#102B3A"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="27" y="41" fill="#F2F8FB" font-weight="700" text-anchor="start" font-size="25">Worst summer loss per MW</text>
+<text x="27" y="76" fill="#C2D4DB" font-weight="400" text-anchor="start" font-size="20">2022–2025 · 12 calls allowed per summer</text>
+<text x="27" y="121" fill="#F2F8FB" font-weight="400" text-anchor="start" font-size="21">Fixed trigger</text>
+<text x="512" y="121" fill="#FFC48A" font-weight="700" text-anchor="end" font-size="22">$9,075</text>
+<rect x="27" y="131" width="486.00" height="13" fill="#324D5A"/>
+<rect x="27" y="131" width="486.00" height="13" fill="#FFC48A"/>
+<text x="27" y="186" fill="#F2F8FB" font-weight="400" text-anchor="start" font-size="21">Paced trigger</text>
+<text x="512" y="186" fill="#71E2C5" font-weight="700" text-anchor="end" font-size="22">$150</text>
+<rect x="27" y="196" width="486.00" height="13" fill="#324D5A"/>
+<rect x="27" y="196" width="8.03" height="13" fill="#71E2C5"/>
+</g></svg>

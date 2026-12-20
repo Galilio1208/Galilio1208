@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="220" viewBox="0 0 540 220" role="img">
+<title>Mean MRI matches after two months across eight historical checks</title>
+<rect width="540" height="220" rx="12" fill="#102B3A"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="27" y="41" fill="#F2F8FB" font-weight="700" text-anchor="start" font-size="25">MRI matches after two months</text>
+<text x="27" y="76" fill="#C2D4DB" font-weight="400" text-anchor="start" font-size="20">8 historical checks · 400 slots each</text>
+<text x="27" y="116" fill="#F2F8FB" font-weight="400" text-anchor="start" font-size="20">Activity</text>
+<rect x="223" y="101" width="197.00" height="14" fill="#324D5A"/>
+<rect x="223" y="101" width="154.34" height="14" fill="#C2D4DB"/>
+<text x="513" y="116" fill="#C2D4DB" font-weight="700" text-anchor="end" font-size="21">313.4</text>
+<text x="27" y="155" fill="#F2F8FB" font-weight="400" text-anchor="start" font-size="20">Screened activity</text>
+<rect x="223" y="140" width="197.00" height="14" fill="#324D5A"/>
+<rect x="223" y="140" width="184.81" height="14" fill="#FFC48A"/>
+<text x="513" y="155" fill="#FFC48A" font-weight="700" text-anchor="end" font-size="21">375.3</text>
+<text x="27" y="194" fill="#F2F8FB" font-weight="400" text-anchor="start" font-size="20">Long waits</text>
+<rect x="223" y="179" width="197.00" height="14" fill="#324D5A"/>
+<rect x="223" y="179" width="188.94" height="14" fill="#71E2C5"/>
+<text x="513" y="194" fill="#71E2C5" font-weight="700" text-anchor="end" font-size="21">383.6</text>
+</g></svg>

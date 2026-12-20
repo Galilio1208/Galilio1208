@@ -2,33 +2,29 @@
 
 **Data & Business Analyst** · [LinkedIn](https://www.linkedin.com/in/saurabh-malik1208/)
 
-I work on decisions about capacity, cost and risk. I use SQL and Python to check the data, compare options against a baseline, and build Power BI, Tableau and Excel tools that let teams test their own assumptions.
+I investigate why business metrics disagree and how those differences affect decisions about pricing, budgets and capacity.
 
-## Two decisions under constraints
+I use **SQL and Python** to reconcile source records and compare scenarios, **Excel** to model costs, and **Power BI, DAX and Tableau** to show how the results change. Each study includes a recommendation and the evidence behind it.
 
-![Modeled results. Prioritising long MRI waits raises potential matches from 284 to 400. Pacing demand response cuts the worst summer loss from $9,075 to $150 per MW.](https://raw.githubusercontent.com/Galilio1208/Galilio1208/main/assets/decisions.svg)
+## Selected work
 
-### [Healthcare · Where should Scotland add MRI appointments?](https://github.com/Galilio1208/Healthcare-Capacity-Planning-Analytics)
+| [Ecommerce · Profitability](https://github.com/Galilio1208/ecommerce-dashboard) | [Public data · India’s 2024 election](https://github.com/Galilio1208/Indian-Election-Result-2024-) |
+| --- | --- |
+| [![Sales weighting explains 0.07 points of a 1.43-point margin gap. The profit and margin fields explain 1.36 points.](assets/margin.svg)](https://github.com/Galilio1208/ecommerce-dashboard) | [![418 of 543 state labels conflict with the state lookup.](assets/seats.svg)](https://github.com/Galilio1208/Indian-Election-Result-2024-) |
+| **Can finance use the dashboard margin?** I traced 7,416 exceptions to three categories. Cardio Equipment alone explains $262,592 of the difference between implied and recorded profit. | **What can a correct national total hide?** I rebuilt the seat register from five tables and reconciled every contested margin. The party totals balanced despite 418 conflicting state labels. |
+| [Excel checks](https://github.com/Galilio1208/ecommerce-dashboard/blob/main/reports/pivot_checks.csv) · [Python audit](https://github.com/Galilio1208/ecommerce-dashboard/blob/main/audit.py) | [SQL queries](https://github.com/Galilio1208/Indian-Election-Result-2024-/blob/main/Indian_election_result.sql) · [State results](https://github.com/Galilio1208/Indian-Election-Result-2024-/blob/main/reports/states.csv) |
+| **[Healthcare · Scottish MRI capacity](https://github.com/Galilio1208/Healthcare-Capacity-Planning-Analytics)** | **[Energy · California peak demand](https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics)** |
+| [![Of 400 extra slots, the three plans averaged 313.4, 375.3 and 383.6 possible matches to long waits after two months.](assets/capacity.svg)](https://github.com/Galilio1208/Healthcare-Capacity-Planning-Analytics) | [![Worst modeled loss per enrolled MW was $9,075 under the fixed rule and $150 with pacing.](assets/dispatch.svg)](https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics) |
+| **Who could use 400 extra appointments?** Screening for long waits raised possible matches from 284 to 400. Weighting by long waits helped in seven of eight checks with a booking delay. | **Is a higher average worth the downside?** A fixed trigger earned $637.50 more per MW per summer on average. Pacing the calls reduced the worst loss in a four-summer replay. |
+| [Power BI model](https://github.com/Galilio1208/Healthcare-Capacity-Planning-Analytics/tree/main/powerbi) · [Historical checks](https://github.com/Galilio1208/Healthcare-Capacity-Planning-Analytics/blob/main/report/replay.csv) | [Tableau workbook](https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics/tree/main/tableau) · [Decision memo](https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics/blob/main/DECISION.md) |
 
-Across 15 providers, allocating 400 extra appointments by long waits could reach **116 more waits of at least 92 days** than allocating by recent activity. Lower the assumed capacity limit from 5% to 2% and both approaches reach 239. I’d confirm staffing before funding more sessions.
+The healthcare and energy studies use public data and illustrative capacity and contract assumptions. Each includes an interactive offline dashboard and an editable Excel model.
 
-[Power BI and DAX](https://github.com/Galilio1208/Healthcare-Capacity-Planning-Analytics/tree/main/powerbi) · [SQL reconciliation](https://github.com/Galilio1208/Healthcare-Capacity-Planning-Analytics/blob/main/sql/monthly.sql) · [Excel cost model](https://github.com/Galilio1208/Healthcare-Capacity-Planning-Analytics/blob/main/MRI.xlsx) · [Planner preview](https://github.com/Galilio1208/Healthcare-Capacity-Planning-Analytics/blob/main/dashboard.png)
+## More analysis by industry
 
-### [Energy · When should a grid operator call for lower demand?](https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics)
-
-I replayed four California summers using archived forecasts. Pacing calls across the season reduced the worst loss, but covering one extra peak took 12 more calls. At $250 per MWh, a fixed trigger earned **$637.50 more per MW per summer** on average. The choice depends on how much downside the operator can absorb.
-
-[Tableau workbook](https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics/tree/main/tableau) · [Python backtest](https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics/blob/main/analysis.py) · [Decision memo](https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics/blob/main/DECISION.md) · [Dashboard preview](https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics/blob/main/dashboard.png)
-
-Both studies use public data from Public Health Scotland and the U.S. Energy Information Administration. Capacity and contract terms are illustrative. Each repository includes an offline dashboard and a verification script.
-
-## Other work
-
-| Project | Question | Tools |
+| Project | Finding | Explore |
 | --- | --- | --- |
-| [Ecommerce profitability](https://github.com/Galilio1208/ecommerce-dashboard) | Why does a 10.86% average margin become 9.43% on total sales? | Excel |
-| [Motor insurance](https://github.com/Galilio1208/Insurance-Risk-Claim-Analysis) | Which claims fields need reconciliation before pricing? | Power BI |
-| [Campaign performance](https://github.com/Galilio1208/Meta-Ad-Analysis) | Does a stronger click-through rate carry through to purchases? | Power BI, DAX |
-| [Grocery retail](https://github.com/Galilio1208/Blinkit-Sales-Analysis-using-Python) | How much of the sales gap comes from assortment size? | Python, pandas |
-| [Aviation safety](https://github.com/Galilio1208/aviation-accident-dashboard) | When does counting records overstate the number of events? | Excel |
-| [India's 2024 election](https://github.com/Galilio1208/Indian-Election-Result-2024-) | Can national totals reconcile while state labels disagree? | SQL Server |
+| [Grocery retail](https://github.com/Galilio1208/Blinkit-Sales-Analysis-using-Python) | The sum of the Sales field was 40% higher in Tier 3 than Tier 1. Matching the same 1,259 products gave all three tiers the same average to two decimals. | [Jupyter notebook](https://github.com/Galilio1208/Blinkit-Sales-Analysis-using-Python/blob/main/Blinkit_Sales_Analysis.ipynb) |
+| [Motor insurance](https://github.com/Galilio1208/Insurance-Risk-Claim-Analysis) | Zero-frequency records carried 72.4% of the displayed amount, raising a question about what the claims fields measure. | [DAX checks](https://github.com/Galilio1208/Insurance-Risk-Claim-Analysis/blob/main/reconcile.dax) |
+| [Digital advertising](https://github.com/Galilio1208/Meta-Ad-Analysis) | At the displayed funnel rates, Instagram would need a 6.7% lower price per thousand impressions to match Facebook’s cost per purchase. | [Funnel analysis](https://github.com/Galilio1208/Meta-Ad-Analysis/blob/main/report/funnel.svg) |
+| [Aviation safety](https://github.com/Galilio1208/aviation-accident-dashboard) | Landing had the most recorded accidents in a historical US sample. Maneuvering had a higher share involving serious or fatal injuries. | [Severity analysis](https://github.com/Galilio1208/aviation-accident-dashboard/blob/main/outputs/phase_review.svg) |
