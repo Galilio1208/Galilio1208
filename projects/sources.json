@@ -1,0 +1,28 @@
+{
+  "credit-risk": {
+    "repository": "credit-risk-stress-testing",
+    "dashboard_commit": "7535ee8bdd46b6827033c5296b32a5b5bbf34368",
+    "sha256": "58c11a080a4ff52571fd7edfb0a06137a37e2c8427f2d72666e86c0a97f058ae"
+  },
+  "saas-revenue": {
+    "repository": "saas-revenue-analytics",
+    "dashboard_commit": "91426a081ca638384b19a6bf3adf64a29a5f6869",
+    "sha256": "1a628949e49ac8cdc278b169cb3d2d14180b0e20ebb9316474688c7941916aa7"
+  },
+  "budget-variance": {
+    "repository": "parcel-budget-variance",
+    "dashboard_commit": "cf4992245a707dc8d90cff4036dd93962a37e3e6",
+    "sha256": "028e84033064f61bd2168ace081e08e3d99d7535a2381de68b6aed71120b1f35"
+  },
+  "customer-retention": {
+    "repository": "customer-retention-analysis",
+    "dashboard_commit": "6e76db0588d481b50c67181d0f6f0b8a38e48743",
+    "sha256": "6bed31568c1a6b01a08d51ea58a34ebbe841740a78754d6d2cc7643ca7c10b8e"
+  },
+  "analytics-warehouse": {
+    "repository": "field-service-warehouse"
+  },
+  "exception-automation": {
+    "repository": "invoice-exception-automation"
+  }
+}

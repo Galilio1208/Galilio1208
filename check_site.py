@@ -1,4 +1,5 @@
 """Check published relative links, dashboard copies and the homepage scope example."""
+from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -44,8 +45,26 @@ def check():
     for path in dashboards:
         assert path.relative_to(SITE).as_posix() in index.links, path.name
         assert '<script' in path.read_text(encoding='utf-8')
-    for app in (ROOT / 'projects').glob('*/dashboard.html'):
-        assert app.read_bytes() == (SITE / 'dashboards' / (app.parent.name + '.html')).read_bytes()
+    # The study repositories run their own tests. Pages serves the four
+    # standalone HTML files from the exact revisions recorded in sources.json.
+    directory = ROOT / 'projects'
+    sources = json.loads((directory / 'sources.json').read_text(encoding='utf-8'))
+    profile = (ROOT / 'README.md').read_text(encoding='utf-8')
+    catalog = (directory / 'README.md').read_text(encoding='utf-8')
+    assert len({row['repository'] for row in sources.values()}) == 6
+    assert sum('sha256' in row for row in sources.values()) == 4
+    for slug, row in sources.items():
+        repo = 'https://github.com/Galilio1208/' + row['repository']
+        assert repo in index.links, repo
+        bookmark = (directory / slug / 'README.md').read_text(encoding='utf-8')
+        for doc in (profile, catalog, bookmark):
+            assert f']({repo})' in doc, repo
+        stale = f'Galilio1208/tree/main/projects/{slug}'
+        assert stale not in profile and stale not in html, stale
+        if 'sha256' in row:
+            assert re.fullmatch('[0-9a-f]{40}', row['dashboard_commit'])
+            data = (SITE / 'dashboards' / f'{slug}.html').read_bytes()
+            assert sha256(data).hexdigest() == row['sha256'], slug
     for readme in ROOT.rglob('README.md'):
         if '.venv' in readme.parts:
             continue

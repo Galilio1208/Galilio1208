@@ -32,14 +32,14 @@ Each case includes a business brief with decision owners, a process map, KPI def
 
 | Question | Study | Method |
 | --- | --- | --- |
-| Can a lender cover rising defaults? | [Credit loss stress test](https://github.com/Galilio1208/Galilio1208/tree/main/projects/credit-risk) | Out-of-time validation, scikit-learn and SQL |
-| How much growth comes from existing customers? | [SaaS revenue retention](https://github.com/Galilio1208/Galilio1208/tree/main/projects/saas-revenue) | dbt, DuckDB and cohort analysis |
-| Can better pricing close a profit gap? | [Parcel delivery budget](https://github.com/Galilio1208/Galilio1208/tree/main/projects/budget-variance) | Excel, Power Query and variance analysis |
-| Would a retention offer pay for itself? | [Customer lapse and value](https://github.com/Galilio1208/Galilio1208/tree/main/projects/customer-retention) | SQL, Python and bootstrap intervals |
-| Could a second shift cover its cost? | [Field service warehouse](https://github.com/Galilio1208/Galilio1208/tree/main/projects/analytics-warehouse) | PostgreSQL, Docker and Airflow |
-| Which invoices require a second approver? | [Invoice exceptions](https://github.com/Galilio1208/Galilio1208/tree/main/projects/exception-automation) | Python API, SQLite and a Power Automate connector template |
+| Can a lender cover rising defaults? | [Credit loss stress test](https://github.com/Galilio1208/credit-risk-stress-testing) | Out-of-time validation, scikit-learn and SQL |
+| How much growth comes from existing customers? | [SaaS revenue retention](https://github.com/Galilio1208/saas-revenue-analytics) | dbt, DuckDB and cohort analysis |
+| Can better pricing close a profit gap? | [Parcel delivery budget](https://github.com/Galilio1208/parcel-budget-variance) | Excel, Power Query and variance analysis |
+| Would a retention offer pay for itself? | [Customer lapse and value](https://github.com/Galilio1208/customer-retention-analysis) | SQL, Python and bootstrap intervals |
+| Could a second shift cover its cost? | [Field service warehouse](https://github.com/Galilio1208/field-service-warehouse) | PostgreSQL, Docker and Airflow |
+| Which invoices require a second approver? | [Invoice exceptions](https://github.com/Galilio1208/invoice-exception-automation) | Python API, SQLite and a Power Automate connector template |
 
-The customer study uses UCI Online Retail. The other five studies in this section use simulated records. [Review the inputs and methods](https://github.com/Galilio1208/Galilio1208/tree/main/projects/) · [Check the latest test runs](https://github.com/Galilio1208/Galilio1208/actions/workflows/projects.yml)
+The customer study uses UCI Online Retail. The other five studies in this section use simulated records. [View the six repositories and their checks](https://github.com/Galilio1208/Galilio1208/tree/main/projects)
 
 ## More analysis by industry
 
