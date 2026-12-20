@@ -30,7 +30,9 @@ def check():
     index.feed(html)
     for url in index.links:
         link = urlsplit(url)
-        if link.scheme:
+        if link.scheme == 'mailto':
+            assert url == 'mailto:saurabhmalik1208@gmail.com', url
+        elif link.scheme:
             assert link.scheme == 'https', url
         elif link.path:
             assert (SITE / link.path).is_file(), url
@@ -51,7 +53,10 @@ def check():
             if path:
                 assert (SITE / path).is_file(), path
 
-    assert (SITE / 'saurabh-malik.pdf').read_bytes().startswith(b'%PDF-')
+    for pdf in ['saurabh-malik.pdf', 'saurabh-malik-resume.pdf']:
+        assert pdf in index.links and (SITE / pdf).read_bytes().startswith(b'%PDF-')
+    for target in ['mailto:saurabhmalik1208@gmail.com', 'saurabh-malik-resume.pdf']:
+        assert target in index.links and target in (ROOT / 'README.md').read_text(encoding='utf-8')
     assert (SITE / 'preview.png').read_bytes().startswith(b'\x89PNG')
     rows = json.loads(re.search(r'const measures=(.+?);', html).group(1))
     assert len(rows) == 4

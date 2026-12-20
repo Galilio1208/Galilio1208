@@ -1,8 +1,10 @@
 [![Saurabh Malik · Data and Business Analyst. California ISO daily peaks from July to September 2022.](assets/banner.svg)](https://galilio1208.github.io/Galilio1208/)
 
-**[Explore the portfolio](https://galilio1208.github.io/Galilio1208/)** · [Eight interactive dashboards](https://galilio1208.github.io/Galilio1208/#dashboards) · [One-page brief (PDF)](https://galilio1208.github.io/Galilio1208/saurabh-malik.pdf) · [LinkedIn](https://www.linkedin.com/in/saurabh-malik1208/)
+**[Explore the portfolio](https://galilio1208.github.io/Galilio1208/)** · [Eight interactive dashboards](https://galilio1208.github.io/Galilio1208/#dashboards) · [Résumé (PDF)](https://galilio1208.github.io/Galilio1208/saurabh-malik-resume.pdf) · [Email](mailto:saurabhmalik1208@gmail.com) · [LinkedIn](https://www.linkedin.com/in/saurabh-malik1208/)
 
-I investigate why business metrics disagree and how those differences affect pricing, budgets and capacity. My work starts with a decision, follows the numbers back to source records and ends with a recommendation someone can test.
+I’m Saurabh, a data analyst with **3+ years of experience** in business intelligence, data quality and reporting automation. At Emonics, I use SQL and Power Query to count each candidate once per opening, so repeat submissions don’t inflate the hiring pipeline. At Infosys, I cut SQL query time from **12 seconds to 4** by reviewing execution plans and tuning indexes.
+
+My independent projects explore how decisions change when you check the numbers behind a dashboard.
 
 ## Selected work
 
@@ -48,4 +50,4 @@ The customer study uses UCI Online Retail. The other five studies in this sectio
 | [Digital advertising](https://github.com/Galilio1208/Meta-Ad-Analysis) | At the displayed funnel rates, Instagram would need a 6.7% lower price per thousand impressions to match Facebook’s cost per purchase. | [Funnel analysis](https://github.com/Galilio1208/Meta-Ad-Analysis/blob/main/report/funnel.svg) |
 | [Aviation safety](https://github.com/Galilio1208/aviation-accident-dashboard) | Landing had the most recorded accidents in a historical US sample. Maneuvering had a higher share involving serious or fatal injuries. | [Severity analysis](https://github.com/Galilio1208/aviation-accident-dashboard/blob/main/outputs/phase_review.svg) |
 
-[Connect on LinkedIn](https://www.linkedin.com/in/saurabh-malik1208/) · [Browse all 14 case studies](https://galilio1208.github.io/Galilio1208/)
+[Email me at saurabhmalik1208@gmail.com](mailto:saurabhmalik1208@gmail.com) · [Connect on LinkedIn](https://www.linkedin.com/in/saurabh-malik1208/) · [Download the portfolio brief](https://galilio1208.github.io/Galilio1208/saurabh-malik.pdf)

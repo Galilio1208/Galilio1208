@@ -107,6 +107,11 @@ footer a:last-child{margin-right:0}
 @media(max-width:980px){.wrap{padding:0 30px}.hero{gap:4%;padding:54px 0}.panel{padding:25px 22px}.panel h2{font-size:28px}.tiles{grid-template-columns:1fr 1fr}.actions{gap:15px}.intro{font-size:17px}article{padding:24px}h1{font-size:58px}.cta{padding:12px 15px}}
 @media(max-width:760px){.wrap{padding:0 21px}nav{height:auto;padding:21px 0 14px;flex-wrap:wrap;gap:15px}.links{width:100%;gap:0;justify-content:space-between;font-size:14px}.brand{font-size:19px}.brand svg{width:30px}.hero,.about,.featured{grid-template-columns:1fr;gap:32px}.hero{padding:43px 0}.intro{max-width:550px}h1{margin:18px 0 19px;font-size:clamp(49px,11vw,67px)}.actions{margin-top:22px;font-size:14px}.panel{padding:24px 21px}.tally b{font-size:23px}.featured{gap:16px}.band,#dashboards,#library{padding:42px 0}.sectionhead{align-items:start;flex-direction:column;gap:14px;margin-bottom:22px}.sectionhead p{max-width:none}article h3{font-size:29px;margin:17px 0 13px}article{padding:23px 20px}.tile{padding:16px}.tile .num{font-size:32px}.row{flex-direction:column;gap:10px;align-items:start}.row strong{width:100%}.about{gap:24px}.about p{font-size:16px}.tag{font-size:11px}.paneltop a{font-size:12px}.search{width:100%}.search input{flex:1;min-width:160px}footer{font-size:14px}}
 @media(max-width:520px){.tiles{grid-template-columns:1fr;gap:10px}.tile{min-height:0;padding:17px 19px;display:grid;grid-template-columns:1.1fr 1fr;gap:4px;align-items:center}.tile .tag{grid-column:1/3}.tile .num{font-size:29px;grid-column:1;grid-row:2;margin:3px 0}.tile small{grid-row:3;grid-column:1/3}.tile strong{grid-column:2;grid-row:2;margin:0;font-size:14px;text-align:right}.tile b{top:8px}.paneltop{gap:4px}.paneltop .tag{font-size:10px}.scope label{font-size:12px}.panel h2{font-size:26px}.tally{gap:6px}.cta{gap:9px}.paneltop a{white-space:nowrap}article .actions{gap:13px;font-size:13px}}
+.contact{margin-top:24px;font-size:clamp(16px,1.55vw,20px);color:var(--teal);overflow-wrap:anywhere}
+.about .note{border-top:1px solid var(--rule);font-size:14px;padding-top:16px;margin:22px 0 0}
+.about strong{color:var(--ink)}
+.about>div{min-width:0}
+footer .wrap>div{display:flex;flex-wrap:wrap;row-gap:10px}
 </style>
 </head>
 <body id="top">
@@ -118,8 +123,8 @@ footer a:last-child{margin-right:0}
 <section class="hero" aria-label="Introduction">
 <div><div class="eyebrow">Analytics portfolio</div>
 <h1>Data &amp; business<br><em>analyst</em></h1>
-<p class="intro">I’m Saurabh Malik. I trace conflicting numbers back to their source and test how they change decisions about pricing, budgets and capacity.</p>
-<div class="actions"><a class="cta" href="#work">Explore the work <span aria-hidden="true">↓</span></a><a href="saurabh-malik.pdf">Portfolio brief (PDF) <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div>
+<p class="intro">I’m Saurabh Malik. I have 3+ years of experience building Power BI dashboards, improving SQL performance and automating reports. Here’s how I check the numbers behind decisions about pricing, budgets and capacity.</p>
+<div class="actions"><a class="cta" href="#work">Explore the work <span aria-hidden="true">↓</span></a><a href="saurabh-malik-resume.pdf">Résumé (PDF) <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div>
 </div>
 <div class="panel">
 <div class="paneltop"><span class="tag">Interactive · Retail</span><a href="dashboards/ecommerce.html">Full audit <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div>
@@ -165,11 +170,16 @@ footer a:last-child{margin-right:0}
 <div class="row" data-keys="marketing ads meta"><strong>Advertising efficiency<small>Power BI · DAX</small></strong><p>At the saved funnel rates, Instagram needs a 6.7% discount on the price of impressions to match Facebook’s cost per purchase.</p><a aria-label="Read Advertising efficiency" href="https://github.com/Galilio1208/Meta-Ad-Analysis">View study <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div>
 <div class="row" data-keys="transportation pandas"><strong>Aviation safety<small>Excel · Python</small></strong><p>Landing has the most recorded accidents in this sample. Maneuvering has a higher share with serious or fatal injuries.</p><a aria-label="Read Aviation safety" href="https://github.com/Galilio1208/aviation-accident-dashboard">View study <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div>
 </div><p id="empty" hidden>No matching studies. Try SQL, finance or Python.</p></section>
-<section class="band about" id="about"><div><div class="eyebrow">About my work</div><h2>From a question<br>to a decision</h2></div>
-<div><p>I start by defining who needs the answer, what they can change and how we’ll know whether a recommendation works. I use SQL and Python to check the data, Excel to model trade-offs, and Power BI and Tableau to make the results easier to explore.</p>
-<p>These are independent portfolio studies. The credit, subscription, parcel, field service and invoice examples use simulated records. Each study explains its data source and the limits of its findings.</p><div class="actions"><a class="cta" href="https://www.linkedin.com/in/saurabh-malik1208/">Contact on LinkedIn <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a><a href="https://github.com/Galilio1208">View GitHub <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div></div></section></div>
+<section class="band about" id="about">
+<div><div class="eyebrow">About me</div><h2>Experience<br>and contact</h2>
+<div class="contact"><a href="mailto:saurabhmalik1208@gmail.com">saurabhmalik1208@gmail.com</a></div>
+<div class="actions"><a class="cta" href="saurabh-malik-resume.pdf">View résumé (PDF)</a><a href="https://www.linkedin.com/in/saurabh-malik1208/">LinkedIn</a><a href="https://github.com/Galilio1208">GitHub</a></div></div>
+<div><p>At <strong>Emonics</strong>, I track candidates from submission to interview, offer and start. I use SQL and Power Query to count each person once per opening, so recruiters can compare sources without double-counting repeat submissions.</p>
+<p>At <strong>Infosys</strong>, I reviewed execution plans and tuned database indexes to cut query time from 12 seconds to 4. Automating scheduled reports reduced manual engineering effort by about 40%.</p>
+<p>I also research education funders for <strong>Top Parent</strong>. My work includes checking previous outreach and identifying potential introductions.</p>
+<p class="note">The portfolio studies are independent of my employers. The credit, subscription, parcel, field service and invoice examples use simulated records.</p></div></section></div>
 </main>
-<footer><div class="wrap"><strong>Saurabh Malik · Data &amp; Business Analyst</strong><div><a href="saurabh-malik.pdf">Portfolio PDF</a><a href="#top">Back to top ↑</a></div></div></footer>
+<footer><div class="wrap"><strong>Saurabh Malik · Data &amp; Business Analyst</strong><div><a href="saurabh-malik-resume.pdf">Résumé</a><a href="saurabh-malik.pdf">Portfolio PDF</a><a href="#top">Back to top ↑</a></div></div></footer>
 <script>
 const get=id=>document.getElementById(id);
 const measures=[[10.8584, 10.7887, 9.4274, 360387.1423, 7416.0, 110764.0], [10.9709, 10.9289, 9.3827, 209938.6348, 4164.0, 55834.0], [10.895, 10.8398, 9.3532, 153830.7799, 3062.0, 42382.0], [10.6941, 10.8263, 9.1813, 90254.243, 1607.0, 21479.0]];
