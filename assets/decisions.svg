@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="318" viewBox="0 0 1080 318" role="img" aria-labelledby="title desc">
+  <title id="title">Capacity and risk in two public data studies</title>
+  <desc id="desc">With 400 slots, prioritising long MRI waits matches 400 instead of 284 under a 5% limit. The worst modeled summer loss is 9,075 dollars per megawatt with a fixed trigger and 150 with a paced trigger.</desc>
+  <rect width="1080" height="318" rx="18" fill="#102837"/>
+  <path d="M540 32V286" stroke="#46606e"/>
+  <g font-family="DejaVu Sans,Arial,sans-serif" fill="#f7fbff">
+    <g font-weight="bold" font-size="16" letter-spacing="2">
+      <text x="35" y="47" fill="#75dfc9">SCOTLAND  /  MRI CAPACITY</text>
+      <text x="575" y="47" fill="#fdbe82">CALIFORNIA  /  ELECTRICITY</text>
+    </g>
+    <g font-weight="bold" font-size="26">
+      <text x="34" y="89">Potential long-wait matches</text>
+      <text x="574" y="89">Worst summer loss per MW</text>
+    </g>
+    <g font-size="20">
+      <text x="35" y="140">By recent activity</text><text x="575" y="140">Fixed trigger</text>
+      <text x="35" y="218">By long waits</text><text x="575" y="218">Paced trigger</text>
+      <g text-anchor="end" font-weight="bold">
+        <text x="503" y="140">284</text><text x="1043" y="140">$9,075</text>
+        <text x="503" y="218" fill="#75dfc9">400</text><text x="1043" y="218" fill="#fdbe82">$150</text>
+      </g>
+    </g>
+    <path d="M35 162H503M35 240H503M575 162H1043M575 240H1043" stroke="#2a4454" stroke-width="14"/>
+    <path d="M35 162H367.28M575 162H1043" stroke="#adc3d1" stroke-width="14"/>
+    <path d="M35 240H503" stroke="#75dfc9" stroke-width="14"/>
+    <path d="M575 240H582.736" stroke="#fdbe82" stroke-width="14"/>
+    <g font-size="17" fill="#bfced6">
+      <text x="35" y="286">400 slots · 5% provider limit · October 2026</text>
+      <text x="575" y="286">12-call limit · $250/MWh · 2022–2025 replay</text>
+    </g>
+  </g>
+</svg>
