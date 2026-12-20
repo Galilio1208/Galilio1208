@@ -1,0 +1,48 @@
+version: 2
+seeds:
+  - name: contracts
+    description: Synthetic USD recurring commitments. One interval per account and price revision.
+    columns:
+      - name: account_id
+        data_tests: [not_null]
+      - name: segment
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Starter', 'Growth', 'Scale']
+  - name: calendar_months
+    description: Fixed 36-month observation spine. January 2023 is month zero.
+    columns:
+      - name: month_idx
+        data_tests: [unique, not_null]
+      - name: month_start
+        data_tests: [unique, not_null]
+models:
+  - name: int_account_month
+    description: Dense monthly account history starting at first payment. Gaps have zero MRR.
+    columns:
+      - name: mrr
+        data_tests: [not_null]
+  - name: fct_movements
+    description: Mutually exclusive changes in account MRR, including zero months and returns.
+    columns:
+      - name: movement
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['new', 'expansion', 'contraction', 'reactivation', 'churn', 'flat']
+  - name: monthly_bridge
+    description: Signed movement bridge and endpoint retention by segment and for the full book.
+  - name: cohorts
+    description: Revenue and customer retention by first paid month and completed age in months.
+  - name: exit_windows
+    description: Six observed months after each account's first H1 2025 cancellation, including exit month.
+    columns:
+      - name: account_id
+        data_tests: [unique, not_null]
+  - name: pilot_pool
+    description: Potential gross exposure before intervention costs and incremental performance.
+    columns:
+      - name: segment
+        data_tests: [unique, not_null]

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Saurabh Malik's data and business analysis portfolio. Explore pricing, public data, healthcare and energy decisions in 14 case studies with interactive dashboards and reproducible code.">
+<meta name="theme-color" content="#102b3a">
+<title>Saurabh Malik — Data &amp; Business Analyst</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%23102b3a'/%3E%3Cpath d='M10 36V24h6v12zm11 0V12h6v24zm11 0V18h6v18z' fill='%2371e2c5'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#f8f7f2;--ink:#102b3a;--teal:#006858;--mint:#71e2c5;--muted:#48606a;--rule:#cbd5d1;--amber:#ffc48a}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 "Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1216px;margin:auto;padding:0 48px}
+a{color:inherit;text-decoration-color:#86aaa3;text-underline-offset:4px}
+a:hover{color:var(--teal);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #ed9537;outline-offset:4px}
+nav,.brand,.links,.actions,.paneltop,.sectionhead,footer .wrap,.search,.row,.tally{display:flex;align-items:center}
+nav{justify-content:space-between;height:88px;border-bottom:1px solid var(--rule);font-size:15px}
+.brand{gap:12px;font-size:20px;letter-spacing:-.6px;font-weight:700;text-decoration:none}
+.brand svg{width:34px}
+.links,.actions{gap:26px}
+.links a{text-decoration:none;font-weight:500}
+.links a:hover,.row a:hover{text-decoration:underline}
+.links a:last-child{color:var(--teal);font-weight:700}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.num{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.06}
+h1{font-size:clamp(64px,6.7vw,92px);line-height:.99;letter-spacing:-.054em;margin:25px 0}
+h1 em{color:var(--teal)}
+.hero{display:grid;grid-template-columns:1.07fr 1fr;gap:6.5%;padding:74px 0 76px;align-items:center}
+.eyebrow,.tag{font:600 12px/1.4 "Courier New",monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--teal)}
+.eyebrow:before{content:"";width:24px;display:inline-block;border-top:2px solid;vertical-align:middle;margin-right:10px}
+.intro{font-size:19px;color:var(--muted);max-width:460px;line-height:1.55}
+.actions{margin-top:32px;font-weight:600;font-size:15px;gap:22px;flex-wrap:wrap}
+.cta{display:inline-flex;padding:14px 21px;background:var(--teal);color:white;border-radius:6px;text-decoration:none;gap:20px}
+.cta:hover{background:var(--ink);color:white}
+.panel{background:var(--ink);border-radius:16px;color:white;padding:32px 34px;box-shadow:0 13px 30px #102b3a12;min-width:0}
+.paneltop,.sectionhead,footer .wrap,.tally{justify-content:space-between;gap:16px}
+.paneltop .tag{color:var(--mint)}
+.paneltop a,.panel label{font-size:13px;color:#d6e6e9}
+.panel a:hover,footer a:hover{color:var(--mint)}
+.panel h2{font-size:32px;letter-spacing:-.03em;margin:14px 0 22px}
+.scope{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:18px}
+select,input{font:inherit;color:inherit;background:none;border:1px solid #788f97;padding:8px;border-radius:5px}
+select{max-width:75%;color:white;background:var(--ink);font-size:14px}
+.bar{margin-top:12px}
+.bar div:first-child{font-size:14px;color:#d6e6e9;display:flex;justify-content:space-between}
+.bar b{color:white;font-size:15px;font-variant-numeric:tabular-nums}
+.rail{height:9px;margin-top:5px;background:#2c4855;border-radius:2px}
+.rail span{display:block;height:100%;background:#a9c2cd;border-radius:2px}
+#bar1{background:var(--mint)}
+#bar2{background:var(--amber)}
+.tally{border-top:1px solid #3d5864;margin-top:23px;padding-top:16px;font-size:13px;color:#ccdee4}
+.tally b{font-size:27px;color:var(--amber);font-weight:500;letter-spacing:-.03em;white-space:nowrap}
+.panel p{font-size:12px;color:#b4c9d1;line-height:1.5}
+section{scroll-margin-top:24px}
+.band{border-top:1px solid var(--rule);padding:54px 0 68px}
+.sectionhead{margin:0 0 30px;align-items:flex-end}
+.sectionhead h2,.about h2{font-size:clamp(38px,4vw,54px);letter-spacing:-.044em}
+.sectionhead p{max-width:370px;font-size:15px;color:var(--muted)}
+.featured{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+article{display:flex;flex-direction:column;padding:32px;border:1px solid var(--rule);border-radius:10px;background:#fffefa}
+article .tag{display:flex;justify-content:space-between;gap:10px}
+.tag span{font-weight:400;color:var(--muted)}
+article h3{margin:22px 0 14px;font-size:34px;letter-spacing:-.036em;max-width:415px;line-height:1.1}
+article p{color:var(--muted);max-width:445px}
+article .actions{padding-top:26px;margin-top:auto;font-size:14px;gap:18px}
+article a:first-child{color:var(--teal)}
+#dashboards{padding:58px 0 70px;background:#e5efea}
+#dashboards .sectionhead p{max-width:320px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.tile{text-decoration:none;position:relative;padding:19px 20px;min-height:170px;border-radius:9px;background:var(--ink);display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.tile:hover{color:var(--mint);background:#153f4d}
+.tile .tag{font-size:11px;letter-spacing:.07em;color:#c8dcdf}
+.tile .num{color:var(--mint);font-size:37px;letter-spacing:-.03em;margin:12px 0 2px}
+.tile:nth-child(2n) .num{color:var(--amber)}
+.tile small{color:#d5e3e7;font-size:13px}
+.tile b{position:absolute;top:14px;right:17px;font-size:20px;font-weight:400}
+.tile strong{margin-top:15px;font-size:15px}
+.search{gap:12px;flex-wrap:wrap}
+.search input{border-color:#9ab1aa;width:min(300px,100%);padding:10px 14px}
+#count{color:var(--muted);font-size:14px}
+#library{border:none;padding-top:64px}
+.row{border-top:1px solid var(--rule);gap:30px;padding:21px 0}
+.row strong{width:25%;line-height:1.35}
+.row p{color:var(--muted);flex:1;font-size:15px}
+.row small{display:block;font-size:12px;color:var(--teal);font-weight:400;margin-top:6px}
+.row a{color:var(--teal);font-size:14px;font-weight:bold;white-space:nowrap}
+[hidden]{display:none!important}
+.about{display:grid;grid-template-columns:1fr 1.3fr;gap:52px}
+.about h2{margin:15px 0 0}.about p{font-size:18px;color:var(--muted);margin-bottom:14px}
+footer{color:white;background:var(--ink)}
+footer .wrap{min-height:100px;flex-wrap:wrap;padding-top:28px;padding-bottom:28px}
+footer a{margin-right:18px}
+footer a:last-child{margin-right:0}
+.skip{position:absolute;top:-60px;background:white;padding:8px}.skip:focus{top:5px}
+@media(max-width:980px){.wrap{padding:0 30px}.hero{gap:4%;padding:54px 0}.panel{padding:25px 22px}.panel h2{font-size:28px}.tiles{grid-template-columns:1fr 1fr}.actions{gap:15px}.intro{font-size:17px}article{padding:24px}h1{font-size:58px}.cta{padding:12px 15px}}
+@media(max-width:760px){.wrap{padding:0 21px}nav{height:auto;padding:21px 0 14px;flex-wrap:wrap;gap:15px}.links{width:100%;gap:0;justify-content:space-between;font-size:14px}.brand{font-size:19px}.brand svg{width:30px}.hero,.about,.featured{grid-template-columns:1fr;gap:32px}.hero{padding:43px 0}.intro{max-width:550px}h1{margin:18px 0 19px;font-size:clamp(49px,11vw,67px)}.actions{margin-top:22px;font-size:14px}.panel{padding:24px 21px}.tally b{font-size:23px}.featured{gap:16px}.band,#dashboards,#library{padding:42px 0}.sectionhead{align-items:start;flex-direction:column;gap:14px;margin-bottom:22px}.sectionhead p{max-width:none}article h3{font-size:29px;margin:17px 0 13px}article{padding:23px 20px}.tile{padding:16px}.tile .num{font-size:32px}.row{flex-direction:column;gap:10px;align-items:start}.row strong{width:100%}.about{gap:24px}.about p{font-size:16px}.tag{font-size:11px}.paneltop a{font-size:12px}.search{width:100%}.search input{flex:1;min-width:160px}footer{font-size:14px}}
+@media(max-width:520px){.tiles{grid-template-columns:1fr;gap:10px}.tile{min-height:0;padding:17px 19px;display:grid;grid-template-columns:1.1fr 1fr;gap:4px;align-items:center}.tile .tag{grid-column:1/3}.tile .num{font-size:29px;grid-column:1;grid-row:2;margin:3px 0}.tile small{grid-row:3;grid-column:1/3}.tile strong{grid-column:2;grid-row:2;margin:0;font-size:14px;text-align:right}.tile b{top:8px}.paneltop{gap:4px}.paneltop .tag{font-size:10px}.scope label{font-size:12px}.panel h2{font-size:26px}.tally{gap:6px}.cta{gap:9px}.paneltop a{white-space:nowrap}article .actions{gap:13px;font-size:13px}}
+</style>
+</head>
+<body id="top">
+<a href="#work" class="skip">Skip to case studies</a>
+<div class="wrap"><nav aria-label="Main"><a href="#top" class="brand"><svg aria-hidden="true" viewBox="0 0 44 44"><rect width="44" height="44" rx="10" fill="#102b3a"/><path fill="#71e2c5" d="M9 33V20h6v13zm10 0V10h6v23zm10 0V16h6v17z"/></svg>Saurabh Malik</a>
+<div class="links"><a href="#work">Work</a><a href="#dashboards">Dashboards</a><a href="#library">More cases</a><a href="#about">About</a><a href="https://www.linkedin.com/in/saurabh-malik1208/">LinkedIn <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div></nav></div>
+<main>
+<div class="wrap">
+<section class="hero" aria-label="Introduction">
+<div><div class="eyebrow">Analytics portfolio</div>
+<h1>Data &amp; business<br><em>analyst</em></h1>
+<p class="intro">I’m Saurabh Malik. I trace conflicting numbers back to their source and test how they change decisions about pricing, budgets and capacity.</p>
+<div class="actions"><a class="cta" href="#work">Explore the work <span aria-hidden="true">↓</span></a><a href="saurabh-malik.pdf">Portfolio brief (PDF) <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div>
+</div>
+<div class="panel">
+<div class="paneltop"><span class="tag">Interactive · Retail</span><a href="dashboards/ecommerce.html">Full audit <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div>
+<h2>Which margin should finance use?</h2>
+<div class="scope"><label for="scope">Order scope</label><select id="scope"><option>All rows</option><option>Complete or closed rows</option><option>Complete rows</option><option>Fully completed orders</option></select></div>
+<div aria-live="polite" aria-atomic="true" id="comparison">
+<div class="bar"><div>Average row margin <b id="v0">10.86%</b></div><div class="rail"><span id="bar0" style="width:90.49%"></span></div></div>
+<div class="bar"><div>Sales-weighted margin <b id="v1">10.79%</b></div><div class="rail"><span id="bar1" style="width:89.91%"></span></div></div>
+<div class="bar"><div>Recorded profit ÷ sales <b id="v2">9.43%</b></div><div class="rail"><span id="bar2" style="width:78.56%"></span></div></div>
+<div class="tally"><span>Implied less recorded profit</span><b id="gap">$360,387</b></div>
+<p><span id="flags">7,416 of 110,764</span> rows need review. The gap is an unexplained difference between two fields.</p>
+</div></div></section>
+<section class="band" id="work"><div class="sectionhead"><h2>Selected work</h2><p>Four decisions, with the data, business requirements and acceptance tests behind each one.</p></div>
+<div class="featured">
+<article><div class="tag">Retail<span>Excel · Python</span></div><h3>Which categories need a pricing review?</h3><p>A margin of 10.86% fell to 9.43% when measured as profit over sales. I traced most of the gap to inconsistent fields in three categories.</p><div class="actions"><a href="dashboards/ecommerce.html">Dashboard <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a><a href="https://github.com/Galilio1208/ecommerce-dashboard">Analysis</a><a href="https://github.com/Galilio1208/ecommerce-dashboard/blob/main/BUSINESS_CASE.md">Business case</a></div></article>
+<article><div class="tag">Public data<span>SQL · SQLite</span></div><h3>Can all 543 seats add up and still be wrong?</h3><p>A five-table audit of India’s 2024 election found 418 conflicting state labels. All 542 contested margins reconciled, including two reversals after postal votes.</p><div class="actions"><a href="dashboards/election.html">Dashboard <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a><a href="https://github.com/Galilio1208/Indian-Election-Result-2024-">Analysis</a><a href="https://github.com/Galilio1208/Indian-Election-Result-2024-/blob/main/BUSINESS_CASE.md">Business case</a></div></article>
+<article><div class="tag">Healthcare<span>Power BI · SQL</span></div><h3>Who could use 400 more MRI appointments?</h3><p>Checking eligibility before allocating appointments raised possible matches to long waits from 284 to 400. I also tested what happens when bookings take two months.</p><div class="actions"><a href="dashboards/mri.html">Dashboard <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a><a href="https://github.com/Galilio1208/Healthcare-Capacity-Planning-Analytics">Analysis</a><a href="https://github.com/Galilio1208/Healthcare-Capacity-Planning-Analytics/blob/main/BUSINESS_CASE.md">Business case</a></div></article>
+<article><div class="tag">Energy<span>Tableau · Python</span></div><h3>When should a utility call for lower demand?</h3><p>A fixed trigger earned $637.50 more per MW on average over four summers. Pacing the calls reduced the worst modeled loss from $9,075 to $150 per MW.</p><div class="actions"><a href="dashboards/energy.html">Dashboard <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a><a href="https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics">Analysis</a><a href="https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics/blob/main/BUSINESS_CASE.md">Business case</a></div></article>
+</div></section></div>
+<section id="dashboards"><div class="wrap">
+<div class="sectionhead"><h2>Interactive dashboards</h2><p>Change a decision rule, examine an exception or test a budget. Each dashboard runs in your browser.</p></div>
+<div class="tiles">
+<a class="tile" href="dashboards/ecommerce.html"><span class="tag">Retail margins</span><b aria-hidden="true"><svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></b><span class="num">7,416</span><small>rows flagged for review</small><strong>Audit margins</strong></a>
+<a class="tile" href="dashboards/election.html"><span class="tag">India 2024</span><b aria-hidden="true"><svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></b><span class="num">48 votes</span><small>smallest contested margin</small><strong>Inspect seats</strong></a>
+<a class="tile" href="dashboards/mri.html"><span class="tag">MRI planning</span><b aria-hidden="true"><svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></b><span class="num">400 slots</span><small>illustrative expansion</small><strong>Allocate slots</strong></a>
+<a class="tile" href="dashboards/energy.html"><span class="tag">Peak demand</span><b aria-hidden="true"><svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></b><span class="num">12 calls</span><small>maximum per summer</small><strong>Test a trigger</strong></a>
+<a class="tile" href="dashboards/credit-risk.html"><span class="tag">Credit risk</span><b aria-hidden="true"><svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></b><span class="num">4.38%</span><small>modeled downturn loss rate</small><strong>Stress the budget</strong></a>
+<a class="tile" href="dashboards/saas-revenue.html"><span class="tag">SaaS revenue</span><b aria-hidden="true"><svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></b><span class="num">83.73%</span><small>annual net revenue retention</small><strong>Explore churn</strong></a>
+<a class="tile" href="dashboards/budget-variance.html"><span class="tag">Parcel finance</span><b aria-hidden="true"><svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></b><span class="num">$0.22</span><small>needed per remaining parcel</small><strong>Rework the plan</strong></a>
+<a class="tile" href="dashboards/customer-retention.html"><span class="tag">Customer value</span><b aria-hidden="true"><svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></b><span class="num">322</span><small>candidates for a pilot</small><strong>Price outreach</strong></a>
+</div></div></section>
+<div class="wrap"><section id="library" class="band">
+<div class="sectionhead"><h2>More case studies</h2><div class="search"><input id="search" type="search" aria-label="Search additional projects by topic or tool" placeholder="Search by topic or tool"><span aria-live="polite" id="count">10 studies</span></div></div>
+<div id="list">
+<div class="row" data-keys="risk motor"><strong>Insurance pricing<small>Power BI · DAX · Python</small></strong><p>Records with zero claim frequency carry 72.4% of the displayed amount. Verify what that amount measures before changing premiums.</p><a aria-label="Read Insurance pricing" href="https://github.com/Galilio1208/Insurance-Risk-Claim-Analysis">View study <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div>
+<div class="row" data-keys="retail pandas"><strong>Grocery assortment<small>Python · Jupyter</small></strong><p>Tier 3 leads on total sales in the Blinkit workbook. After matching 1,259 products, each tier averages 140.63.</p><a aria-label="Read Grocery assortment" href="https://github.com/Galilio1208/Blinkit-Sales-Analysis-using-Python">View study <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div>
+<div class="row" data-keys="credit banking finance power bi machine learning"><strong>Loan loss stress test<small>Python · scikit-learn · SQL</small></strong><p>A 3% budget covers modeled base losses but leaves a $294,354 shortfall in the downturn scenario.</p><a aria-label="Read Loan loss stress test" href="https://github.com/Galilio1208/Galilio1208/tree/main/projects/credit-risk">View study <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div>
+<div class="row" data-keys="finance saas snowflake tableau churn"><strong>Subscription economics<small>dbt · DuckDB · SQL</small></strong><p>Recurring revenue grew 43.1% while the starting customer group retained only 83.73% of its revenue.</p><a aria-label="Read Subscription economics" href="https://github.com/Galilio1208/Galilio1208/tree/main/projects/saas-revenue">View study <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div>
+<div class="row" data-keys="finance fp&amp;a power bi"><strong>Parcel profit outlook<small>Excel · Power Query · DAX</small></strong><p>Revenue runs 2.7% ahead of budget and profit lags by 7.0%. Test a mix of pricing and cost changes against lower shipment volumes.</p><a aria-label="Read Parcel profit outlook" href="https://github.com/Galilio1208/Galilio1208/tree/main/projects/budget-variance">View study <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div>
+<div class="row" data-keys="retail clv churn machine learning"><strong>Customer retention<small>Python · SQL · UCI Online Retail</small></strong><p>A risk model overstated the 90-day lapse rate by 17 percentage points in the proposed pilot group. Estimate what a controlled outreach test would need to earn.</p><a aria-label="Read Customer retention" href="https://github.com/Galilio1208/Galilio1208/tree/main/projects/customer-retention">View study <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div>
+<div class="row" data-keys="data engineering sql python operations"><strong>Field service warehouse<small>PostgreSQL · Docker · Airflow</small></strong><p>After accounting for 229 cost revisions, only one depot could cover another dispatch shift through avoided service credits.</p><a aria-label="Read Field service warehouse" href="https://github.com/Galilio1208/Galilio1208/tree/main/projects/analytics-warehouse">View study <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div>
+<div class="row" data-keys="finance automation power automate accounts payable"><strong>Invoice approvals<small>Python · SQLite · REST API</small></strong><p>Ten requests turn into eight cases. A repeat request and a duplicate invoice require different controls.</p><a aria-label="Read Invoice approvals" href="https://github.com/Galilio1208/Galilio1208/tree/main/projects/exception-automation">View study <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div>
+<div class="row" data-keys="marketing ads meta"><strong>Advertising efficiency<small>Power BI · DAX</small></strong><p>At the saved funnel rates, Instagram needs a 6.7% discount on the price of impressions to match Facebook’s cost per purchase.</p><a aria-label="Read Advertising efficiency" href="https://github.com/Galilio1208/Meta-Ad-Analysis">View study <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div>
+<div class="row" data-keys="transportation pandas"><strong>Aviation safety<small>Excel · Python</small></strong><p>Landing has the most recorded accidents in this sample. Maneuvering has a higher share with serious or fatal injuries.</p><a aria-label="Read Aviation safety" href="https://github.com/Galilio1208/aviation-accident-dashboard">View study <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div>
+</div><p id="empty" hidden>No matching studies. Try SQL, finance or Python.</p></section>
+<section class="band about" id="about"><div><div class="eyebrow">About my work</div><h2>From a question<br>to a decision</h2></div>
+<div><p>I start by defining who needs the answer, what they can change and how we’ll know whether a recommendation works. I use SQL and Python to check the data, Excel to model trade-offs, and Power BI and Tableau to make the results easier to explore.</p>
+<p>These are independent portfolio studies. The credit, subscription, parcel, field service and invoice examples use simulated records. Each study explains its data source and the limits of its findings.</p><div class="actions"><a class="cta" href="https://www.linkedin.com/in/saurabh-malik1208/">Contact on LinkedIn <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a><a href="https://github.com/Galilio1208">View GitHub <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div></div></section></div>
+</main>
+<footer><div class="wrap"><strong>Saurabh Malik · Data &amp; Business Analyst</strong><div><a href="saurabh-malik.pdf">Portfolio PDF</a><a href="#top">Back to top ↑</a></div></div></footer>
+<script>
+const get=id=>document.getElementById(id);
+const measures=[[10.8584, 10.7887, 9.4274, 360387.1423, 7416.0, 110764.0], [10.9709, 10.9289, 9.3827, 209938.6348, 4164.0, 55834.0], [10.895, 10.8398, 9.3532, 153830.7799, 3062.0, 42382.0], [10.6941, 10.8263, 9.1813, 90254.243, 1607.0, 21479.0]];
+const number=n=>n.toLocaleString('en-US');
+function update(){
+ const row=measures[get('scope').selectedIndex];
+ for(let i=0;i<3;i++){get('v'+i).textContent=row[i].toFixed(2)+'%';get('bar'+i).style.width=row[i]*100/12+'%'}
+ get('gap').textContent='$'+number(Math.round(row[3]));
+ get('flags').textContent=number(row[4])+' of '+number(row[5]);
+}
+function filter(){
+ const query=get('search').value.trim().toLowerCase().split(/\s+/);
+ let n=0;
+ for(const el of document.querySelectorAll('.row')){
+  el.hidden=!query.every(q=>(el.textContent+' '+el.dataset.keys).toLowerCase().includes(q));
+  if(!el.hidden)n++;
+ }
+ get('count').textContent=n+(n===1?' study':' studies');
+ get('empty').hidden=!!n;
+}
+get('scope').addEventListener('change',update);
+get('search').addEventListener('input',filter);
+update();filter();
+</script>
+</body></html>

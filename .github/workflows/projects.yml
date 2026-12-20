@@ -1,0 +1,66 @@
+name: Verify portfolio studies
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [saas-revenue, credit-risk, customer-retention, analytics-warehouse, budget-variance, exception-automation]
+    defaults:
+      run:
+        working-directory: projects/${{ matrix.project }}
+    env:
+      DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
+      PYTHONDONTWRITEBYTECODE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install study dependencies
+        run: |
+          if [ -f requirements.txt ]; then python -m pip install -r requirements.txt; fi
+      - name: Reproduce and compare the evidence
+        run: |
+          case "${{ matrix.project }}" in
+            saas-revenue)
+              python generate.py
+              dbt build --profiles-dir . --full-refresh
+              python publish_local.py ;;
+            credit-risk)
+              python generate.py
+              python review.py
+              python dashboard.py ;;
+            customer-retention)
+              python analysis.py
+              python dashboard.py ;;
+            analytics-warehouse)
+              export PGPASSWORD="$(python -c 'import secrets; print(secrets.token_hex(24))')"
+              trap 'docker compose down --volumes' EXIT
+              docker compose up --wait -d
+              python pipeline.py demo
+              python pipeline.py demo
+              python verify_sample.py
+              python -m unittest discover -s tests -v ;;
+            budget-variance)
+              python powerbi/check.py ;;
+            exception-automation)
+              python demo.py ;;
+          esac
+          if [ "${{ matrix.project }}" != "analytics-warehouse" ]; then python -m unittest -v; fi
+          git diff --exit-code -- .
+          if [ -f dashboard.html ]; then cmp dashboard.html "../../docs/dashboards/${{ matrix.project }}.html"; fi

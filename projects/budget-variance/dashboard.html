@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parcel operations · FY 2026 profit planner</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172f46;--muted:#526879;--line:#d9e2e6;--teal:#067a6d;--navy:#112d44;--loss:#b14230}
+body{font:15px/1.45 "Segoe UI",Arial,sans-serif;color:var(--ink);background:#eff3f5;margin:0;font-variant-numeric:tabular-nums}
+main,header>div{width:min(94%,1380px);margin:auto}
+header{background:var(--navy);color:white}
+header>div,.row,nav,.head,label{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header>div{padding:21px 0}
+h1,h2,p{margin:0}
+h1{font-size:30px;letter-spacing:-.8px;font-weight:600}
+h2{font-size:18px;letter-spacing:-.3px}
+small{font-size:12px;text-transform:uppercase;font-weight:bold;letter-spacing:1.4px;color:#92e5ce}
+.muted,.metric p,.key{color:var(--muted);font-size:14px}
+.brand{display:flex;align-items:center;gap:17px}
+button,input{font:inherit;color:inherit}
+button{background:white;border:1px solid #c8d6dd;border-radius:6px;padding:7px 14px;cursor:pointer;font-weight:600;font-size:14px}
+button:hover{background:#e2f3ef}
+button:focus-visible,input:focus-visible{outline:3px solid #e09d2e;outline-offset:3px}
+nav{border-radius:9px;background:#25425a;padding:4px;gap:2px}
+nav button{background:none;border:none;color:#dceaf4}
+nav button:hover{background:#3c5e7a}
+nav button[aria-pressed=true]{background:white;color:var(--ink)}
+section,article{border:1px solid var(--line);border-radius:12px;background:white}
+section,.charts{margin:16px 0}
+.kpis,.settings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpis{padding:20px 0}
+.metric,.control{padding:0 24px}
+.metric+.metric,.control+.control{border-left:1px solid var(--line)}
+.metric>div{font-weight:600;font-size:15px}
+.metric strong{display:block;font-size:clamp(25px,2.6vw,37px);letter-spacing:-1.1px}
+.good{color:var(--teal)}
+.bad{color:var(--loss)}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+article{padding:20px 22px 14px;min-width:0}
+.key{display:flex;gap:14px;align-items:center;font-size:13px}
+.key span{display:inline-flex;align-items:center;gap:5px}
+i{width:11px;height:11px;display:inline-block;border-radius:2px}
+.chart{width:100%;display:block;margin-top:8px}
+.controls{padding:16px 0 20px}
+.head{justify-content:start;flex-wrap:wrap;margin:0 24px 17px}
+.head button{margin-left:auto}
+label,.target p{font-size:14px;font-weight:600}
+input[type=number]{width:78px;padding:4px 5px;text-align:right;background:#f4f9fa;border-radius:5px;border:1px solid #c4d9de;font-weight:600;color:var(--teal)}
+input[type=range]{margin:16px 0 2px;width:100%;accent-color:var(--teal);cursor:pointer}
+.bounds{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.target{background:#e7f6f1;padding:12px 18px;border-radius:8px;margin-right:22px}
+.target strong{display:block;font-size:24px;line-height:1.25;letter-spacing:-.4px}
+.target .muted{font-size:13px;font-weight:400}
+.details{padding:18px 22px}
+table{border-collapse:collapse;font-size:14px;text-align:right;width:100%;margin-top:12px;white-space:nowrap}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line)}
+thead,tfoot{background:#f2f6f8}
+th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+footer{color:var(--muted);font-size:13px;padding-bottom:24px}
+@media(max-width:1100px){.metric,.control{padding:0 14px}.charts{grid-template-columns:1fr}.chart{max-height:340px}.settings{grid-template-columns:1fr 1fr;gap:18px 0}.target{margin:0 14px;padding:10px}.metric p{font-size:12px}}
+@media(max-width:800px){header>div{align-items:flex-start;flex-direction:column}.kpis{grid-template-columns:1fr 1fr;gap:18px 0}.metric>div{font-size:13px}.row{flex-wrap:wrap}h1{font-size:23px}.head{gap:8px;margin:0 14px 10px}.head button{margin-left:0}article,.details{padding:14px}.brand>svg{width:36px}button{padding:6px 10px}small{font-size:10px}}
+@media(max-width:600px){.settings{grid-template-columns:1fr}.settings .control{border:none}.metric strong{font-size:22px}.key{font-size:12px}.head .muted{order:3}.chart{min-width:470px}.graphic{overflow-x:auto}.kpis{padding:14px 0}}
+@media print{button,input[type=range],.bounds{display:none}body{background:white}section,article{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">
+<svg width="52" height="52" viewBox="0 0 54 54" fill="none" stroke="#84e3c8" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M27 3 49 15V39L27 51 5 39V15ZM5 15 27 27 49 15M27 27V51M16 9 38 21V32"/></svg>
+<div><small>Parcel operations &nbsp; / &nbsp; FY 2026 &nbsp; / &nbsp; Illustrative data</small><h1>Operating profit planner</h1></div></div>
+<nav aria-label="Reporting period"><button data-period="All" aria-pressed="true">Full year</button><button data-period="Actual" aria-pressed="false">Jan–Jun</button><button data-period="Forecast" aria-pressed="false">Jul–Dec</button></nav>
+</div></header>
+<main>
+<section class="kpis" aria-live="polite" id="kpis"></section>
+<div class="charts">
+<article><div class="row"><h2>Profit bridge</h2><div class="key"><span><i style="background:#078677"></i>Favourable</span><span><i style="background:#d05b43"></i>Adverse</span></div></div>
+<div class="graphic"><svg class="chart" id="bridge" viewBox="0 0 600 256" role="img" aria-label="Operating profit bridge in thousands of dollars"></svg></div></article>
+<article><div class="row"><h2>Monthly operating profit</h2><div class="key"><span><i style="background:#254e71"></i>Actual</span><span><i style="background:#078677"></i>Forecast</span><span><i style="height:0;width:17px;border-top:2px dashed #435969"></i>Budget</span></div></div>
+<div class="graphic"><svg class="chart" id="trend" viewBox="0 0 600 256" role="img" aria-label="Monthly operating profit versus budget in thousands of dollars"></svg></div></article>
+</div>
+<section class="controls">
+<div class="head"><h2>Forecast assumptions</h2><p class="muted">Adjust July through December. Actuals stay fixed.</p><button id="reset">Reset</button></div>
+<div class="settings" id="controls"></div>
+</section>
+<section class="details">
+<div class="row"><h2>Monthly reconciliation <span class="muted">(USD)</span></h2><button id="export">Export CSV</button></div>
+<div class="scroll"><table><thead><tr><th>Month</th><th>Phase</th><th>Budget</th><th>Volume</th><th>Mix</th><th>Price</th><th>Unit cost</th><th>Fixed cost</th><th>Profit</th><th>Variance</th></tr></thead><tbody id="rows"></tbody><tfoot id="total"></tfoot></table></div>
+</section>
+<footer>Illustrative parcel business in US dollars. Volume uses budget mix and contribution per parcel. Mix uses revised volume and budget contribution. Prices and variable costs use revised service volumes. Figures round for display only.</footer>
+</main>
+<script type="application/json" id="data">[{"month":"2026-01-01","phase":"Actual","budget_units":125000.0,"budget_share":0.3,"budget_standard_price":8.5,"budget_priority_price":14.2,"budget_standard_cost":5.35,"budget_priority_cost":8.1,"budget_fixed":343000.0,"units":129500.0,"share":0.29,"standard_price":8.58,"priority_price":14.3,"standard_cost":5.43,"priority_cost":8.25,"fixed":345000.0},{"month":"2026-02-01","phase":"Actual","budget_units":122000.0,"budget_share":0.3,"budget_standard_price":8.5,"budget_priority_price":14.2,"budget_standard_cost":5.35,"budget_priority_cost":8.1,"budget_fixed":343000.0,"units":125000.0,"share":0.28,"standard_price":8.57,"priority_price":14.3,"standard_cost":5.48,"priority_cost":8.29,"fixed":344500.0},{"month":"2026-03-01","phase":"Actual","budget_units":134000.0,"budget_share":0.31,"budget_standard_price":8.5,"budget_priority_price":14.2,"budget_standard_cost":5.35,"budget_priority_cost":8.1,"budget_fixed":348000.0,"units":136500.0,"share":0.28,"standard_price":8.6,"priority_price":14.25,"standard_cost":5.5,"priority_cost":8.35,"fixed":350000.0},{"month":"2026-04-01","phase":"Actual","budget_units":131000.0,"budget_share":0.31,"budget_standard_price":8.55,"budget_priority_price":14.3,"budget_standard_cost":5.38,"budget_priority_cost":8.15,"budget_fixed":351000.0,"units":136000.0,"share":0.26,"standard_price":8.65,"priority_price":14.4,"standard_cost":5.58,"priority_cost":8.45,"fixed":356000.0},{"month":"2026-05-01","phase":"Actual","budget_units":138000.0,"budget_share":0.32,"budget_standard_price":8.55,"budget_priority_price":14.3,"budget_standard_cost":5.38,"budget_priority_cost":8.15,"budget_fixed":351000.0,"units":144500.0,"share":0.27,"standard_price":8.64,"priority_price":14.45,"standard_cost":5.63,"priority_cost":8.55,"fixed":356500.0},{"month":"2026-06-01","phase":"Actual","budget_units":142000.0,"budget_share":0.32,"budget_standard_price":8.55,"budget_priority_price":14.3,"budget_standard_cost":5.38,"budget_priority_cost":8.15,"budget_fixed":355000.0,"units":150000.0,"share":0.26,"standard_price":8.65,"priority_price":14.45,"standard_cost":5.65,"priority_cost":8.6,"fixed":358000.0},{"month":"2026-07-01","phase":"Forecast","budget_units":137000.0,"budget_share":0.32,"budget_standard_price":8.7,"budget_priority_price":14.5,"budget_standard_cost":5.45,"budget_priority_cost":8.2,"budget_fixed":359000.0,"units":144000.0,"share":0.27,"standard_price":8.8,"priority_price":14.6,"standard_cost":5.7,"priority_cost":8.59,"fixed":362000.0},{"month":"2026-08-01","phase":"Forecast","budget_units":139000.0,"budget_share":0.32,"budget_standard_price":8.7,"budget_priority_price":14.5,"budget_standard_cost":5.45,"budget_priority_cost":8.2,"budget_fixed":359000.0,"units":145000.0,"share":0.28,"standard_price":8.8,"priority_price":14.6,"standard_cost":5.68,"priority_cost":8.58,"fixed":362000.0},{"month":"2026-09-01","phase":"Forecast","budget_units":148000.0,"budget_share":0.33,"budget_standard_price":8.7,"budget_priority_price":14.5,"budget_standard_cost":5.45,"budget_priority_cost":8.2,"budget_fixed":362000.0,"units":154000.0,"share":0.29,"standard_price":8.8,"priority_price":14.65,"standard_cost":5.66,"priority_cost":8.53,"fixed":364000.0},{"month":"2026-10-01","phase":"Forecast","budget_units":157000.0,"budget_share":0.34,"budget_standard_price":8.75,"budget_priority_price":14.65,"budget_standard_cost":5.5,"budget_priority_cost":8.3,"budget_fixed":370000.0,"units":162000.0,"share":0.3,"standard_price":8.85,"priority_price":14.8,"standard_cost":5.68,"priority_cost":8.55,"fixed":371000.0},{"month":"2026-11-01","phase":"Forecast","budget_units":190000.0,"budget_share":0.35,"budget_standard_price":8.75,"budget_priority_price":14.65,"budget_standard_cost":5.5,"budget_priority_cost":8.3,"budget_fixed":395000.0,"units":198000.0,"share":0.31,"standard_price":8.85,"priority_price":14.8,"standard_cost":5.7,"priority_cost":8.6,"fixed":399000.0},{"month":"2026-12-01","phase":"Forecast","budget_units":213000.0,"budget_share":0.36,"budget_standard_price":8.75,"budget_priority_price":14.65,"budget_standard_cost":5.5,"budget_priority_cost":8.3,"budget_fixed":429000.0,"units":221000.0,"share":0.32,"standard_price":8.85,"priority_price":14.8,"standard_cost":5.76,"priority_cost":8.72,"fixed":435000.0}]</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), data=JSON.parse($('data').textContent);
+const names='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const money=(v,places=0)=>(Math.abs(v)<0.000001?0:v).toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:places,maximumFractionDigits:places});
+const sign=v=>v>=0?'good':'bad', fmt=v=>Math.round(v).toLocaleString('en-US');
+const controls=[['volume','Volume change (%)',-15,15,.1],['price','Price change ($/parcel)',-1,1,.01],['saving','Unit cost saving ($/parcel)',-.5,1,.01]];
+let period='All',current=[];
+$('controls').innerHTML=controls.map(([id,label,min,max,step])=>`<div class="control"><label for="${id}">${label}<input type="number" id="${id}" value="0" min="${min}" max="${max}" step="${step}"></label><input id="${id}Slider" aria-label="${label}" type="range" value="0" min="${min}" max="${max}" step="${step}"><div class="bounds"><span>${min}</span><span>${max}</span></div></div>`).join('')+'<div class="target" id="target" aria-live="polite"></div>';
+function calculate(r){
+  const forecast=r.phase==='Forecast', u=r.units*(1+(forecast?+$('volume').value/100:0));
+  const std=r.budget_standard_price-r.budget_standard_cost, pri=r.budget_priority_price-r.budget_priority_cost;
+  const base=std+(pri-std)*r.budget_share, budget=r.budget_units*base-r.budget_fixed;
+  const volume=(u-r.budget_units)*base, mix=u*(r.share-r.budget_share)*(pri-std);
+  const avg=(prefix,key)=>(1-r.share)*r[prefix+'standard_'+key]+r.share*r[prefix+'priority_'+key];
+  const revenue=u*(avg('','price')+(forecast?+$('price').value:0)), costs=u*(avg('','cost')-(forecast?+$('saving').value:0));
+  const price=revenue-u*avg('budget_','price'), cost=u*avg('budget_','cost')-costs, fixed=r.budget_fixed-r.fixed;
+  const profit=revenue-costs-r.fixed, variance=profit-budget;
+  if(Math.abs(variance-volume-mix-price-cost-fixed)>.001)throw Error('Profit bridge mismatch');
+  return {month:r.month,phase:r.phase,u,budget,volume,mix,price,cost,fixed,profit,variance,revenue};
+}
+const sum=(rows,key)=>rows.reduce((s,r)=>s+r[key],0);
+const cols=['budget','volume','mix','price','cost','fixed','profit','variance'];
+const ink='#173a57', teal='#078677', red='#d05b43';
+const line=(x,y,X,Y,stroke='#dce5eb',extra='')=>`<line x1="${x}" x2="${X}" y1="${y}" y2="${Y}" stroke="${stroke}" ${extra}/>`;
+const label=(x,y,s,c='#496073',anchor='middle',bold=0)=>`<text x="${x}" y="${y}" font-size="13" fill="${c}" text-anchor="${anchor}" font-weight="${bold?600:400}">${s}</text>`;
+const bar=(x,y,w,h,c,title)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="2"><title>${title}</title></rect>`;
+function charts(t){
+  const labels=['Budget','Volume','Mix','Price','Unit cost','Fixed cost','Profit'];
+  const path=[t.budget];
+  for(const k of cols.slice(1,6))path.push(path[path.length-1]+t[k]);
+  path.push(t.profit);
+  const max=Math.max(...path),min=Math.min(...path),span=max-min||1;
+  const base=min<0?min-span*.23:Math.max(0,min-span*.23), Y=n=>215-175*(n-base)/(max-base);
+  let chart=label(1,17,'USD thousands, scale starts at '+money(base/1000,1)+'k','#526879','start');
+  chart+=line(0,215,600,215);
+  path.forEach((v,i)=>{
+    const x=43+i*85, full=i===0||i===6, start=full?base:path[i-1], val=full?v:v-start;
+    const c=full?ink:val>=0?teal:red;
+    const top=Math.min(Y(v),Y(start)),height=Math.abs(Y(v)-Y(start));
+    if(i<6)chart+=line(x+27,Y(v),x+58,Y(v),'#7a90a0','stroke-dasharray="3 2"');
+    chart+=bar(x-27,top,54,height,c,labels[i]+' '+money(val,2));
+    chart+=label(x,top-7,(val>0&&!full?'+':'')+fmt(val/1000),c,'middle',1);
+    chart+=label(x,240,labels[i]);
+  });
+  $('bridge').innerHTML=chart;
+  const step=550/current.length, pos=i=>47+step*(i+.5);
+  const peak=Math.max(...current.flatMap(r=>[r.profit,r.budget]));
+  const ceil=Math.ceil(peak/100000)*100000;
+  const low=Math.min(0,Math.floor(Math.min(...current.map(r=>r.profit))/100000)*100000);
+  const y=n=>215-187*(n-low)/(ceil-low);
+  let trend='';
+  for(let v=low;v<=ceil;v+=100000){
+    trend+=label(40,y(v)+4,fmt(v/1000),'#526879','end')+line(47,y(v),598,y(v),v===0?'#8396a0':'#dce5eb');
+  }
+  trend+=label(0,12,'USD thousands','#526879','start');
+  current.forEach((r,i)=>{
+    const x=pos(i),height=Math.abs(y(r.profit)-y(0)),m=names[+r.month.slice(5,7)-1];
+    trend+=bar(x-step*.3,Math.min(y(0),y(r.profit)),step*.6,height,r.phase==='Actual'?'#254e71':teal,m+' profit '+money(r.profit,2));
+    trend+=label(x,240,m);
+  });
+  const points=current.map((r,i)=>pos(i)+','+y(r.budget)).join(' ');
+  trend+='<polyline points="'+points+'" fill="none" stroke="white" stroke-width="5"/><polyline points="'+points+'" fill="none" stroke="#435969" stroke-width="2.3" stroke-dasharray="5 4"/>';
+  current.forEach((r,i)=>trend+='<circle cx="'+pos(i)+'" cy="'+y(r.budget)+'" r="3.5" fill="#435969" stroke="white"><title>Budget '+money(r.budget,2)+'</title></circle>');
+  $('trend').innerHTML=trend;
+}
+function render(){
+  const all=data.map(calculate);
+  current=all.filter(r=>period==='All'||r.phase===period);
+  const t=Object.fromEntries([...cols,'u','revenue'].map(k=>[k,sum(current,k)]));
+  const label=period==='All'?'Full-year':period==='Actual'?'First-half':'Second-half';
+  const view=period==='All'?'Actuals and forecast':period==='Actual'?'January through June':'July through December';
+  const metrics=[
+    [label+' profit',money(t.profit),'Budget of '+money(t.budget)],
+    ['Variance to budget',money(t.variance),Math.abs(100*t.variance/t.budget).toFixed(1)+'% '+(t.variance>=0?'above':'below')+' budget',sign(t.variance)],
+    ['Operating margin',(100*t.profit/t.revenue).toFixed(2)+'%',money(t.revenue)+' revenue'],
+    ['Parcel volume',fmt(t.u),view]
+  ];
+  $('kpis').innerHTML=metrics.map(([name,value,note,color])=>`<div class="metric"><div>${name}</div><strong class="${color||''}">${value}</strong><p>${note}</p></div>`).join('');
+  const gap=-sum(all,'variance'),units=sum(all.filter(r=>r.phase==='Forecast'),'u');
+  $('target').innerHTML=gap>.005?`<p>To reach the annual budget</p><strong>${money(Math.ceil(100*gap/units)/100,2)} / parcel</strong><p class="muted">Extra savings needed in Jul–Dec</p>`:`<p>Annual budget reached</p><strong>${money(Math.max(0,-gap))}</strong><p class="muted">Profit above the annual target</p>`;
+  charts(t);
+  const cells=r=>cols.map(k=>`<td class="${['budget','profit'].includes(k)?'':sign(r[k])}">${fmt(r[k])}</td>`).join('');
+  $('rows').innerHTML=current.map(r=>`<tr><th>${names[+r.month.slice(5,7)-1]}</th><td>${r.phase}</td>${cells(r)}</tr>`).join('');
+  $('total').innerHTML='<tr><th>Total</th><td></td>'+cells(t)+'</tr>';
+}
+document.querySelectorAll('nav button').forEach(btn=>btn.onclick=()=>{
+  period=btn.dataset.period;
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+  render();
+});
+for(const [id,name,min,max,step] of controls){
+  const slider=$(id+'Slider'),box=$(id);
+  slider.oninput=()=>{box.value=slider.value;render()};
+  box.oninput=()=>{
+    if(box.value!==''&&box.valueAsNumber>=min&&box.valueAsNumber<=max){
+      slider.value=box.value;render();
+    }
+  };
+  box.onchange=()=>{slider.value=box.value||0;box.value=slider.value;render()};
+}
+$('reset').onclick=()=>{for(const [id] of controls)$(id).value=$(id+'Slider').value=0;render()};
+$('export').onclick=()=>{
+  const fields=['month','phase','u','revenue',...cols];
+  const csv=['month,phase,parcels,revenue,budget_profit,volume_effect,mix_effect,price_effect,unit_cost_effect,fixed_cost_effect,profit,variance,volume_change_pct,price_change,unit_cost_saving',
+    ...current.map(r=>[...fields.map(k=>typeof r[k]==='number'?r[k].toFixed(4):r[k]),...controls.map(([id])=>r.phase==='Forecast'?+$(id).value:0)].join(','))].join('\r\n');
+  const a=document.createElement('a');a.download='parcel-scenario-'+period+'.csv';
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
+};
+render();
+</script>
+</body>
+</html>
