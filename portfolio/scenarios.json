@@ -1,0 +1,58 @@
+{
+  "mri": [
+    "Increase the allocation to 600. The staffing ceiling now constrains which providers can use the extra appointments. Follow the matched and unallocated totals separately.",
+    "Keep the larger budget and raise the ceiling to 8%. The change in matches shows how much of the constraint comes from assumed local capacity."
+  ],
+  "energy": [
+    "Switch to peaks covered. Pacing reaches 22 peaks across four summers, one more than the fixed rule. The financial ranking alone hides that operational benefit.",
+    "Now compare calls. The paced rule used 47 events against 35 under the fixed rule. Check the additional calls required to reach one more peak."
+  ],
+  "ecommerce": [
+    "Limit the view to complete or closed rows. The gap shrinks to $209,939. Changing the status filter changes the size of the question Finance has to investigate.",
+    "Now require a fully completed order. A remaining difference of $90,254 shows that simply changing the reporting scope cannot reconcile the two profit measures."
+  ],
+  "saas-revenue": [
+    "Select Growth. Its customers retained 74.58% of the previous December’s revenue. The segment mix explains why the business-wide retention number looks healthier.",
+    "Reduce the assumed incremental save rate from 8% to 4%. The Growth pilot now loses about $1,399. The pilot assumptions are separate from the historical revenue filters."
+  ],
+  "insurance": [
+    "Isolate zero-frequency records. With $135.99 million still visible, a zero frequency value clearly does not imply a zero amount in this workbook.",
+    "Select positive frequency only. The remaining $51.82 million is a useful reconciliation subtotal. The source still needs a definition of paid or incurred loss."
+  ],
+  "customer-retention": [
+    "Widen the group to all eligible customers. The forecast error narrows to about 11 percentage points. Always check calibration in the actual group that will receive the offer.",
+    "Set incremental repeat purchases to five percentage points at the default cost and margin. That reaches break-even for each contact. It does not estimate the effect of outreach."
+  ],
+  "election": [
+    "Filter to the 418 state label conflicts. The exception is a disagreement between the supplied label and the state lookup. The seat itself remains in the register.",
+    "Review the two lead reversals. Compare the electronic-vote lead with the final margin after postal votes. The winning candidate can change even when every total reconciles."
+  ],
+  "budget-variance": [
+    "Try a ten-cent price increase and twelve cents in savings. With the same forecast volumes and full coverage, the plan finishes $7,885 above budget.",
+    "Reduce volume by 1%. The same proposal now misses the target by $35,516. Test shipment loss and the share of contracts that permit a price change before committing."
+  ],
+  "credit-risk": [
+    "The base case leaves $90,352 of the 3% budget unused. Compare the expected dollars in each product with the amount of principal behind those losses.",
+    "Under the severe assumptions, expected losses rise to about $1.38 million. A single planning number hides the impact of changes in both default odds and recovery."
+  ],
+  "field-service": [
+    "Restrict the shift to priority jobs. Even at Harbor, the smaller pool of avoidable credits leaves an average shortfall of about $894 per month at the default 25% reduction.",
+    "Increase the assumed share of credits avoided to 40%. The priority shift now earns $970 a month in this scenario. Whether the shift can achieve that reduction needs a trial."
+  ],
+  "advertising": [
+    "Set Instagram’s price per thousand impressions to 93.3% of Facebook’s price. At the displayed platform averages, the two estimated costs per purchase are now nearly equal.",
+    "Filter to carousel ads. At this format’s observed conversion rates, Instagram could pay slightly more per thousand impressions and still break even. The mix of formats matters."
+  ],
+  "grocery": [
+    "Compare totals. Tier 3 has the highest total, but also the largest number of outlets and listings. The sum combines differences in assortment with differences in the source value.",
+    "Switch to the shared basket and weight every product equally. The three averages now agree to two decimal places. An expansion proposal needs stronger evidence."
+  ],
+  "aviation": [
+    "Allocate the review sample by all reported accidents. Landing now receives a larger share of the review than it does when severe outcomes drive the allocation.",
+    "Return to severe cases. Cruise, takeoff and maneuvering now take the largest allocations. Comparing these two approaches makes the review team’s objective explicit."
+  ],
+  "invoices": [
+    "Inspect invoice INV004. Its $15,000 value requires two separate signers, even though the invoice value agrees with the original purchase order. Follow the two entries in the audit history.",
+    "Open the routing simulator. Test the supplier, receipt and amount before asking for approval. Changing a scenario leaves the original recorded history intact."
+  ]
+}

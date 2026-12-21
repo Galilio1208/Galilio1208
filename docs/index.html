@@ -1,244 +1,102 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Saurabh Malik's data and business analysis portfolio. Explore 14 case studies on healthcare, energy, pricing, retention and financial controls, with eight interactive dashboards.">
-<meta name="theme-color" content="#102b3a">
-<link rel="canonical" href="https://galilio1208.github.io/Galilio1208/">
-<meta property="og:url" content="https://galilio1208.github.io/Galilio1208/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Saurabh Malik | Data &amp; Business Analyst">
-<meta property="og:description" content="14 case studies and eight interactive dashboards on profitability, risk and operations.">
-<meta property="og:image" content="https://galilio1208.github.io/Galilio1208/preview.png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Saurabh Malik, Data and Business Analyst, 14 analytical case studies">
-<meta name="twitter:card" content="summary_large_image">
-<title>Saurabh Malik — Data &amp; Business Analyst</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%23102b3a'/%3E%3Cpath d='M10 36V24h6v12zm11 0V12h6v24zm11 0V18h6v18z' fill='%2371e2c5'/%3E%3C/svg%3E">
-<style>
-:root{--paper:#f8f7f2;--ink:#102b3a;--teal:#006858;--mint:#71e2c5;--muted:#48606a;--rule:#cbd5d1;--amber:#ffc48a}
-*{box-sizing:border-box}
-body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 "Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1216px;margin:auto;padding:0 48px}
-a{color:inherit;text-decoration-color:#86aaa3;text-underline-offset:4px}
-a:hover{color:var(--teal);text-decoration-thickness:2px}
-:focus-visible{outline:3px solid #ed9537;outline-offset:4px}
-nav,.brand,.links,.actions,.paneltop,.sectionhead,footer .wrap,.search,.row,.tally{display:flex;align-items:center}
-nav{justify-content:space-between;height:88px;border-bottom:1px solid var(--rule);font-size:15px}
-.brand{gap:12px;font-size:20px;letter-spacing:-.6px;font-weight:700;text-decoration:none}
-.brand svg{width:34px}
-.links,.actions{gap:26px}
-.links a{text-decoration:none;font-weight:500}
-.links a:hover,.row a:hover{text-decoration:underline}
-.links a:last-child{color:var(--teal);font-weight:700}
-h1,h2,h3,p{margin:0}
-h1,h2,h3,.num{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.06}
-h1{font-size:clamp(64px,6.7vw,92px);line-height:.99;letter-spacing:-.054em;margin:25px 0}
-h1 em{color:var(--teal)}
-.hero{display:grid;grid-template-columns:1.07fr 1fr;gap:6.5%;padding:74px 0 76px;align-items:center}
-.eyebrow,.tag{font:600 12px/1.4 "Courier New",monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--teal)}
-.eyebrow:before{content:"";width:24px;display:inline-block;border-top:2px solid;vertical-align:middle;margin-right:10px}
-.intro{font-size:19px;color:var(--muted);max-width:460px;line-height:1.55}
-.actions{margin-top:32px;font-weight:600;font-size:15px;gap:22px;flex-wrap:wrap}
-.cta{display:inline-flex;padding:14px 21px;background:var(--teal);color:white;border-radius:6px;text-decoration:none;gap:20px}
-.cta:hover{background:var(--ink);color:white}
-.panel{background:var(--ink);border-radius:16px;color:white;padding:32px 34px;box-shadow:0 13px 30px #102b3a12;min-width:0}
-.paneltop,.sectionhead,footer .wrap,.tally{justify-content:space-between;gap:16px}
-.paneltop .tag{color:var(--mint)}
-.paneltop a,.panel label{font-size:13px;color:#d6e6e9}
-.panel a:hover,footer a:hover{color:var(--mint)}
-.panel h2{font-size:32px;letter-spacing:-.03em;margin:14px 0 22px}
-.scope{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:18px}
-select,input{font:inherit;color:inherit;background:none;border:1px solid #788f97;padding:8px;border-radius:5px}
-select{max-width:75%;color:white;background:var(--ink);font-size:14px}
-.bar{margin-top:12px}
-.bar div:first-child{font-size:14px;color:#d6e6e9;display:flex;justify-content:space-between}
-.bar b{color:white;font-size:15px;font-variant-numeric:tabular-nums}
-.rail{height:9px;margin-top:5px;background:#2c4855;border-radius:2px}
-.rail span{display:block;height:100%;background:#a9c2cd;border-radius:2px}
-#bar1{background:var(--mint)}
-#bar2{background:var(--amber)}
-.tally{border-top:1px solid #3d5864;margin-top:23px;padding-top:16px;font-size:13px;color:#ccdee4}
-.tally b{font-size:27px;color:var(--amber);font-weight:500;letter-spacing:-.03em;white-space:nowrap}
-.panel p{font-size:12px;color:#b4c9d1;line-height:1.5}
-section{scroll-margin-top:24px}
-.band{border-top:1px solid var(--rule);padding:54px 0 68px}
-.sectionhead{margin:0 0 30px;align-items:flex-end}
-.sectionhead h2,.about h2{font-size:clamp(38px,4vw,54px);letter-spacing:-.044em}
-.sectionhead p{max-width:370px;font-size:15px;color:var(--muted)}
-.featured{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-article{display:flex;flex-direction:column;padding:32px;border:1px solid var(--rule);border-radius:10px;background:#fffefa}
-article .tag{display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
-article .tag span{letter-spacing:.035em}
-article h3,article p{text-wrap:pretty}
-article h3{text-wrap:balance}
-article p strong{color:var(--ink);font-weight:600}
-article .actions a{white-space:nowrap}
-#work .sectionhead a{font-weight:600;color:var(--teal);white-space:nowrap}
-@media(max-width:430px){article .tag{font-size:10px;letter-spacing:.065em}}
-.tag span{font-weight:400;color:var(--muted)}
-article h3{margin:22px 0 14px;font-size:34px;letter-spacing:-.036em;max-width:415px;line-height:1.1}
-article p{color:var(--muted);max-width:445px}
-article .actions{padding-top:26px;margin-top:auto;font-size:14px;gap:18px}
-article a:first-child{color:var(--teal)}
-#dashboards{padding:58px 0 70px;background:#e5efea}
-#dashboards .sectionhead p{max-width:320px}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.tile{text-decoration:none;position:relative;padding:19px 20px;min-height:170px;border-radius:9px;background:var(--ink);display:flex;flex-direction:column;justify-content:space-between;color:#fff}
-.tile:hover{color:var(--mint);background:#153f4d}
-.tile .tag{font-size:11px;letter-spacing:.07em;color:#c8dcdf}
-.tile .num{color:var(--mint);font-size:37px;letter-spacing:-.03em;margin:12px 0 2px}
-.tile:nth-child(2n) .num{color:var(--amber)}
-.tile small{color:#d5e3e7;font-size:13px}
-.tile b{position:absolute;top:14px;right:17px;font-size:20px;font-weight:400}
-.tile strong{margin-top:15px;font-size:15px}
-.search{gap:12px;flex-wrap:wrap}
-.search input{border-color:#9ab1aa;width:min(300px,100%);padding:10px 14px}
-#count{color:var(--muted);font-size:14px}
-#library{border:none;padding-top:64px}
-.row{border-top:1px solid var(--rule);gap:30px;padding:21px 0}
-.row strong{width:25%;line-height:1.35}
-.row p{color:var(--muted);flex:1;font-size:15px}
-.row small{display:block;font-size:12px;color:var(--teal);font-weight:400;margin-top:6px}
-.row a{color:var(--teal);font-size:14px;font-weight:bold;white-space:nowrap}
-[hidden]{display:none!important}
-.about{display:grid;grid-template-columns:1fr 1.3fr;gap:52px}
-.about h2{margin:15px 0 0}.about p{font-size:18px;color:var(--muted);margin-bottom:14px}
-footer{color:white;background:var(--ink)}
-footer .wrap{min-height:100px;flex-wrap:wrap;padding-top:28px;padding-bottom:28px}
-footer a{margin-right:18px}
-footer a:last-child{margin-right:0}
-.skip{position:absolute;top:-60px;background:white;padding:8px}.skip:focus{top:5px}
-@media(max-width:980px){.wrap{padding:0 30px}.hero{gap:4%;padding:54px 0}.panel{padding:25px 22px}.panel h2{font-size:28px}.tiles{grid-template-columns:1fr 1fr}.actions{gap:15px}.intro{font-size:17px}article{padding:24px}h1{font-size:58px}.cta{padding:12px 15px}}
-@media(max-width:760px){.wrap{padding:0 21px}nav{height:auto;padding:21px 0 14px;flex-wrap:wrap;gap:15px}.links{width:100%;gap:0;justify-content:space-between;font-size:14px}.brand{font-size:19px}.brand svg{width:30px}.hero,.about,.featured{grid-template-columns:1fr;gap:32px}.hero{padding:43px 0}.intro{max-width:550px}h1{margin:18px 0 19px;font-size:clamp(49px,11vw,67px)}.actions{margin-top:22px;font-size:14px}.panel{padding:24px 21px}.tally b{font-size:23px}.featured{gap:16px}.band,#dashboards,#library{padding:42px 0}.sectionhead{align-items:start;flex-direction:column;gap:14px;margin-bottom:22px}.sectionhead p{max-width:none}article h3{font-size:29px;margin:17px 0 13px}article{padding:23px 20px}.tile{padding:16px}.tile .num{font-size:32px}.row{flex-direction:column;gap:10px;align-items:start}.row strong{width:100%}.about{gap:24px}.about p{font-size:16px}.tag{font-size:11px}.paneltop a{font-size:12px}.search{width:100%}.search input{flex:1;min-width:160px}footer{font-size:14px}}
-@media(max-width:520px){.tiles{grid-template-columns:1fr;gap:10px}.tile{min-height:0;padding:17px 19px;display:grid;grid-template-columns:1.1fr 1fr;gap:4px;align-items:center}.tile .tag{grid-column:1/3}.tile .num{font-size:29px;grid-column:1;grid-row:2;margin:3px 0}.tile small{grid-row:3;grid-column:1/3}.tile strong{grid-column:2;grid-row:2;margin:0;font-size:14px;text-align:right}.tile b{top:8px}.paneltop{gap:4px}.paneltop .tag{font-size:10px}.scope label{font-size:12px}.panel h2{font-size:26px}.tally{gap:6px}.cta{gap:9px}.paneltop a{white-space:nowrap}article .actions{gap:13px;font-size:13px}}
-.contact{margin-top:24px;font-size:clamp(16px,1.55vw,20px);color:var(--teal);overflow-wrap:anywhere}
-.about .note{border-top:1px solid var(--rule);font-size:14px;padding-top:16px;margin:22px 0 0}
-.about strong{color:var(--ink)}
-.about>div{min-width:0}
-footer .wrap>div{display:flex;flex-wrap:wrap;row-gap:10px}
-</style>
-</head>
-<body id="top">
-<a href="#work" class="skip">Skip to case studies</a>
-<div class="wrap"><nav aria-label="Main"><a href="#top" class="brand"><svg aria-hidden="true" viewBox="0 0 44 44"><rect width="44" height="44" rx="10" fill="#102b3a"/><path fill="#71e2c5" d="M9 33V20h6v13zm10 0V10h6v23zm10 0V16h6v17z"/></svg>Saurabh Malik</a>
-<div class="links"><a href="#work">Work</a><a href="#dashboards">Dashboards</a><a href="#library">More cases</a><a href="#about">About</a><a href="https://www.linkedin.com/in/saurabh-malik1208/">LinkedIn <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div></nav></div>
-<main>
-<div class="wrap">
-<section class="hero" aria-label="Introduction">
-<div><div class="eyebrow">Analytics portfolio</div>
-<h1>Data &amp; business<br><em>analyst</em></h1>
-<p class="intro">I’m Saurabh Malik. I have 3+ years of experience building Power BI dashboards, improving SQL performance and automating reports. Here’s how I check the numbers behind decisions about pricing, budgets and capacity.</p>
-<div class="actions"><a class="cta" href="#work">Explore six projects <span aria-hidden="true">↓</span></a><a href="saurabh-malik-resume.pdf">Résumé (PDF) <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div>
-</div>
-<div class="panel">
-<div class="paneltop"><span class="tag">Interactive · Retail</span><a href="dashboards/ecommerce.html">Full audit <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div>
-<h2>Which margin should finance use?</h2>
-<div class="scope"><label for="scope">Order scope</label><select id="scope"><option>All rows</option><option>Complete or closed rows</option><option>Complete rows</option><option>Fully completed orders</option></select></div>
-<div aria-live="polite" aria-atomic="true" id="comparison">
-<div class="bar"><div>Average row margin <b id="v0">10.86%</b></div><div class="rail"><span id="bar0" style="width:90.49%"></span></div></div>
-<div class="bar"><div>Sales-weighted margin <b id="v1">10.79%</b></div><div class="rail"><span id="bar1" style="width:89.91%"></span></div></div>
-<div class="bar"><div>Recorded profit ÷ sales <b id="v2">9.43%</b></div><div class="rail"><span id="bar2" style="width:78.56%"></span></div></div>
-<div class="tally"><span>Implied less recorded profit</span><b id="gap">$360,387</b></div>
-<p><span id="flags">7,416 of 110,764</span> rows need review. The gap is an unexplained difference between two fields.</p>
-</div></div></section>
-<section class="band" id="work"><div class="sectionhead"><h2>Selected work</h2><p>Six decisions from my independent projects. <a href="saurabh-malik.pdf">One-page summary (PDF) <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></p></div>
-<div class="featured">
-<article>
-<div class="tag">01 / Healthcare<span>Power BI · SQL · Excel</span></div>
-<h3>How should 15 providers share 400 MRI slots?</h3>
-<p>I capped each Scottish provider’s share at the number of waits over 13 weeks. That raised potential matches from <strong>284 to 400</strong>. With a two-month booking delay, giving more slots to longer queues helped in seven of eight tests.</p>
-<div class="actions"><a href="dashboards/mri.html" aria-label="Dashboard for healthcare">Dashboard <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a><a href="https://github.com/Galilio1208/Healthcare-Capacity-Planning-Analytics" aria-label="GitHub for healthcare">GitHub</a><a href="https://github.com/Galilio1208/Healthcare-Capacity-Planning-Analytics/tree/main/powerbi" aria-label="Power BI model for healthcare">Power BI model</a></div>
-</article>
-<article>
-<div class="tag">02 / Energy<span>Tableau · Python</span></div>
-<h3>When should a utility ask customers to cut demand?</h3>
-<p>I replayed four California summers with a limit of 12 requests to cut demand per season. A fixed trigger earned $637.50 more per MW per summer on average. Pacing calls cut the worst modeled loss from <strong>$9,075 to $150</strong> per MW.</p>
-<div class="actions"><a href="dashboards/energy.html" aria-label="Dashboard for energy">Dashboard <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a><a href="https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics" aria-label="GitHub for energy">GitHub</a><a href="https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics/tree/main/tableau" aria-label="Tableau workbook for energy">Tableau workbook</a></div>
-</article>
-<article>
-<div class="tag">03 / Ecommerce<span>Excel · Python</span></div>
-<h3>Can finance trust the dashboard margin?</h3>
-<p>The dashboard averaged 10.86% across rows. Recorded profit divided by sales was 9.43%. I traced <strong>7,416 exceptions</strong> to three categories and recommended checking Cardio Equipment first, before changing prices.</p>
-<div class="actions"><a href="dashboards/ecommerce.html" aria-label="Dashboard for ecommerce">Dashboard <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a><a href="https://github.com/Galilio1208/ecommerce-dashboard" aria-label="GitHub for ecommerce">GitHub</a><a href="https://github.com/Galilio1208/ecommerce-dashboard/blob/main/BUSINESS_CASE.md" aria-label="Business case for ecommerce">Business case</a></div>
-</article>
-<article>
-<div class="tag">04 / SaaS<span>dbt · DuckDB · SQL</span></div>
-<h3>What did 43.1% revenue growth hide?</h3>
-<p>I rebuilt monthly recurring revenue from simulated contracts. New sales masked a drop in revenue from existing customers, who retained <strong>83.73%</strong> of their starting value. A pilot on the Growth plan would need to prevent about 4.85% of cancellations to break even.</p>
-<div class="actions"><a href="dashboards/saas-revenue.html" aria-label="Dashboard for saas">Dashboard <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a><a href="https://github.com/Galilio1208/saas-revenue-analytics" aria-label="GitHub for saas">GitHub</a><a href="https://github.com/Galilio1208/saas-revenue-analytics/tree/main/models" aria-label="dbt models for saas">dbt models</a></div>
-</article>
-<article>
-<div class="tag">05 / Invoice approvals<span>Python · SQLite · REST</span></div>
-<h3>Which invoices need a second approver?</h3>
-<p>My prototype requires two approvers when the invoice or order reaches $10,000. Of eight simulated invoices, it matched two automatically, sent three for review and blocked <strong>three worth $10,500</strong> pending investigation.</p>
-<div class="actions"><a href="https://github.com/Galilio1208/invoice-exception-automation" aria-label="Approval rules for invoice approvals">Approval rules <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a><a href="https://github.com/Galilio1208/invoice-exception-automation/blob/main/example.json" aria-label="Audit trail for invoice approvals">Audit trail</a><a href="https://github.com/Galilio1208/invoice-exception-automation/blob/main/test_workflow.py" aria-label="Tests for invoice approvals">Tests</a></div>
-</article>
-<article>
-<div class="tag">06 / Motor insurance<span>Power BI · DAX</span></div>
-<h3>Can a claims report justify a rate change?</h3>
-<p>Rows with zero claim frequency account for <strong>72.4%</strong> of the reported amount. I traced the Power BI measures back to Excel. I would hold off on rate changes until the team confirms what counts as a loss and how long each policy was in force.</p>
-<div class="actions"><a href="https://github.com/Galilio1208/Insurance-Risk-Claim-Analysis" aria-label="Claims analysis for motor insurance">Claims analysis <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a><a href="https://github.com/Galilio1208/Insurance-Risk-Claim-Analysis/blob/main/reconcile.dax" aria-label="DAX checks for motor insurance">DAX checks</a><a href="https://github.com/Galilio1208/Insurance-Risk-Claim-Analysis/blob/main/Insurance_and_Claim_Report.pbit" aria-label="Power BI template for motor insurance">Power BI template</a></div>
-</article>
-</div></section></div>
-<section id="dashboards"><div class="wrap">
-<div class="sectionhead"><h2>Interactive dashboards</h2><p>Change a decision rule, examine an exception or test a budget. Each dashboard runs in your browser.</p></div>
-<div class="tiles">
-<a class="tile" href="dashboards/mri.html"><span class="tag">MRI planning</span><b aria-hidden="true"><svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></b><span class="num">400 slots</span><small>illustrative expansion</small><strong>Allocate slots</strong></a>
-<a class="tile" href="dashboards/energy.html"><span class="tag">Peak demand</span><b aria-hidden="true"><svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></b><span class="num">12 calls</span><small>maximum per summer</small><strong>Test a trigger</strong></a>
-<a class="tile" href="dashboards/ecommerce.html"><span class="tag">Retail margins</span><b aria-hidden="true"><svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></b><span class="num">7,416</span><small>rows flagged for review</small><strong>Audit margins</strong></a>
-<a class="tile" href="dashboards/saas-revenue.html"><span class="tag">SaaS revenue</span><b aria-hidden="true"><svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></b><span class="num">83.73%</span><small>annual net revenue retention</small><strong>Explore churn</strong></a>
-<a class="tile" href="dashboards/customer-retention.html"><span class="tag">Customer value</span><b aria-hidden="true"><svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></b><span class="num">322</span><small>candidates for a pilot</small><strong>Price outreach</strong></a>
-<a class="tile" href="dashboards/election.html"><span class="tag">India 2024</span><b aria-hidden="true"><svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></b><span class="num">48 votes</span><small>smallest contested margin</small><strong>Inspect seats</strong></a>
-<a class="tile" href="dashboards/budget-variance.html"><span class="tag">Parcel finance</span><b aria-hidden="true"><svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></b><span class="num">$0.22</span><small>needed per remaining parcel</small><strong>Rework the plan</strong></a>
-<a class="tile" href="dashboards/credit-risk.html"><span class="tag">Credit risk</span><b aria-hidden="true"><svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></b><span class="num">4.38%</span><small>modeled downturn loss rate</small><strong>Stress the budget</strong></a>
-</div></div></section>
-<div class="wrap"><section id="library" class="band">
-<div class="sectionhead"><h2>More case studies</h2><div class="search"><input id="search" type="search" aria-label="Search additional projects by topic or tool" placeholder="Search by topic or tool"><span aria-live="polite" id="count">8 studies</span></div></div>
-<div id="list">
-<div class="row" data-keys="retail clv churn machine learning"><strong>Customer retention<small>SQL · Python · UCI Online Retail</small></strong><p>A 90-day lapse forecast overshot the observed rate by 17 percentage points for 322 potential pilot customers.</p><a aria-label="Read Customer retention" href="https://github.com/Galilio1208/customer-retention-analysis">View study <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div>
-<div class="row" data-keys="public data governance seats electoral"><strong>India’s 2024 election<small>SQL · SQLite</small></strong><p>All 542 contested margins reconciled. A separate check against state IDs caught 418 conflicting labels.</p><a aria-label="Read India’s 2024 election" href="https://github.com/Galilio1208/Indian-Election-Result-2024-">View study <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div>
-<div class="row" data-keys="finance fp&amp;a power bi forecast"><strong>Parcel delivery budget<small>Excel · Power Query · DAX</small></strong><p>At unchanged volume, closing a projected $217,395 profit gap takes $0.22 per remaining parcel.</p><a aria-label="Read Parcel delivery budget" href="https://github.com/Galilio1208/parcel-budget-variance">View study <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div>
-<div class="row" data-keys="credit banking finance power bi machine learning"><strong>Credit risk<small>Python · scikit-learn · SQL</small></strong><p>A 3% loss budget covers the base case. The downturn scenario leaves a $294,354 shortfall.</p><a aria-label="Read Credit risk" href="https://github.com/Galilio1208/credit-risk-stress-testing">View study <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div>
-<div class="row" data-keys="transportation pandas"><strong>Aviation safety<small>Excel · Python</small></strong><p>Landing had the most accidents in this historical sample. Maneuvering had a higher proportion with serious or fatal injuries.</p><a aria-label="Read Aviation safety" href="https://github.com/Galilio1208/aviation-accident-dashboard">View study <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div>
-<div class="row" data-keys="retail pandas"><strong>Grocery assortment<small>Python · Jupyter</small></strong><p>Tier 3 led on the sum of the Sales field. Across 1,259 products common to all tiers, each tier averaged 140.63.</p><a aria-label="Read Grocery assortment" href="https://github.com/Galilio1208/Blinkit-Sales-Analysis-using-Python">View study <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div>
-<div class="row" data-keys="data engineering sql python operations"><strong>Field service warehouse<small>PostgreSQL · Docker · Airflow</small></strong><p>Only one depot could cover the cost of another shift. It would need to cut late-response credits by 23.91% to break even.</p><a aria-label="Read Field service warehouse" href="https://github.com/Galilio1208/field-service-warehouse">View study <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div>
-<div class="row" data-keys="marketing ads meta"><strong>Advertising efficiency<small>Power BI · DAX</small></strong><p>At the displayed conversion rates, Instagram would need a 6.7% lower price per thousand impressions to match Facebook’s cost per purchase.</p><a aria-label="Read Advertising efficiency" href="https://github.com/Galilio1208/Meta-Ad-Analysis">View study <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.04em" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16 16 4M5 4h11v11"/></svg></a></div>
-</div><p id="empty" hidden>No matching studies. Try SQL, finance or Python.</p></section>
-<section class="band about" id="about">
-<div><div class="eyebrow">About me</div><h2>Experience<br>and contact</h2>
-<div class="contact"><a href="mailto:saurabhmalik1208@gmail.com">saurabhmalik1208@gmail.com</a></div>
-<div class="actions"><a class="cta" href="saurabh-malik-resume.pdf">View résumé (PDF)</a><a href="https://www.linkedin.com/in/saurabh-malik1208/">LinkedIn</a><a href="https://github.com/Galilio1208">GitHub</a></div></div>
-<div><p>At <strong>Emonics</strong>, I track candidates from submission to interview, offer and start. I use SQL and Power Query to count each person once per opening, so recruiters can compare sources without double-counting repeat submissions.</p>
-<p>At <strong>Infosys</strong>, I reviewed execution plans and tuned database indexes to cut query time from 12 seconds to 4. Automating scheduled reports reduced manual engineering effort by about 40%.</p>
-<p>I also research education funders for <strong>Top Parent</strong>. My work includes checking previous outreach and identifying potential introductions.</p>
-<p class="note">The portfolio studies are independent of my employers. The credit, subscription, parcel, field service and invoice examples use simulated records.</p></div></section></div>
-</main>
-<footer><div class="wrap"><strong>Saurabh Malik · Data &amp; Business Analyst</strong><div><a href="saurabh-malik-resume.pdf">Résumé</a><a href="saurabh-malik.pdf">Portfolio PDF</a><a href="#top">Back to top ↑</a></div></div></footer>
-<script>
-const get=id=>document.getElementById(id);
-const measures=[[10.8584, 10.7887, 9.4274, 360387.1423, 7416.0, 110764.0], [10.9709, 10.9289, 9.3827, 209938.6348, 4164.0, 55834.0], [10.895, 10.8398, 9.3532, 153830.7799, 3062.0, 42382.0], [10.6941, 10.8263, 9.1813, 90254.243, 1607.0, 21479.0]];
-const number=n=>n.toLocaleString('en-US');
-function update(){
- const row=measures[get('scope').selectedIndex];
- for(let i=0;i<3;i++){get('v'+i).textContent=row[i].toFixed(2)+'%';get('bar'+i).style.width=row[i]*100/12+'%'}
- get('gap').textContent='$'+number(Math.round(row[3]));
- get('flags').textContent=number(row[4])+' of '+number(row[5]);
-}
-function filter(){
- const query=get('search').value.trim().toLowerCase().split(/\s+/);
- let n=0;
- for(const el of document.querySelectorAll('.row')){
-  el.hidden=!query.every(q=>(el.textContent+' '+el.dataset.keys).toLowerCase().includes(q));
-  if(!el.hidden)n++;
- }
- get('count').textContent=n+(n===1?' study':' studies');
- get('empty').hidden=!!n;
-}
-get('scope').addEventListener('change',update);
-get('search').addEventListener('input',filter);
-update();filter();
-</script>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saurabh Malik | Data &amp; Business Analyst</title><meta name="description" content="Explore 14 analytics projects with interactive dashboards, two-minute walkthroughs, business requirements and reproducible analysis in SQL, Python, Excel, Power BI and Tableau."><meta name="theme-color" content="#faf9f4">
+<link rel="canonical" href="https://galilio1208.github.io/Galilio1208/"><meta property="og:title" content="Saurabh Malik | Data &amp; Business Analyst"><meta property="og:description" content="Explore 14 analytics projects with interactive dashboards, two-minute walkthroughs, business requirements and reproducible analysis in SQL, Python, Excel, Power BI and Tableau.">
+<meta property="og:url" content="https://galilio1208.github.io/Galilio1208/"><meta property="og:type" content="website">
+<meta property="og:image" content="https://galilio1208.github.io/Galilio1208/preview.png"><meta property="og:image:alt" content="Saurabh Malik · Data and business analyst">
+<meta name="twitter:card" content="summary_large_image"><meta name="author" content="Saurabh Malik">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "name": "Saurabh Malik | Data & Business Analyst", "description": "Explore 14 analytics projects with interactive dashboards, two-minute walkthroughs, business requirements and reproducible analysis in SQL, Python, Excel, Power BI and Tableau.", "url": "https://galilio1208.github.io/Galilio1208/", "mainEntity": {"@type": "Person", "name": "Saurabh Malik", "jobTitle": "Data & Business Analyst", "url": "https://galilio1208.github.io/Galilio1208/", "sameAs": ["https://github.com/Galilio1208", "https://www.linkedin.com/in/saurabh-malik1208/"]}}</script>
+<script src="assets/site.js" defer></script></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a>
+<header class="wrap"><nav aria-label="Main">
+<a class="brand" href="#top"><svg aria-hidden="true" width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#0d3938"/><path d="M8 26V17h5v9zm8 0V12h5v14zm8 0V7h5v19z" fill="#96e0bd"/><path d="M8 14V9h5v5z" fill="#ffb275"/></svg>Saurabh Malik</a>
+<div class="navlinks"><a href="#work">Featured</a><a href="#library">All projects</a><a href="#writing">Writing</a><a href="#about">About</a></div>
+<a class="resume" href="saurabh-malik-resume.pdf">Résumé <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+</nav></header>
+<main id="main"><div class="wrap">
+<section class="hero">
+<div><p class="eyebrow">Analytics portfolio</p><h1>Data &amp; business<br><em>analyst.</em></h1>
+<p class="lede">I’m Saurabh Malik. I use SQL, Python and Power BI to help teams plan capacity, understand revenue and catch reporting errors.</p>
+<div class="actions"><a class="btn" href="#work">Explore my work ↓</a><a href="saurabh-malik.pdf">Portfolio brief <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></div>
+<div class="hero-chart">
+<div class="pair"><span class="chip"><i></i> Interactive study</span><a href="cases/energy.html">Energy case <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+<h2>California’s summer peaks</h2>
+<div class="pair peak"><div aria-live="polite" id="peak"><strong>51,104</strong> MW <small>SEP 6, 2022</small></div>
+<div class="years" role="group" aria-label="Compare summers"><button aria-pressed="true">2022</button><button aria-pressed="false">2023</button><button aria-pressed="false">2024</button><button aria-pressed="false">2025</button></div></div>
+<div id="curve" role="img" aria-label="Daily maximum California ISO power demand, July to September"></div>
+<div class="pair chartfoot"><span>Daily peak demand · MW</span><a href="https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics/blob/main/outputs/daily_decisions.csv">EIA data <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></div></section>
+<script type="application/json" id="values">{"2022": [34891, 30305, 27520, 28732, 33668, 33684, 35052, 35762, 34354, 36676, 39274, 36782, 36715, 37488, 38523, 38856, 37935, 41301, 41125, 40227, 39186, 38271, 35019, 35039, 37377, 37701, 37816, 37589, 37614, 35899, 34829, 38462, 41319, 41733, 39281, 38113, 36588, 36667, 39796, 40301, 40848, 40789, 40009, 38670, 39129, 43089, 44934, 42453, 41434, 40669, 37917, 36250, 40294, 41838, 41471, 41157, 40099, 35740, 34421, 38512, 41760, 44927, 46868, 45432, 43611, 43694, 48456, 51104, 49520, 48151, 42734, 34283, 36713, 38154, 34791, 32766, 31661, 31380, 28166, 27443, 29841, 30877, 30393, 32088, 35065, 34829, 34752, 38708, 38400, 38440, 35837, 33191], "2023": [35936, 35484, 35040, 30264, 32597, 31438, 30637, 29052, 28988, 33997, 36882, 37571, 38202, 39975, 38873, 39132, 42211, 40125, 40729, 41916, 41211, 38575, 35317, 40558, 43084, 42707, 40658, 38752, 37727, 37878, 38741, 38896, 37166, 35098, 36571, 37457, 38973, 40460, 37115, 35806, 34543, 34887, 35169, 36284, 41273, 43056, 44007, 42249, 38596, 32681, 30574, 32205, 36136, 40090, 37623, 35841, 34435, 36943, 42579, 42504, 42021, 37824, 32491, 30130, 28419, 30867, 33043, 34320, 35802, 38454, 36290, 36274, 36417, 35498, 34471, 33977, 32668, 29103, 28709, 30961, 31065, 30412, 29097, 28225, 27979, 28782, 30729, 31656, 31184, 30492, 28376, 25350], "2024": [38956, 41428, 42598, 38211, 42126, 40642, 39261, 41249, 40913, 43417, 43602, 39709, 35833, 35303, 37333, 36824, 37114, 39279, 41418, 39059, 36766, 43010, 44561, 44673, 44727, 40013, 32220, 32379, 35321, 36115, 38344, 39147, 40560, 39811, 39125, 42281, 43106, 40645, 39153, 39492, 38175, 36678, 39249, 38677, 39009, 39628, 39105, 33347, 34125, 39298, 40120, 39140, 35427, 31432, 29360, 31451, 37869, 39222, 37732, 35787, 35154, 35033, 34618, 36592, 41881, 44418, 47571, 46804, 42567, 42998, 45112, 38179, 32839, 31672, 32145, 30649, 27704, 28769, 29092, 28988, 29433, 28665, 28512, 30705, 35928, 35404, 31468, 31597, 32743, 29673, 29497, 34947], "2025": [35487, 34009, 32562, 29506, 30993, 32165, 34259, 35238, 36823, 39513, 37780, 34493, 34164, 36645, 34443, 33355, 33756, 32957, 31770, 31078, 31299, 30883, 32038, 32199, 30347, 28395, 29673, 33780, 34661, 34821, 35140, 34544, 33025, 32748, 34757, 35552, 39804, 41198, 40577, 37498, 37018, 38848, 37768, 36655, 35293, 34674, 31783, 31999, 35258, 37701, 40881, 43860, 43028, 38020, 38905, 40192, 38730, 38959, 35843, 38175, 38953, 39587, 41525, 42408, 42063, 39517, 36797, 34593, 35412, 36444, 33240, 31809, 31509, 31533, 29804, 31449, 37938, 40961, 39337, 34691, 34952, 33302, 31091, 36711, 39456, 36057, 32901, 31565, 28711, 28629, 30965, 30779]}</script>
+<section class="band" id="work"><div class="sectiontitle"><div><p class="eyebrow">01 / Featured projects</p><h2>Selected work</h2></div>
+<a href="#library">All 14 projects <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M1 8h14M9 2l6 6-6 6"/></svg></a></div><div class="featured"><article class="feature">
+<a href="cases/mri.html" class="plot" aria-label="Allocating 400 MRI appointments"><img width="540" height="220" alt="" src="assets/mri.svg"></a>
+<div class="copy"><div class="meta"><span>01 / Healthcare</span><span>Power BI · SQL</span></div>
+<h3><a href="cases/mri.html">Allocating 400 MRI appointments</a></h3><p>Checking eligibility raised potential matches to long waits from 284 to 400.</p>
+<div class="actions"><a href="cases/mri.html">Case study <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M1 8h14M9 2l6 6-6 6"/></svg></a><a href="https://github.com/Galilio1208/Healthcare-Capacity-Planning-Analytics">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></div></article><article class="feature">
+<a href="cases/energy.html" class="plot" aria-label="Timing peak demand calls"><img width="540" height="220" alt="" src="assets/energy.svg"></a>
+<div class="copy"><div class="meta"><span>02 / Energy</span><span>Tableau · Python</span></div>
+<h3><a href="cases/energy.html">Timing peak demand calls</a></h3><p>Pacing the calls reduced the worst modeled summer loss from $9,075 to $150 per MW.</p>
+<div class="actions"><a href="cases/energy.html">Case study <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M1 8h14M9 2l6 6-6 6"/></svg></a><a href="https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></div></article><article class="feature">
+<a href="cases/ecommerce.html" class="plot" aria-label="Reconciling the margin report"><img width="540" height="220" alt="" src="assets/ecommerce.svg"></a>
+<div class="copy"><div class="meta"><span>03 / Retail</span><span>Excel · Python</span></div>
+<h3><a href="cases/ecommerce.html">Reconciling the margin report</a></h3><p>Three categories account for 7,416 rows with conflicting margin and profit figures.</p>
+<div class="actions"><a href="cases/ecommerce.html">Case study <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M1 8h14M9 2l6 6-6 6"/></svg></a><a href="https://github.com/Galilio1208/ecommerce-dashboard">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></div></article><article class="feature">
+<a href="cases/saas-revenue.html" class="plot" aria-label="Finding churn behind growth"><img width="540" height="220" alt="" src="assets/saas-revenue.svg"></a>
+<div class="copy"><div class="meta"><span>04 / Software</span><span>dbt · DuckDB</span></div>
+<h3><a href="cases/saas-revenue.html">Finding churn behind growth</a></h3><p>Customers active a year earlier retained just 83.73% of their starting monthly revenue.</p>
+<div class="actions"><a href="cases/saas-revenue.html">Case study <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M1 8h14M9 2l6 6-6 6"/></svg></a><a href="https://github.com/Galilio1208/saas-revenue-analytics">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></div></article><article class="feature">
+<a href="cases/invoices.html" class="plot" aria-label="Automating invoice approvals"><img width="540" height="220" alt="" src="assets/invoices.svg"></a>
+<div class="copy"><div class="meta"><span>05 / Finance</span><span>Python · SQLite</span></div>
+<h3><a href="cases/invoices.html">Automating invoice approvals</a></h3><p>Three of eight test invoices, worth $10,500 in total, required investigation before payment.</p>
+<div class="actions"><a href="cases/invoices.html">Case study <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M1 8h14M9 2l6 6-6 6"/></svg></a><a href="https://github.com/Galilio1208/invoice-exception-automation">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></div></article><article class="feature">
+<a href="cases/insurance.html" class="plot" aria-label="Checking claims before repricing"><img width="540" height="220" alt="" src="assets/insurance.svg"></a>
+<div class="copy"><div class="meta"><span>06 / Insurance</span><span>Power BI · DAX</span></div>
+<h3><a href="cases/insurance.html">Checking claims before repricing</a></h3><p>Zero-frequency rows carry 72.4% of the displayed claim amount.</p>
+<div class="actions"><a href="cases/insurance.html">Case study <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M1 8h14M9 2l6 6-6 6"/></svg></a><a href="https://github.com/Galilio1208/Insurance-Risk-Claim-Analysis">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></div></article></div></section></div>
+<section class="gallery" id="library"><div class="wrap">
+<div id="dashboards" class="sectiontitle"><div><p class="eyebrow">02 / Project library</p><h2>Explore all projects</h2></div><span id="count" aria-live="polite">14 projects</span></div>
+<div class="paths" role="group" aria-label="Filter by primary discipline"><button aria-pressed="true">All projects</button><button aria-pressed="false">Data analysis</button><button aria-pressed="false">Business analysis</button></div>
+<div class="filters"><label>Search<input id="search" type="search" placeholder="Search titles, topics or tools"></label>
+<label>Industry<select id="industry"><option value="">All industries</option><option>Aviation</option><option>Energy</option><option>Finance</option><option>Healthcare</option><option>Insurance</option><option>Logistics</option><option>Marketing</option><option>Operations</option><option>Public data</option><option>Retail</option><option>Software</option></select></label>
+<label>Tool<select id="tool"><option value="">All tools</option><option>Airflow</option><option>DAX</option><option>Docker</option><option>DuckDB</option><option>Excel</option><option>Jupyter</option><option>PostgreSQL</option><option>Power BI</option><option>Power Query</option><option>Python</option><option>REST API</option><option>SQL</option><option>SQLite</option><option>Tableau</option><option>dbt</option><option>scikit-learn</option></select></label><button id="clear">Reset filters</button></div>
+<div id="list"><div class="row" data-focus="Business analysis" data-sector="Healthcare" data-tools="Power BI,SQL,Excel,Python">
+<div><small>Healthcare / Business analysis</small><h3><a href="cases/mri.html">Allocating 400 MRI appointments</a></h3></div>
+<p>Power BI · SQL · Excel · Python</p><div class="actions"><a href="dashboards/mri.html" aria-label="Dashboard for Allocating 400 MRI appointments">Dashboard <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/Galilio1208/Healthcare-Capacity-Planning-Analytics" aria-label="GitHub for Allocating 400 MRI appointments">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></div><div class="row" data-focus="Data analysis" data-sector="Energy" data-tools="Tableau,Python,SQL,Excel">
+<div><small>Energy / Data analysis</small><h3><a href="cases/energy.html">Timing peak demand calls</a></h3></div>
+<p>Tableau · Python · SQL · Excel</p><div class="actions"><a href="dashboards/energy.html" aria-label="Dashboard for Timing peak demand calls">Dashboard <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics" aria-label="GitHub for Timing peak demand calls">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></div><div class="row" data-focus="Data analysis" data-sector="Retail" data-tools="Excel,Python">
+<div><small>Retail / Data analysis</small><h3><a href="cases/ecommerce.html">Reconciling the margin report</a></h3></div>
+<p>Excel · Python</p><div class="actions"><a href="dashboards/ecommerce.html" aria-label="Dashboard for Reconciling the margin report">Dashboard <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/Galilio1208/ecommerce-dashboard" aria-label="GitHub for Reconciling the margin report">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></div><div class="row" data-focus="Data analysis" data-sector="Software" data-tools="dbt,DuckDB,SQL">
+<div><small>Software / Data analysis</small><h3><a href="cases/saas-revenue.html">Finding churn behind growth</a></h3></div>
+<p>dbt · DuckDB · SQL</p><div class="actions"><a href="dashboards/saas-revenue.html" aria-label="Dashboard for Finding churn behind growth">Dashboard <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/Galilio1208/saas-revenue-analytics" aria-label="GitHub for Finding churn behind growth">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></div><div class="row" data-focus="Business analysis" data-sector="Finance" data-tools="Python,SQLite,REST API">
+<div><small>Finance / Business analysis</small><h3><a href="cases/invoices.html">Automating invoice approvals</a></h3></div>
+<p>Python · SQLite · REST API</p><div class="actions"><a href="dashboards/invoices.html" aria-label="Dashboard for Automating invoice approvals">Dashboard <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/Galilio1208/invoice-exception-automation" aria-label="GitHub for Automating invoice approvals">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></div><div class="row" data-focus="Business analysis" data-sector="Insurance" data-tools="Power BI,DAX,Excel,Python">
+<div><small>Insurance / Business analysis</small><h3><a href="cases/insurance.html">Checking claims before repricing</a></h3></div>
+<p>Power BI · DAX · Excel · Python</p><div class="actions"><a href="dashboards/insurance.html" aria-label="Dashboard for Checking claims before repricing">Dashboard <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/Galilio1208/Insurance-Risk-Claim-Analysis" aria-label="GitHub for Checking claims before repricing">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></div><div class="row" data-focus="Data analysis" data-sector="Retail" data-tools="Python,SQL">
+<div><small>Retail / Data analysis</small><h3><a href="cases/customer-retention.html">Testing a customer lapse forecast</a></h3></div>
+<p>Python · SQL</p><div class="actions"><a href="dashboards/customer-retention.html" aria-label="Dashboard for Testing a customer lapse forecast">Dashboard <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/Galilio1208/customer-retention-analysis" aria-label="GitHub for Testing a customer lapse forecast">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></div><div class="row" data-focus="Data analysis" data-sector="Public data" data-tools="SQL,SQLite,Python">
+<div><small>Public data / Data analysis</small><h3><a href="cases/election.html">Auditing India’s 2024 election data</a></h3></div>
+<p>SQL · SQLite · Python</p><div class="actions"><a href="dashboards/election.html" aria-label="Dashboard for Auditing India’s 2024 election data">Dashboard <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/Galilio1208/Indian-Election-Result-2024-" aria-label="GitHub for Auditing India’s 2024 election data">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></div><div class="row" data-focus="Business analysis" data-sector="Logistics" data-tools="Excel,Power Query,DAX,Python">
+<div><small>Logistics / Business analysis</small><h3><a href="cases/budget-variance.html">Closing a parcel profit gap</a></h3></div>
+<p>Excel · Power Query · DAX · Python</p><div class="actions"><a href="dashboards/budget-variance.html" aria-label="Dashboard for Closing a parcel profit gap">Dashboard <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/Galilio1208/parcel-budget-variance" aria-label="GitHub for Closing a parcel profit gap">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></div><div class="row" data-focus="Data analysis" data-sector="Finance" data-tools="Python,SQL,scikit-learn">
+<div><small>Finance / Data analysis</small><h3><a href="cases/credit-risk.html">Stress testing a credit budget</a></h3></div>
+<p>Python · SQL · scikit-learn</p><div class="actions"><a href="dashboards/credit-risk.html" aria-label="Dashboard for Stress testing a credit budget">Dashboard <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/Galilio1208/credit-risk-stress-testing" aria-label="GitHub for Stress testing a credit budget">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></div><div class="row" data-focus="Data analysis" data-sector="Aviation" data-tools="Excel,Python">
+<div><small>Aviation / Data analysis</small><h3><a href="cases/aviation.html">Separating accident counts from severity</a></h3></div>
+<p>Excel · Python</p><div class="actions"><a href="dashboards/aviation.html" aria-label="Dashboard for Separating accident counts from severity">Dashboard <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/Galilio1208/aviation-accident-dashboard" aria-label="GitHub for Separating accident counts from severity">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></div><div class="row" data-focus="Data analysis" data-sector="Retail" data-tools="Python,Jupyter,Excel">
+<div><small>Retail / Data analysis</small><h3><a href="cases/grocery.html">Comparing grocery assortments</a></h3></div>
+<p>Python · Jupyter · Excel</p><div class="actions"><a href="dashboards/grocery.html" aria-label="Dashboard for Comparing grocery assortments">Dashboard <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/Galilio1208/Blinkit-Sales-Analysis-using-Python" aria-label="GitHub for Comparing grocery assortments">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></div><div class="row" data-focus="Business analysis" data-sector="Operations" data-tools="PostgreSQL,Airflow,Docker,Python">
+<div><small>Operations / Business analysis</small><h3><a href="cases/field-service.html">Pricing a second dispatch shift</a></h3></div>
+<p>PostgreSQL · Airflow · Docker · Python</p><div class="actions"><a href="dashboards/field-service.html" aria-label="Dashboard for Pricing a second dispatch shift">Dashboard <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/Galilio1208/field-service-warehouse" aria-label="GitHub for Pricing a second dispatch shift">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></div><div class="row" data-focus="Business analysis" data-sector="Marketing" data-tools="Power BI,DAX,Python">
+<div><small>Marketing / Business analysis</small><h3><a href="cases/advertising.html">Pricing the advertising funnel</a></h3></div>
+<p>Power BI · DAX · Python</p><div class="actions"><a href="dashboards/advertising.html" aria-label="Dashboard for Pricing the advertising funnel">Dashboard <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/Galilio1208/Meta-Ad-Analysis" aria-label="GitHub for Pricing the advertising funnel">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></div></div><p id="empty" hidden>No matches. Try a different industry or reset the filters.</p></div></section>
+<div class="wrap"><section class="band" id="writing"><p class="eyebrow">03 / Writing</p><h2>Field notes</h2><div class="notes"><a class="note" href="notes/repeat-dispatch.html"><small>Energy planning</small><h3>What happens on the second day of a heat wave? <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M1 8h14M9 2l6 6-6 6"/></svg></h3><p>I replayed four California summers to see how consecutive calls could change a demand response bid.</p></a><a class="note" href="notes/retention-contact-cost.html"><small>Revenue analytics</small><h3>How many extra calls can a retention pilot afford? <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M1 8h14M9 2l6 6-6 6"/></svg></h3><p>I used a synthetic subscription business to put a price on contacting customers who would have stayed.</p></a><a class="note" href="notes/reconciling-margin.html"><small>Excel audit</small><h3>Why did two margin figures disagree? <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M1 8h14M9 2l6 6-6 6"/></svg></h3><p>I traced a 1.43 percentage point gap in an ecommerce workbook from the dashboard back to individual sales rows.</p></a></div></section>
+<section class="twocol" id="about"><div><p class="eyebrow">04 / About me</p><h2>Experience <br>&amp; contact</h2>
+<a class="contact" href="mailto:saurabhmalik1208@gmail.com">saurabhmalik1208@gmail.com</a><div class="actions"><a class="btn" href="saurabh-malik-resume.pdf">View résumé <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://www.linkedin.com/in/saurabh-malik1208/">LinkedIn <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></div>
+<div><p>I have 3+ years of experience in business intelligence, data quality and reporting automation.</p>
+<p>At <strong>Emonics</strong>, I track candidates from submission to interview, offer and start. I use SQL and Power Query to count each person once per opening so repeat submissions don’t inflate the hiring pipeline.</p>
+<p>At <strong>Infosys</strong>, I reviewed execution plans and tuned indexes to cut query time from 12 seconds to 4. Automating scheduled reports reduced manual engineering effort by about 40%.</p>
+<p>I also research education funders for <strong>Top Parent</strong>, checking prior outreach and identifying potential introductions.</p>
+<p class="fine">These studies are independent of my employers. The credit, SaaS, parcel, service and invoice examples use simulated records. Each case describes its evidence and limitations.</p></div></section></div></main>
+<footer><div class="wrap"><div><a class="brand" href="#top"><svg aria-hidden="true" width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#0d3938"/><path d="M8 26V17h5v9zm8 0V12h5v14zm8 0V7h5v19z" fill="#96e0bd"/><path d="M8 14V9h5v5z" fill="#ffb275"/></svg>Saurabh Malik</a><p>Data &amp; Business Analyst</p></div>
+<div><a href="mailto:saurabhmalik1208@gmail.com">Email <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://www.linkedin.com/in/saurabh-malik1208/">LinkedIn <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/Galilio1208">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" class="arr"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div><a href="#top">Back to top ↑</a></div></footer>
 </body></html>

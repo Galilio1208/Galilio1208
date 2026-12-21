@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="220" viewBox="0 0 540 220" role="img">
+<title>Monthly recurring revenue for a simulated SaaS business, December 2024 to December 2025</title>
+<rect width="540" height="220" rx="0" fill="#102B3A"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="27" y="41" fill="#F2F8FB" font-weight="700" text-anchor="start" font-size="25">Monthly recurring revenue</text>
+<text x="27" y="76" fill="#C2D4DB" font-weight="400" text-anchor="start" font-size="20">Simulated subscriptions · December</text>
+<text x="27" y="116" fill="#F2F8FB" font-weight="400" text-anchor="start" font-size="19">2024 total</text>
+<rect x="260" y="101" width="133.00" height="14" fill="#324D5A"/>
+<rect x="260" y="101" width="92.94" height="14" fill="#C2D4DB"/>
+<text x="513" y="116" fill="#C2D4DB" font-weight="700" text-anchor="end" font-size="20">$526,820</text>
+<text x="27" y="155" fill="#F2F8FB" font-weight="400" text-anchor="start" font-size="19">2025 total</text>
+<rect x="260" y="140" width="133.00" height="14" fill="#324D5A"/>
+<rect x="260" y="140" width="133.00" height="14" fill="#71E2C5"/>
+<text x="513" y="155" fill="#71E2C5" font-weight="700" text-anchor="end" font-size="20">$753,877</text>
+<text x="27" y="194" fill="#F2F8FB" font-weight="400" text-anchor="start" font-size="19">2025 from 2024 clients</text>
+<rect x="260" y="179" width="133.00" height="14" fill="#324D5A"/>
+<rect x="260" y="179" width="77.82" height="14" fill="#FFC48A"/>
+<text x="513" y="194" fill="#FFC48A" font-weight="700" text-anchor="end" font-size="20">$441,113</text>
+</g></svg>

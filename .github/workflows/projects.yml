@@ -19,4 +19,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python check_site.py
+      - name: Rebuild pages and verify release files
+        run: |
+          python portfolio/build.py
+          python check_site.py
+          git diff --exit-code -- docs

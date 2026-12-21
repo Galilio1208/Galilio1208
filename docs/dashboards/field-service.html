@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispatch shift planner | Field service</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122e3c;--dim:#4e6671;--line:#d6dfdf;--teal:#006e68;--amber:#a63f1e;--ice:#e8f4ef}
+body{background:#f2f5f4;color:var(--ink);font:15px/1.45 "Segoe UI",Arial,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1240px;padding:0 32px;margin:auto}
+header,.h,.meta,.controls,.switch,.panel,.key{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:20px 0;border-bottom:1px solid #c9d5d5}
+.meta{font-size:13px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase}
+svg{width:33px}
+p,h1,h2,h3{margin:0}
+h1{font-size:clamp(32px,3.8vw,46px);letter-spacing:-1.7px;line-height:1.15}
+h2{font-size:22px;letter-spacing:-.6px}
+h3{font-size:15px}
+p,small,footer{color:var(--dim)}
+small{font-size:13px}
+.title{margin:24px 0}
+.title p{margin-top:6px}
+button,select,input{font:inherit;color:inherit;cursor:pointer}
+button,select{background:white;border:1px solid #bfcece;border-radius:7px;padding:9px 14px;font-size:14px;font-weight:600}
+button:hover{background:var(--ice)}
+:focus-visible{outline:3px solid #2670ca;outline-offset:2px}
+.controls{align-items:stretch;background:white;padding:17px 24px;border:1px solid var(--line);border-radius:12px;gap:32px}
+label,legend{font-size:14px;font-weight:600}
+fieldset{margin:0;padding:0;border:0;min-width:0}legend{padding:0}
+.switch{gap:0}
+.switch button{border-radius:0;padding:9px 15px;background:white;border-color:var(--line)}
+.switch button:first-child{border-radius:6px 0 0 6px}
+.switch button:last-child{border-radius:0 6px 6px 0}
+.switch button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+select,.switch{display:flex;margin-top:7px}
+select{width:145px}
+.range{flex:1}
+input{width:100%;margin:17px 0 0;accent-color:var(--teal)}
+output{color:var(--teal);font-weight:700;font-size:17px}
+.kpis,.grid{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0;gap:16px}
+.kpis{background:#143340;color:white;border-radius:12px;padding:21px 0;gap:0}
+.kpis div{padding:0 25px}
+.kpis div+div{border-left:1px solid #47606a}
+.kpis small,.kpis span{color:#c8dfdf;font-size:14px}
+.kpis b{display:block;font-size:32px;letter-spacing:-.7px;margin:3px 0}
+.kpis b.up{color:#95e7c1}.kpis b.down{color:#ffc294}
+.grid{grid-template-columns:1.45fr 1fr}
+article{background:white;border:1px solid var(--line);border-radius:12px;padding:22px 24px;min-width:0}
+article p{font-size:14px;margin-top:5px}
+#rows{margin-top:17px}
+.month{display:grid;width:100%;grid-template-columns:34px 1fr 89px;gap:12px;align-items:center;background:none;border:0;border-top:1px solid #e3e8e7;border-radius:0;padding:10px 9px;text-align:left;font-size:14px}
+.month[aria-pressed=true],.month:hover,.place[aria-pressed=true]{background:var(--ice)}
+.month strong{text-align:right}
+.track{height:14px;position:relative}
+.track:before{content:"";position:absolute;left:50%;top:-4px;height:22px;width:1px;background:#728795}
+.track i{position:absolute;top:0;height:100%;border-radius:2px}
+.detail{background:#f2f6f4;padding:12px 16px;border-radius:8px;margin-top:13px}
+.detail p{font-size:13px}
+.place{width:100%;border:0;border-top:1px solid var(--line);padding:12px 9px;border-radius:0;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;text-align:right}
+.place span:first-child{text-align:left}
+.head{font-size:12px;color:var(--dim);margin-top:13px;font-weight:500}
+.insight{border-top:1px solid var(--line);margin-top:12px;padding-top:13px}
+footer{font-size:13px;margin:14px 0 22px}
+#export{white-space:nowrap}
+@media(max-width:1000px){
+ .controls{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+ .kpis{grid-template-columns:1fr 1fr;row-gap:18px}.kpis div:nth-child(3){border:0}
+ .grid{grid-template-columns:1fr}select{width:100%}
+ .switch button{flex:1}
+}
+@media(max-width:600px){
+ main{padding:0 15px}.controls{gap:14px;padding:15px;grid-template-columns:1fr}
+ header,.title{align-items:flex-start;flex-wrap:wrap;gap:7px}
+ .meta{font-size:11px}.kpis div{padding:0 12px}.kpis b{font-size:24px}
+ .kpis small,.kpis span{font-size:12px}
+ article{padding:16px}.month{gap:5px;grid-template-columns:30px 1fr 74px;font-size:13px}
+ .place{font-size:13px;padding:10px 5px}.head{font-size:11px}h2{font-size:20px}
+}
+</style></head>
+<body><main>
+<header><div class="meta"><svg viewBox="0 0 32 32" fill="none" stroke="#006e68" stroke-width="2.2" aria-hidden="true"><path d="M3 23V7h16v16M19 12h6l4 6v5H3M7 12h9M7 16h6"/><circle cx="9" cy="24" r="3" fill="white"/><circle cx="23" cy="24" r="3" fill="white"/></svg>Field service · Operations review</div><small>Jan–Jun 2025 &nbsp; / &nbsp; Synthetic jobs · USD</small></header>
+<div class="h title"><div><h1>Can an extra shift pay for itself?</h1><p>Test how much a depot would need to reduce late-response credits to cover staffing.</p></div><button id="reset">Reset scenario</button></div>
+<div class="controls">
+<label>Depot<select id="branch"></select></label>
+<fieldset><legend>Contracts served</legend><div class="switch"><button aria-pressed="true">All</button><button aria-pressed="false">Priority</button><button aria-pressed="false">Core</button></div></fieldset>
+<div class="range"><div class="h"><label for="cost">Monthly shift cost</label><output id="costText" for="cost"></output></div><input id="cost" type="range" min="1000" max="8000" step="100" value="4000"></div>
+<div class="range"><div class="h"><label for="rate">Credits avoided</label><output id="rateText" for="rate"></output></div><input id="rate" type="range" min="0" max="100" step="1" value="25"></div>
+</div>
+<div class="kpis" aria-live="polite">
+<div><span>Six-month credits</span><b id="credit"></b><small id="jobs"></small></div>
+<div><span>Break-even reduction</span><b id="threshold"></b><small>Share of credits avoided</small></div>
+<div><span>Average monthly net</span><b id="net"></b><small>After shift cost</small></div>
+<div><span>Months covering cost</span><b id="coverage"></b><small id="worst"></small></div>
+</div>
+<div class="grid">
+<article>
+<div class="h"><h2>Monthly net contribution</h2><button id="export">Export CSV</button></div>
+<p>Choose a month for its job count, late responses and break-even rate.</p>
+<div id="rows"></div>
+<div class="detail" aria-live="polite"><h3 id="month"></h3><p id="jobDetail"></p><p id="bridge"></p></div>
+</article>
+<article>
+<h2>Which depots qualify?</h2>
+<p>Select a depot to inspect its results at the same cost and credit reduction.</p>
+<div class="place head"><span>Depot</span><span>Break-even</span><span>Net / month</span></div>
+<div id="peers"></div>
+<div class="insight"><h3 id="verdict"></h3><p id="action"></p><p id="omit"></p></div>
+</article>
+</div>
+<footer>Modelled scenarios only. Credits are historical service penalties. The selected contract group bears the full cost of one shift. A reduction above 100% is infeasible. Compare matched shifts in a controlled pilot and monitor overtime and repeat visits before expanding.</footer>
+</main>
+<script>
+'use strict';
+const facts=[{"month":0,"branch":"Harbor","plan":"Core","jobs":70,"late":43,"credits":408500,"contribution":1451400},{"month":0,"branch":"Harbor","plan":"Priority","jobs":99,"late":63,"credits":1323000,"contribution":2659600},{"month":0,"branch":"Mesa","plan":"Core","jobs":45,"late":3,"credits":28500,"contribution":931600},{"month":0,"branch":"Mesa","plan":"Priority","jobs":59,"late":1,"credits":21000,"contribution":2378500},{"month":0,"branch":"Summit","plan":"Core","jobs":41,"late":11,"credits":104500,"contribution":989700},{"month":0,"branch":"Summit","plan":"Priority","jobs":47,"late":12,"credits":252000,"contribution":1703700},{"month":0,"branch":"Valley","plan":"Core","jobs":72,"late":3,"credits":28500,"contribution":1643000},{"month":0,"branch":"Valley","plan":"Priority","jobs":78,"late":7,"credits":147000,"contribution":3047400},{"month":1,"branch":"Harbor","plan":"Core","jobs":65,"late":35,"credits":332500,"contribution":1248300},{"month":1,"branch":"Harbor","plan":"Priority","jobs":84,"late":53,"credits":1113000,"contribution":2153700},{"month":1,"branch":"Mesa","plan":"Core","jobs":38,"late":4,"credits":38000,"contribution":942700},{"month":1,"branch":"Mesa","plan":"Priority","jobs":54,"late":8,"credits":168000,"contribution":2092500},{"month":1,"branch":"Summit","plan":"Core","jobs":31,"late":9,"credits":85500,"contribution":626200},{"month":1,"branch":"Summit","plan":"Priority","jobs":36,"late":8,"credits":168000,"contribution":1321800},{"month":1,"branch":"Valley","plan":"Core","jobs":58,"late":2,"credits":19000,"contribution":1196700},{"month":1,"branch":"Valley","plan":"Priority","jobs":73,"late":4,"credits":84000,"contribution":2714200},{"month":2,"branch":"Harbor","plan":"Core","jobs":84,"late":48,"credits":456000,"contribution":1604200},{"month":2,"branch":"Harbor","plan":"Priority","jobs":89,"late":55,"credits":1155000,"contribution":2684600},{"month":2,"branch":"Mesa","plan":"Core","jobs":49,"late":6,"credits":57000,"contribution":1169000},{"month":2,"branch":"Mesa","plan":"Priority","jobs":55,"late":7,"credits":147000,"contribution":2128200},{"month":2,"branch":"Summit","plan":"Core","jobs":40,"late":8,"credits":76000,"contribution":902000},{"month":2,"branch":"Summit","plan":"Priority","jobs":40,"late":8,"credits":168000,"contribution":1441000},{"month":2,"branch":"Valley","plan":"Core","jobs":53,"late":5,"credits":47500,"contribution":1233000},{"month":2,"branch":"Valley","plan":"Priority","jobs":88,"late":11,"credits":231000,"contribution":3343200},{"month":3,"branch":"Harbor","plan":"Core","jobs":74,"late":54,"credits":513000,"contribution":1180600},{"month":3,"branch":"Harbor","plan":"Priority","jobs":92,"late":54,"credits":1134000,"contribution":2589500},{"month":3,"branch":"Mesa","plan":"Core","jobs":46,"late":4,"credits":38000,"contribution":970300},{"month":3,"branch":"Mesa","plan":"Priority","jobs":68,"late":5,"credits":105000,"contribution":2513400},{"month":3,"branch":"Summit","plan":"Core","jobs":23,"late":4,"credits":38000,"contribution":505700},{"month":3,"branch":"Summit","plan":"Priority","jobs":45,"late":5,"credits":105000,"contribution":1821600},{"month":3,"branch":"Valley","plan":"Core","jobs":57,"late":3,"credits":28500,"contribution":1339800},{"month":3,"branch":"Valley","plan":"Priority","jobs":75,"late":5,"credits":105000,"contribution":3206900},{"month":4,"branch":"Harbor","plan":"Core","jobs":75,"late":45,"credits":427500,"contribution":1497600},{"month":4,"branch":"Harbor","plan":"Priority","jobs":97,"late":67,"credits":1407000,"contribution":2351600},{"month":4,"branch":"Mesa","plan":"Core","jobs":53,"late":9,"credits":85500,"contribution":1351800},{"month":4,"branch":"Mesa","plan":"Priority","jobs":56,"late":3,"credits":63000,"contribution":2103700},{"month":4,"branch":"Summit","plan":"Core","jobs":40,"late":5,"credits":47500,"contribution":911000},{"month":4,"branch":"Summit","plan":"Priority","jobs":44,"late":5,"credits":105000,"contribution":1626600},{"month":4,"branch":"Valley","plan":"Core","jobs":75,"late":8,"credits":76000,"contribution":1809400},{"month":4,"branch":"Valley","plan":"Priority","jobs":71,"late":2,"credits":42000,"contribution":2709000},{"month":5,"branch":"Harbor","plan":"Core","jobs":73,"late":47,"credits":446500,"contribution":1345600},{"month":5,"branch":"Harbor","plan":"Priority","jobs":90,"late":63,"credits":1323000,"contribution":2407400},{"month":5,"branch":"Mesa","plan":"Core","jobs":40,"late":4,"credits":38000,"contribution":965900},{"month":5,"branch":"Mesa","plan":"Priority","jobs":72,"late":7,"credits":147000,"contribution":2768300},{"month":5,"branch":"Summit","plan":"Core","jobs":29,"late":7,"credits":66500,"contribution":646300},{"month":5,"branch":"Summit","plan":"Priority","jobs":41,"late":11,"credits":231000,"contribution":1406000},{"month":5,"branch":"Valley","plan":"Core","jobs":61,"late":6,"credits":57000,"contribution":1521100},{"month":5,"branch":"Valley","plan":"Priority","jobs":73,"late":7,"credits":147000,"contribution":3059000}];
+const el=id=>document.getElementById(id);
+const write=(id,text)=>el(id).textContent=text;
+const dollars=(n,d=0)=>n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=v=>Number.isFinite(v)?(100*v).toFixed(2)+'%':'Undefined';
+const names=['January','February','March','April','May','June'];
+const branches=[...new Set(facts.map(r=>r.branch))].sort();
+const choices=[...document.querySelectorAll('.switch button')];
+for(const name of branches)el('branch').add(new Option(name,name));
+let plan='All',month=1;
+function tag(type,text){
+ const item=document.createElement(type);item.textContent=text;return item;
+}
+const sum=(arr,key)=>arr.reduce((a,r)=>a+r[key],0);
+function model(branch){
+ const fee=+el('cost').value,rate=+el('rate').value;
+ const rows=facts.filter(r=>r.branch===branch&&(plan==='All'||r.plan===plan));
+ const series=names.map((name,m)=>{
+   const g=rows.filter(r=>r.month===m),credits=sum(g,'credits')/100;
+   return {name,credits,jobs:sum(g,'jobs'),late:sum(g,'late'),net:credits*rate/100-fee,fee};
+ });
+ const total=sum(series,'credits');
+ return {series,branch,total,fee,net:sum(series,'net')/6,threshold:6*fee/total};
+}
+function selectMonth(index,data){
+ month=index;
+ const r=data.series[index];
+ document.querySelectorAll('.month').forEach((b,i)=>b.setAttribute('aria-pressed',i===month));
+ write('month',r.name+' · '+data.branch+' · '+(plan==='All'?'All contracts':plan));
+ write('jobDetail',r.late+' late responses on '+r.jobs+' jobs. Break-even needs '+pct(r.fee/r.credits)+' of '+dollars(r.credits)+' in credits.');
+ write('bridge',dollars(r.net+r.fee,2)+' avoided − '+dollars(r.fee)+' staffing = '+dollars(r.net,2)+' net.');
+}
+function render(){
+ const list=branches.map(model).sort((a,b)=>b.net-a.net);
+ const d=list.find(v=>v.branch===el('branch').value);
+ const amounts=d.series.map(r=>r.net), peak=Math.max(1,...amounts.map(Math.abs));
+ choices.forEach(b=>b.setAttribute('aria-pressed',b.textContent===plan));
+ write('costText',dollars(d.fee));write('rateText',el('rate').value+'%');
+ write('credit',dollars(d.total));write('jobs',sum(d.series,'late')+' late jobs out of '+sum(d.series,'jobs'));
+ write('threshold',pct(d.threshold));write('net',dollars(d.net,2));
+ el('net').className=d.net>=0?'up':'down';
+ write('coverage',amounts.filter(v=>v>=0).length+' / 6');
+ const low=Math.min(...amounts);
+ write('worst','Lowest month '+dollars(low,2));
+ const rows=el('rows');rows.replaceChildren();
+ d.series.forEach((r,i)=>{
+   const b=tag('button',''),track=tag('div',''),bar=tag('i','');
+   b.className='month';track.className='track';
+   bar.style.width=50*Math.abs(r.net)/peak+'%';
+   bar.style[r.net<0?'right':'left']='50%';
+   const color=r.net<0?'var(--amber)':'var(--teal)';
+   bar.style.background=color;track.append(bar);
+   const val=tag('strong',dollars(r.net,2));val.style.color=color;
+   b.append(tag('span',r.name.slice(0,3)),track,val);
+   b.onclick=()=>selectMonth(i,d);rows.append(b);
+ });
+ selectMonth(month,d);
+ el('peers').replaceChildren();
+ for(const p of list){
+   const b=tag('button','');b.className='place';
+   b.setAttribute('aria-pressed',p.branch===d.branch);
+   const val=tag('strong',dollars(p.net,2));val.style.color=p.net>=0?'var(--teal)':'var(--amber)';
+   b.append(tag('span',p.branch),tag('span',pct(p.threshold)),val);
+   b.onclick=()=>{el('branch').value=p.branch;render();el('branch').focus({preventScroll:true})};
+   el('peers').append(b);
+ }
+ write('verdict',d.threshold>1?'Insufficient credits to fund a shift':d.net>0?'Candidate for a limited trial':'Hold the shift request');
+ write('action',d.threshold>1?'Even eliminating every credit leaves a monthly shortfall of '+dollars(d.fee-d.total/6,2)+'.':
+  d.net>0?'The maximum supported monthly cost is '+dollars(d.net+d.fee,2)+'. Confirm actual staffing costs and test the assumed reduction.':
+  'At this reduction the shift can support '+dollars(d.net+d.fee,2)+' in monthly staffing costs.');
+ write('omit','Excluding the strongest month leaves an average of '+dollars((sum(d.series,'net')-Math.max(...amounts))/5,2)+' per month.');
+}
+choices.forEach(b=>b.onclick=()=>{plan=b.textContent;render()});
+for(const id of ['rate','cost','branch'])el(id).oninput=render;
+el('reset').onclick=()=>{el('branch').value='Harbor';plan='All';month=1;el('rate').value=25;el('cost').value=4000;render()};
+el('export').onclick=()=>{
+ const d=model(el('branch').value);
+ const csv=[['month','branch','plan','jobs','late_jobs','credits_usd','shift_cost_usd','reduction_pct','modeled_net_usd'],
+ ...d.series.map(r=>[r.name+' 2025',d.branch,plan,r.jobs,r.late,r.credits,d.fee,el('rate').value,r.net.toFixed(2)])].map(r=>r.join(',')).join('\r\n');
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));link.download='dispatch-scenario.csv';link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+render();
+</script></body></html>

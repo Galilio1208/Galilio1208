@@ -49,6 +49,15 @@ input{width:100%;accent-color:#007674;margin:7px 0 12px;cursor:pointer}
 .result.positive{background:#e2f3ef}
 .result.positive,.result.positive strong{color:#00605f}
 #status{font-size:14px;margin-top:12px}
+.evidence{margin:20px 0}
+.replay-row{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:8px;padding:11px 0;border-top:1px solid #d9dfe8;text-align:right;align-items:center;font-size:15px}
+.replay-row span:first-child{text-align:left}
+.replay-row .negative{color:#08756e}.replay-row .positive{color:#95420a}
+.params{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;margin:14px 0}
+.params label{display:grid;gap:6px}
+select{font:inherit;padding:7px;background:white;border-radius:5px;color:#172f51;border:1px solid #99acc4}
+#needed{font-size:28px;color:#132641}
+@media(max-width:540px){.replay-row{font-size:12px;gap:3px}.params{gap:12px}.params label{width:100%}}
 footer{font-size:13px;color:#52617a;line-height:1.65;padding:0 0 25px}
 @media(max-width:950px){section{align-items:flex-start;flex-direction:column}.metrics{grid-template-columns:repeat(2,1fr);row-gap:18px}.metrics div:nth-child(3){border:0}}
 @media(max-width:800px){.cols{grid-template-columns:1fr}}
@@ -95,7 +104,7 @@ Customer analytics</div><small>UK retail · 10 Sep – 8 Dec 2011</small></heade
 <div class="field"><label for="basket">Net sales per incremental buyer</label><output for="basket" id="order"></output></div>
 <input type="range" min="25" max="200" step="5" value="100" id="basket">
 <div class="field"><label for="lift">Assumed repeat-rate lift</label><output id="impact" for="lift"></output></div>
-<input type="range" min="-5" max="15" step=".5" value="0" id="lift">
+<input type="range" min="-5" max="30" step=".5" value="0" id="lift">
 <div class="result" id="result" aria-live="polite">
 <div><span>Break-even lift</span><strong id="threshold"></strong></div>
 <div><span>Net contribution</span><strong id="net"></strong></div>
@@ -103,17 +112,52 @@ Customer analytics</div><small>UK retail · 10 Sep – 8 Dec 2011</small></heade
 <div id="status"></div>
 </article>
 </div>
+<article class="evidence">
+<h2>How did timing change the forecast error?</h2>
+<p id="calendar-title"></p><div id="history"></div>
+<div class="note"><h3>How to read this comparison</h3>
+<p>The same March model scores every date using raw group lapse rates, without tuning. The original September analysis above used a later refit with smoothing. Candidate membership changes between models. The windows overlap and include returning customers, so they cannot establish a recurring seasonal effect.</p></div>
+</article>
+<article class="evidence">
+<h2>How large would the profit test need to be?</h2>
+<p>Plan an equal-allocation trial using the original 322 candidates to estimate variability. Check how recruitment changes if customer spend is more or less variable.</p>
+<div class="params">
+ <label for="target">Net gain per customer<select id="target"><option value="1.5">£1.50</option><option value="3">£3</option><option value="5" selected>£5</option><option value="10">£10</option></select></label>
+ <label for="spread">Variability versus history<select id="spread"><option value="0.5">Half</option><option value="1" selected>Historical</option><option value="1.5">50% higher</option></select></label>
+ <div role="status"><strong id="needed"></strong><p id="power"></p></div>
+</div>
+<p id="implied"></p>
+<small>Two independent arms, 80% power and a two-sided 5% significance level. The gain is a planning target for net contribution after costs. It is not an estimate of outreach impact.</small>
+</article>
 <footer>Pilot candidates have predicted lapse risk of at least 50% and prior net spend of £250 or more. Both value calculations use an illustrative 30% contribution margin. The model assumes no other costs or displacement of purchases. Historical intervals resample customers, leaving model and season fixed. Data adapted from D. Chen, Online Retail, UCI Machine Learning Repository (2015), CC BY 4.0.</footer>
 </main>
 <script>
 const data=[{"n": 2044.0, "risk": 0.429701, "observed": 0.318493, "lower": 0.298434, "upper": 0.337586, "clv": 268.676464, "observed_margin": 326.859448, "margin_lower": 269.163674, "margin_upper": 395.700203}, {"n": 322.0, "risk": 0.551713, "observed": 0.381988, "lower": 0.326087, "upper": 0.431677, "clv": 101.633115, "observed_margin": 138.555997, "margin_lower": 119.254282, "margin_upper": 159.900205}];
+const historyRows=[{"cohort": "All eligible", "cutoff": "2011-06-12", "through": "2011-09-09", "n": 2083.0, "predicted": 0.406714, "observed": 0.451752, "gap_pp": -4.503789, "brier": 0.212054, "pooled_brier": 0.248263}, {"cohort": "Pilot candidates", "cutoff": "2011-06-12", "through": "2011-09-09", "n": 421.0, "predicted": 0.52759, "observed": 0.553444, "gap_pp": -2.585462, "brier": 0.246503, "pooled_brier": 0.26302}, {"cohort": "All eligible", "cutoff": "2011-07-12", "through": "2011-10-09", "n": 2074.0, "predicted": 0.409271, "observed": 0.405014, "gap_pp": 0.425647, "brier": 0.210182, "pooled_brier": 0.241481}, {"cohort": "Pilot candidates", "cutoff": "2011-07-12", "through": "2011-10-09", "n": 420.0, "predicted": 0.529622, "observed": 0.47381, "gap_pp": 5.581268, "brier": 0.252006, "pooled_brier": 0.251464}, {"cohort": "All eligible", "cutoff": "2011-08-11", "through": "2011-11-08", "n": 2124.0, "predicted": 0.408761, "observed": 0.361111, "gap_pp": 4.764972, "brier": 0.209286, "pooled_brier": 0.23511}, {"cohort": "Pilot candidates", "cutoff": "2011-08-11", "through": "2011-11-08", "n": 465.0, "predicted": 0.527866, "observed": 0.404301, "gap_pp": 12.356542, "brier": 0.257488, "pooled_brier": 0.241377}, {"cohort": "All eligible", "cutoff": "2011-09-10", "through": "2011-12-08", "n": 2044.0, "predicted": 0.404706, "observed": 0.318493, "gap_pp": 8.621307, "brier": 0.208085, "pooled_brier": 0.228925}, {"cohort": "Pilot candidates", "cutoff": "2011-09-10", "through": "2011-12-08", "n": 396.0, "predicted": 0.52771, "observed": 0.386364, "gap_pp": 14.134654, "brier": 0.258166, "pooled_brier": 0.238774}], trialRows=[{"customers": 322.0, "sd_factor": 0.5, "sd_gbp": 91.027177, "target_net_gbp": 1.5, "per_arm": 57810.0}, {"customers": 322.0, "sd_factor": 0.5, "sd_gbp": 91.027177, "target_net_gbp": 3.0, "per_arm": 14453.0}, {"customers": 322.0, "sd_factor": 0.5, "sd_gbp": 91.027177, "target_net_gbp": 5.0, "per_arm": 5203.0}, {"customers": 322.0, "sd_factor": 0.5, "sd_gbp": 91.027177, "target_net_gbp": 10.0, "per_arm": 1301.0}, {"customers": 322.0, "sd_factor": 1.0, "sd_gbp": 182.054354, "target_net_gbp": 1.5, "per_arm": 231237.0}, {"customers": 322.0, "sd_factor": 1.0, "sd_gbp": 182.054354, "target_net_gbp": 3.0, "per_arm": 57810.0}, {"customers": 322.0, "sd_factor": 1.0, "sd_gbp": 182.054354, "target_net_gbp": 5.0, "per_arm": 20812.0}, {"customers": 322.0, "sd_factor": 1.0, "sd_gbp": 182.054354, "target_net_gbp": 10.0, "per_arm": 5203.0}, {"customers": 322.0, "sd_factor": 1.5, "sd_gbp": 273.08153, "target_net_gbp": 1.5, "per_arm": 520284.0}, {"customers": 322.0, "sd_factor": 1.5, "sd_gbp": 273.08153, "target_net_gbp": 3.0, "per_arm": 130071.0}, {"customers": 322.0, "sd_factor": 1.5, "sd_gbp": 273.08153, "target_net_gbp": 5.0, "per_arm": 46826.0}, {"customers": 322.0, "sd_factor": 1.5, "sd_gbp": 273.08153, "target_net_gbp": 10.0, "per_arm": 11707.0}];
 const el=id=>document.getElementById(id);
 const write=(k,x)=>el(k).textContent=x;
 const gbp=x=>x.toLocaleString('en-GB',{style:'currency',currency:'GBP'});
 const pct=x=>(100*x).toFixed(1)+'%';
 let selected=1;
+function sizeTrial(){
+ const design=trialRows.find(r=>r.sd_factor===+el('spread').value && r.target_net_gbp===+el('target').value);
+ write('needed',design.per_arm.toLocaleString('en-GB')+' per arm');
+ write('power',(2*design.per_arm).toLocaleString('en-GB')+' assignments at a standard deviation of '+gbp(design.sd_gbp)+'.');
+ const requiredLift=(design.target_net_gbp + +el('cost').value) / (0.3 * +el('basket').value);
+ write('implied','At the current cost and sales assumptions, a net gain of '+gbp(design.target_net_gbp)+' per customer requires a '+(100*requiredLift).toFixed(1)+' percentage point lift in repeat buying.'+
+   (requiredLift>data[1].observed?' This exceeds the share of pilot candidates who lapsed.':''));
+}
+el('spread').onchange=el('target').onchange=sizeTrial;
 function refresh(){
+ sizeTrial();
  const d=data[selected];
+ const scope=selected?'Pilot candidates':'All eligible';
+ write('calendar-title',scope+' · Each 2011 cutoff starts a new 90-day outcome window. Gap equals predicted minus observed lapse in percentage points.');
+ el('history').innerHTML='<div class="replay-row"><span>Cutoff</span><span>People</span><span>Forecast</span><span>Actual</span><span>Gap</span></div>'+
+ historyRows.filter(r=>r.cohort===scope).map(r=>{
+ const date=new Date(r.cutoff+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+ return '<div class="replay-row"><span>'+date+'</span><span>'+r.n+'</span><span>'+pct(r.predicted)+'</span><span>'+pct(r.observed)+'</span><b class="'+(r.gap_pp>0?'positive':'negative')+'">'+(r.gap_pp>0?'+':'')+r.gap_pp.toFixed(1)+'</b></div>';
+ }).join('');
  write('people',d.n.toLocaleString('en-GB'));
  write('scope',selected?'Proposed test group':'Full test cohort');
  write('rate',pct(d.observed));

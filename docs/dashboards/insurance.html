@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>Motor insurance | Claims reconciliation</title>
+<style>
+:root{--ink:#102c3c;--muted:#516773;--teal:#006c60;--mint:#78e4c7;--sand:#f4b463;--rule:#d7e1df;--paper:white}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f4;font:15px/1.48 system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+button,select{font:inherit;cursor:pointer;color:inherit}
+button,select,summary{touch-action:manipulation}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c16a17;outline-offset:3px}
+button{border:0;background:none;padding:0}
+main,.mast{width:min(1140px,93%);margin:auto}
+header{background:var(--ink);color:#fff}
+.mast,.brand,.row,.filters,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mast{padding:15px 0}.brand{font-weight:700;font-size:16px}.brand svg{width:27px}.brand span{font-weight:400;color:#c7d9df;padding-left:14px;border-left:1px solid #75909b}
+#save{color:var(--mint);display:flex;align-items:center;gap:8px;font-size:14px;font-weight:650}
+h1,h2,p,h3{margin:0}h1{font:500 clamp(32px,3.5vw,45px)/1.15 Georgia,serif;letter-spacing:-1px;margin:31px 0 8px}
+h2{font-size:19px;letter-spacing:-.42px}h3{font-size:14px}p,.small{color:var(--muted)}
+.lead{max-width:840px;font-size:16px}.lead b{color:#8d460b}
+.filters{justify-content:flex-start;flex-wrap:wrap;align-items:flex-end;margin:24px 0 19px}
+label{display:flex;flex-direction:column;color:var(--muted);font-weight:600;gap:4px;font-size:13px}
+select{border:1px solid #bbcaca;border-radius:6px;background:white;min-width:176px;height:41px;padding:6px 30px 6px 10px;color:var(--ink);font-size:14px}
+#reset{color:var(--teal);font-weight:650;padding:10px 8px}
+#scope{margin-left:auto;font-size:13px;padding-bottom:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--rule);background:var(--paper);border-radius:10px;overflow:hidden}
+.kpis>div{padding:21px 22px;border-right:1px solid var(--rule);min-width:0}
+.kpis>div:last-child{background:var(--ink);color:white;border:none}
+.kpis b{display:block;font-size:clamp(23px,2.4vw,32px);letter-spacing:-1px;line-height:1.4}
+.kpis>div:last-child b{color:var(--mint)}
+.kpis span,.small{display:block;font-size:13px}
+.kpis span{color:var(--muted)}.kpis>div:last-child span{color:#c4dbde}
+.layout{display:grid;grid-template-columns:1.04fr 1fr;gap:16px;margin-top:16px}
+article,details{border:1px solid var(--rule);background:var(--paper);padding:23px;border-radius:10px;min-width:0}
+article>p{font-size:14px;margin:4px 0 13px}
+.legend{font-size:13px;color:var(--muted);margin-top:20px;justify-content:flex-start;gap:17px;flex-wrap:wrap}
+.legend i{display:inline-block;background:var(--sand);height:10px;width:10px;border-radius:2px;margin-right:6px}
+.legend span+span i{background:var(--teal)}
+.stack{margin:10px 0 22px;display:flex;height:25px;background:var(--teal);border-radius:4px;overflow:hidden}
+#piece{background:var(--sand)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;text-align:right;white-space:nowrap}
+th,td{padding:10px 4px;border-bottom:1px solid #e1e9e7}
+thead th{font-size:12px;color:var(--muted);font-weight:600}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+td button{font-weight:650;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+tr.active{background:#e2f5ee}
+.note{background:#eff6f3;border-radius:6px;padding:12px 14px;font-size:13px;color:#234c4d;margin-top:20px}
+.axis,.gap{display:grid;grid-template-columns:100px 1fr 75px;align-items:center;gap:6px}
+.axis{font-size:11.5px;color:var(--muted);margin-top:17px}
+.axis span{display:flex;justify-content:space-between}
+.gap{width:100%;text-align:left;font-size:13px;padding:8px 0;border-radius:4px}
+.gap:hover,.gap[aria-pressed=true]{background:#e6f4ef}
+.gap strong{text-align:right}.gap .track{height:15px;position:relative;background:#f4f6f5}
+.track:after{content:'';position:absolute;left:50%;top:-7px;height:29px;width:1px;background:#8d9fa2}
+.track i{position:absolute;height:100%;background:var(--teal);border-radius:2px}
+.track i.neg{background:#ca7725}
+.peer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px 15px;font-size:13px;margin-top:17px;padding-top:12px;border-top:1px solid var(--rule)}
+.peer b{font-size:16px;color:var(--teal);margin-left:4px}
+#gapNote{margin:8px 0 0;font-size:13px}
+#records{margin-top:16px}
+.scroll{overflow:auto}
+summary{cursor:pointer;font-weight:650}
+details{margin:16px 0 32px;padding:15px 22px}
+details p{font-size:14px;margin:12px 0}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.kpis>div{border-bottom:1px solid var(--rule)}.kpis b{font-size:27px}#scope{display:none}}
+@media(max-width:640px){.brand span{display:none}.brand{font-size:14px}.mast{gap:5px}#save{font-size:13px}h1{margin-top:21px}.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}select{min-width:0;width:100%;padding-right:8px}label{min-width:0}.kpis>div{padding:14px 10px}.kpis b{font-size:clamp(18px,5.5vw,27px)}.kpis h3,.kpis span{font-size:12px}article{padding:16px 12px}table{font-size:12px}.axis,.gap{grid-template-columns:79px minmax(0,1fr) 66px;gap:4px}.axis{font-size:10px}.gap{font-size:12px}.legend{gap:10px}h2{font-size:18px}.row{flex-wrap:wrap}.brand svg{width:21px}}
+@media(max-width:720px){
+ #records table,#records tbody{display:block}
+ #records thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #records tr{display:grid;grid-template-columns:1fr 1fr;padding:7px 0;border-top:1px solid var(--rule)}
+ #records td{display:block;border:0;text-align:left;padding:4px;font-size:13px}
+ #records td:nth-child(-n+2){font-weight:700;background:#eff6f3;color:var(--teal)}
+ #records td:nth-child(n+3):before{content:attr(data-key);display:block;color:var(--muted);font-size:11px}
+ #records td:last-child{grid-column:1/-1}
+}
+@media print{body{background:white}header,button#reset{display:none}article,.kpis{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="mast"><div class="brand">
+<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 2 28 7v8c0 6-5 11-12 15C9 26 4 21 4 15V7Z" stroke="#78e4c7" stroke-width="2.2"/><path d="m10 15 4 4 8-9" stroke="#fff" stroke-width="2.3"/></svg>
+Motor insurance <span>Portfolio review</span></div>
+<button id="save"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M2 13v5h16v-5"/></svg>Export CSV</button></div></header>
+<main>
+<h1>Can the claims data support a rate change?</h1>
+<p class="lead"><b>Hold pricing changes.</b> Across the full workbook, records with zero claim frequency carry <span id="fullZeroShare"></span> of the reported amount. Confirm the loss period, currency and exposure before pricing.</p>
+<div class="filters">
+<label>Vehicle use<select id="use"><option value="">All vehicles</option><option>Private</option><option>Commercial</option></select></label>
+<label>Coverage zone<select id="zone"><option value="">All zones</option></select></label>
+<label>Claim frequency<select id="band"><option value="">All frequencies</option><option value="Zero">Zero</option><option value="Positive">Above zero</option></select></label>
+<button id="reset">Reset filters</button><p id="scope"></p></div>
+<section class="kpis" aria-label="Current selection" aria-live="polite">
+<div><h3>Workbook rows</h3><b id="n"></b><span id="rowShare"></span></div>
+<div><h3>Reported amount</h3><b id="amount"></b><span id="amountShare"></span></div>
+<div><h3>Mean per row</h3><b id="mean"></b><span>Across all selected rows</span></div>
+<div><h3>Mean frequency</h3><b id="freq"></b><span id="events"></span></div>
+</section>
+<section class="layout">
+<article><h2>Which amounts need explanation?</h2>
+<p>Compare both frequency groups for the selected use and zone. Choose a row to filter the workbook totals.</p>
+<div class="legend"><span><i></i>Zero frequency</span><span><i></i>Above zero</span></div>
+<div class="stack" role="img" id="stack"><div id="piece"></div></div>
+<div class="scroll"><table aria-label="Frequency breakdown"><thead><tr><th>Frequency</th><th>Rows</th><th>Amount</th><th>Share</th></tr></thead><tbody id="parts"></tbody></table></div>
+<div class="note" id="explain"></div>
+</article>
+<article><h2>How does the mix affect the gap?</h2>
+<p>Mean amount per row, private less commercial. The chart compares both uses across all zones for the selected frequency.</p>
+<div class="axis"><div></div><span><span>Commercial</span><span>Private</span></span><div></div></div>
+<div id="bars"></div>
+<div class="peer"><span>Observed gap <b id="observed"></b></span><span>Common mix <b id="adjusted"></b></span></div>
+<p id="gapNote">Choose a zone to inspect it below. Common mix gives both uses the same full-portfolio zone weights.</p>
+</article>
+</section>
+<article id="records">
+<div class="row"><h2>Selected policy records</h2><span id="selection" class="small"></span></div>
+<p>Each row groups records by vehicle use and coverage zone. The CSV download also separates zero and positive frequency.</p>
+<div class="scroll" tabindex="0" aria-label="Scroll for all columns">
+<table aria-label="Policy mix"><thead><tr><th>Zone</th><th>Use</th><th>Rows</th><th>Amount</th><th>Mean per row</th><th>Frequency sum</th><th>Mean frequency</th></tr></thead><tbody id="detail"></tbody></table></div>
+</article>
+<details><summary>Workbook reconciliation and release checks</summary>
+<p id="controls"></p>
+<p>All <span id="fullFormulas"></span> cached amounts equal 0.1 times the original amount within the audit tolerance. The report uses the workbook’s dollar sign. The unit, scaling convention and payment status still need confirmation. Amounts retain three decimal places in the export.</p>
+<p>Keep zero-frequency records in the review. The frequency field has no exposure period and the mean amount uses every selected row. A claims ledger and earned policy-years are required to estimate severity or annual frequency.</p>
+<p>Each drilldown starts from 20 published aggregates with at least 100 records each. The audit checks the embedded Power BI measure definitions. Seven original charts use the measure selector. The source matrix stays on amount.</p>
+</details>
+</main>
+<script>
+'use strict';
+const {cells,control}={"cells":[{"zone":"Highly Rural","use":"Private","band":"Zero","rows":4352,"amount_mills":21817983153,"frequency_sum":0},{"zone":"Highly Rural","use":"Private","band":"Positive","rows":1638,"amount_mills":8250658811,"frequency_sum":2984},{"zone":"Highly Rural","use":"Commercial","band":"Zero","rows":1077,"amount_mills":5356448603,"frequency_sum":0},{"zone":"Highly Rural","use":"Commercial","band":"Positive","rows":385,"amount_mills":1833517532,"frequency_sum":745},{"zone":"Rural","use":"Private","band":"Zero","rows":4396,"amount_mills":21879449868,"frequency_sum":0},{"zone":"Rural","use":"Private","band":"Positive","rows":1661,"amount_mills":8309055134,"frequency_sum":3083},{"zone":"Rural","use":"Commercial","band":"Zero","rows":1079,"amount_mills":5298296490,"frequency_sum":0},{"zone":"Rural","use":"Commercial","band":"Positive","rows":386,"amount_mills":1956225338,"frequency_sum":726},{"zone":"Suburban","use":"Private","band":"Zero","rows":4333,"amount_mills":21614627962,"frequency_sum":0},{"zone":"Suburban","use":"Private","band":"Positive","rows":1659,"amount_mills":8357934059,"frequency_sum":3167},{"zone":"Suburban","use":"Commercial","band":"Zero","rows":1081,"amount_mills":5403497775,"frequency_sum":0},{"zone":"Suburban","use":"Commercial","band":"Positive","rows":393,"amount_mills":2047148126,"frequency_sum":716},{"zone":"Urban","use":"Private","band":"Zero","rows":4337,"amount_mills":21628965268,"frequency_sum":0},{"zone":"Urban","use":"Private","band":"Positive","rows":1697,"amount_mills":8576637210,"frequency_sum":3095},{"zone":"Urban","use":"Commercial","band":"Zero","rows":1128,"amount_mills":5821967350,"frequency_sum":0},{"zone":"Urban","use":"Commercial","band":"Positive","rows":426,"amount_mills":2199051991,"frequency_sum":761},{"zone":"Highly Urban","use":"Private","band":"Zero","rows":4317,"amount_mills":21841896543,"frequency_sum":0},{"zone":"Highly Urban","use":"Private","band":"Positive","rows":1670,"amount_mills":8125913153,"frequency_sum":3098},{"zone":"Highly Urban","use":"Commercial","band":"Zero","rows":1103,"amount_mills":5329660907,"frequency_sum":0},{"zone":"Highly Urban","use":"Commercial","band":"Positive","rows":424,"amount_mills":2168112347,"frequency_sum":783}],"control":{"metric":"value","rows_with_id":37542,"distinct_normalized_ids":37541,"ids_with_different_records":1,"amount_formulas":37542,"displayed_amount":"187817047.620","mean_amount_per_row":"5002.851410","frequency_sum":19158,"mean_frequency_per_row":"0.510308","zero_frequency_rows":27203,"zero_frequency_amount":"135992793.919","zero_frequency_share_of_amount":"0.72407056","charts_bound_to_selector":7}};
+const byId=id=>document.getElementById(id);
+const set=(id,text)=>byId(id).textContent=text;
+const money=(n,d=2)=>n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:d,maximumFractionDigits:d});
+const count=n=>n.toLocaleString('en-US');
+const pct=x=>(100*x).toFixed(1)+'%';
+const gap=x=>(x>0?'+':'')+money(x);
+const m=x=>money(x/1e6)+'M';
+const zones=[...new Set(cells.map(c=>c.zone))];
+const uses=['Private','Commercial'];
+const bands=['Zero','Positive'];
+const summary=a=>a.reduce((s,c)=>({n:s.n+c.rows,mills:s.mills+c.amount_mills,f:s.f+c.frequency_sum}),{n:0,mills:0,f:0});
+const mean=s=>s.mills/(1000*s.n);
+const filter=(use='',zone='',band='')=>cells.filter(c=>(!use||c.use===use)&&(!zone||c.zone===zone)&&(!band||c.band===band));
+const total=summary(cells);
+if(total.n!==control.rows_with_id||total.mills!==Math.round(Number(control.displayed_amount)*1000)||total.f!==control.frequency_sum)throw Error('Snapshot mismatch');
+set('fullZeroShare',pct(summary(filter('','','Zero')).mills/total.mills));
+set('fullFormulas',count(control.amount_formulas));
+const selected=()=>filter(...['use','zone','band'].map(id=>byId(id).value));
+zones.forEach(zone=>byId('zone').add(new Option(zone,zone)));
+function refresh(){
+ const u=byId('use').value,z=byId('zone').value,b=byId('band').value;
+ const rows=selected(),s=summary(rows);
+ set('n',count(s.n));set('amount',m(s.mills/1000));set('mean',money(mean(s)));set('freq',(s.f/s.n).toFixed(4));
+ set('rowShare',pct(s.n/total.n)+' of portfolio rows');set('amountShare',pct(s.mills/total.mills)+' of portfolio amount');set('events','Frequency sum of '+count(s.f));
+ set('scope',count(s.n)+' of '+count(total.n)+' rows selected');
+ set('selection',['use','zone','band'].map(id=>byId(id).selectedOptions[0].text).join(' · '));
+ const both=summary(filter(u,z)),zero=summary(filter(u,z,'Zero'));
+ const share=pct(zero.mills/both.mills);
+ byId('piece').style.width=share;
+ byId('stack').setAttribute('aria-label',share+' of the selected use and zone amount has zero frequency');
+ byId('parts').innerHTML=bands.map(band=>{
+  const t=summary(filter(u,z,band));
+  return '<tr class="'+(band===b?'active':'')+'"><td><button data-band="'+band+'" aria-pressed="'+(band===b)+'">'+(band==='Zero'?'Zero':'Above zero')+'</button></td><td>'+count(t.n)+'</td><td>'+m(t.mills/1000)+'</td><td>'+pct(t.mills/both.mills)+'</td></tr>';
+ }).join('');
+ set('explain','Across these vehicles and zones, excluding zero-frequency rows would remove '+money(zero.mills/1000)+' and leave '+money((both.mills-zero.mills)/1000)+'. Confirm what the amounts represent before excluding any rows.');
+ const delta=zone=>mean(summary(filter('Private',zone,b)))-mean(summary(filter('Commercial',zone,b)));
+ const max=Math.max(...zones.map(zone=>Math.abs(delta(zone))),1);
+ byId('bars').innerHTML=zones.map(zone=>{
+  const val=delta(zone);
+  return '<button class="gap" data-zone="'+zone+'" aria-pressed="'+(zone===z)+'"><span>'+zone+'</span><span class="track"><i class="'+(val<0?'neg':'')+'" style="'+(val<0?'right':'left')+':50%;width:'+48*Math.abs(val)/max+'%"></i></span><strong>'+gap(val)+'</strong></button>';
+ }).join('');
+ set('observed',gap(delta('')));
+ set('adjusted',gap(zones.reduce((sum,zone)=>sum+delta(zone)*summary(filter('',zone)).n/total.n,0)));
+ const html=[];
+ for(const zone of zones)for(const use of uses){
+   const a=rows.filter(c=>c.zone===zone&&c.use===use);
+   if(!a.length)continue;
+   const t=summary(a);
+   html.push('<tr><td>'+zone+'</td><td>'+use+'</td><td>'+count(t.n)+'</td><td>'+money(t.mills/1000)+'</td><td>'+money(mean(t))+'</td><td>'+count(t.f)+'</td><td>'+(t.f/t.n).toFixed(4)+'</td></tr>');
+ }
+ byId('detail').innerHTML=html.join('');
+ const labels=[...document.querySelectorAll('#records thead th')].map(t=>t.textContent);
+ byId('detail').querySelectorAll('td').forEach(c=>c.dataset.key=labels[c.cellIndex]);
+ set('controls','The full workbook has '+count(total.n)+' rows, '+count(control.distinct_normalized_ids)+' normalized IDs and '+money(total.mills/1000)+' in reported amounts. The number of IDs with conflicting records is '+count(control.ids_with_different_records)+'. Confirm the policy term before deduplicating.');
+}
+['use','zone','band'].forEach(id=>byId(id).addEventListener('change',refresh));
+byId('reset').onclick=()=>{for(const id of ['use','zone','band'])byId(id).value='';refresh()};
+for(const [parent,field] of [['bars','zone'],['parts','band']]){
+ byId(parent).onclick=e=>{
+   const button=e.target.closest('button');
+   if(!button)return;
+   const select=byId(field),value=button.dataset[field];
+   select.value=select.value===value?'':value;
+   refresh();
+   [...byId(parent).querySelectorAll('button')].find(el=>el.dataset[field]===value).focus({preventScroll:true});
+ };
+}
+byId('save').onclick=()=>{
+ const table=[['coverage_zone','vehicle_use','frequency_band','rows','displayed_amount','frequency_sum'],
+  ...selected().map(c=>[c.zone,c.use,c.band,c.rows,(c.amount_mills/1000).toFixed(3),c.frequency_sum])];
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([table.map(row=>row.join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+ a.download='insurance-selection.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+refresh();
+</script>
+</body>
+</html>

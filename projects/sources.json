@@ -1,28 +1,72 @@
 {
-  "credit-risk": {
-    "repository": "credit-risk-stress-testing",
-    "dashboard_commit": "7535ee8bdd46b6827033c5296b32a5b5bbf34368",
-    "sha256": "58c11a080a4ff52571fd7edfb0a06137a37e2c8427f2d72666e86c0a97f058ae"
+  "mri": {
+    "repository": "Healthcare-Capacity-Planning-Analytics",
+    "dashboard_commit": "0c624eaacb1114b40eb438f732c7455f0d0e68df",
+    "sha256": "a3fd8ab8342bc7f89048534d52012294690a1515056a7d93a68622d60bae2467"
+  },
+  "energy": {
+    "repository": "Energy-Demand-Optimization-Analytics",
+    "dashboard_commit": "5a0b716b29887510d1e42e0992d61fccf2ece957",
+    "sha256": "031d76b7e89333d5c2a0d09caacfe6696bbb983f849026851d235606229eda2c"
+  },
+  "ecommerce": {
+    "repository": "ecommerce-dashboard",
+    "dashboard_commit": "379e2f2f82554bce0de3e29ee7fdd01ff9a297a5",
+    "sha256": "4409eaeeda11b2cf338e0f32c7c7648199989139067c0f5c3365295043a63045"
   },
   "saas-revenue": {
     "repository": "saas-revenue-analytics",
-    "dashboard_commit": "91426a081ca638384b19a6bf3adf64a29a5f6869",
+    "dashboard_commit": "67fb5ba2e3429712ce7acb314f8dae0983a93ac4",
     "sha256": "1a628949e49ac8cdc278b169cb3d2d14180b0e20ebb9316474688c7941916aa7"
   },
-  "budget-variance": {
-    "repository": "parcel-budget-variance",
-    "dashboard_commit": "cf4992245a707dc8d90cff4036dd93962a37e3e6",
-    "sha256": "028e84033064f61bd2168ace081e08e3d99d7535a2381de68b6aed71120b1f35"
+  "invoices": {
+    "repository": "invoice-exception-automation",
+    "dashboard_commit": "9ee6be4a36e90cac027461d55860f8aa7db7d9e9",
+    "sha256": "d28f790f02b4b83ac13716ba5047b6f822dac16bf1552492d28551fb051cbab8"
+  },
+  "insurance": {
+    "repository": "Insurance-Risk-Claim-Analysis",
+    "dashboard_commit": "bac5f119b3ccbb586950569c1fd66fca764561e6",
+    "sha256": "29946694720581c8170d5aa1b0391ab5059d8821863ec47f4198f72ef39c1ef8"
   },
   "customer-retention": {
     "repository": "customer-retention-analysis",
-    "dashboard_commit": "6e76db0588d481b50c67181d0f6f0b8a38e48743",
-    "sha256": "6bed31568c1a6b01a08d51ea58a34ebbe841740a78754d6d2cc7643ca7c10b8e"
+    "dashboard_commit": "7e87f37d6e492692ae46685a0fd804e1b3510c9e",
+    "sha256": "ad5783465fb967b986806e203dcedc0006d61b4febd6a0d2fccb63d89559b1fe"
   },
-  "analytics-warehouse": {
-    "repository": "field-service-warehouse"
+  "election": {
+    "repository": "Indian-Election-Result-2024-",
+    "dashboard_commit": "fb1b5be1951280209f7ad342a5c1f36d2f481fa2",
+    "sha256": "ce5d9c7753851ecffd92582dea6ad288003d034795a8f0965cbb2031cd5ac4ba"
   },
-  "exception-automation": {
-    "repository": "invoice-exception-automation"
+  "budget-variance": {
+    "repository": "parcel-budget-variance",
+    "dashboard_commit": "821ad9a737d8c8d90da9a91760e605ecb828e601",
+    "sha256": "6dd41b9500eeeb402039fe7075cb3aa9c11ccc81b6f215801e703b49e9dce8a1"
+  },
+  "credit-risk": {
+    "repository": "credit-risk-stress-testing",
+    "dashboard_commit": "56efa9db21cfc1277ba1d1efd00105ad3e0e5d5d",
+    "sha256": "68ada282f80dfab4d02b4d072a40b841ca28555f815bcea0ff5ac3f1afe24a14"
+  },
+  "aviation": {
+    "repository": "aviation-accident-dashboard",
+    "dashboard_commit": "2fdf265fb9f4e3fdab7a9e401512200c1d5cff48",
+    "sha256": "da2921cdfcc19e796f2d835bbeca464541d10941cbd02ee2763187198eb5e522"
+  },
+  "grocery": {
+    "repository": "Blinkit-Sales-Analysis-using-Python",
+    "dashboard_commit": "e4a3f6a084b5e9dc0e338639cffdabed09016d55",
+    "sha256": "f209ff1e13ee3a6cfde101c71483ec3d20b547dabea0ed40714d4f3ec2cd5f13"
+  },
+  "field-service": {
+    "repository": "field-service-warehouse",
+    "dashboard_commit": "bfb0919205f962a1aae6ae363ffe4bd3400ad744",
+    "sha256": "e6ae018c8a949c5e57977995fff64d032255dd7c222b2a67cf350254ed397bd1"
+  },
+  "advertising": {
+    "repository": "Meta-Ad-Analysis",
+    "dashboard_commit": "0c021e8739bf01289d5aea485c91147d2d9b9869",
+    "sha256": "a7a11acd48a4f4d9e02fd5547d2b19adc7ed6de41ea752ed51afc404ee95d6e7"
   }
 }

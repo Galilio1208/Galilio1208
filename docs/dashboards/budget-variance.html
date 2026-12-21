@@ -63,6 +63,16 @@ footer{color:var(--muted);font-size:13px;padding-bottom:24px}
 @media(max-width:800px){header>div{align-items:flex-start;flex-direction:column}.kpis{grid-template-columns:1fr 1fr;gap:18px 0}.metric>div{font-size:13px}.row{flex-wrap:wrap}h1{font-size:23px}.head{gap:8px;margin:0 14px 10px}.head button{margin-left:0}article,.details{padding:14px}.brand>svg{width:36px}button{padding:6px 10px}small{font-size:10px}}
 @media(max-width:600px){.settings{grid-template-columns:1fr}.settings .control{border:none}.metric strong{font-size:22px}.key{font-size:12px}.head .muted{order:3}.chart{min-width:470px}.graphic{overflow-x:auto}.kpis{padding:14px 0}}
 @media print{button,input[type=range],.bounds{display:none}body{background:white}section,article{break-inside:avoid}}
+.contract-test{padding:20px 22px;border-top:4px solid var(--teal)}
+.contract-test small{color:#116a60}
+.contract-options{display:flex;gap:16px;flex-wrap:wrap;margin:15px 0}
+.contract-options select{font:inherit;color:var(--navy);border:1px solid #c8d6dd;border-radius:5px;padding:7px 10px;max-width:100%;background:white}
+.contract-options select:focus-visible{outline:3px solid #e09d2e}
+.contract-result{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:12px;padding:16px;background:#eef7f6;border-radius:8px}
+.contract-result strong{display:block;font-size:23px}
+#contract-note{margin-top:5px}
+@media(max-width:780px){.contract-result{grid-template-columns:repeat(2,1fr)}.contract-test{padding:15px}.contract-options label{flex-wrap:wrap}}
+@media(max-width:420px){.contract-result strong{font-size:18px}.contract-options label{gap:6px}}
 </style>
 </head>
 <body>
@@ -83,12 +93,30 @@ footer{color:var(--muted);font-size:13px;padding-bottom:24px}
 <div class="head"><h2>Forecast assumptions</h2><p class="muted">Adjust July through December. Actuals stay fixed.</p><button id="reset">Reset</button></div>
 <div class="settings" id="controls"></div>
 </section>
+<section class="contract-test">
+<small>Separate test &nbsp; / &nbsp; Full year &nbsp; / &nbsp; Fictional contract terms</small>
+<h2>Can the proposed package reach budget?</h2>
+<p class="muted">Test a $0.10 price increase where permitted, $0.16 of operating savings per remaining parcel from launch and $10,000 of setup cost. This panel uses the original June outlook, independent of the sliders and reporting period.</p>
+<div class="contract-options">
+<label>Launch<select id="launch"><option value="2026-07-01">July</option><option value="2026-09-01">September</option><option value="2026-11-01">November</option></select></label>
+<label>Volume loss per 1% price rise<select id="response"><option value="0">0%</option><option selected value="1">1%</option><option value="2">2%</option></select></label>
+</div>
+<div class="contract-result" aria-live="polite">
+<div><span class="muted">Volume eligible for a rise</span><strong id="eligible"></strong></div>
+<div><span class="muted">Parcels lost to repricing</span><strong id="lost"></strong></div>
+<div><span class="muted">Profit vs budget at $0.16</span><strong id="at16"></strong></div>
+<div><span class="muted">Saving needed per parcel</span><strong id="needed"></strong></div>
+</div>
+<p id="contract-note"></p>
+<p class="muted">Coverage uses forecast volume before any response. A price cap limits one contract to $0.05 and another is fully protected. These are sensitivity assumptions. Confirm contract terms and lost volume before updating the plan.</p>
+</section>
 <section class="details">
 <div class="row"><h2>Monthly reconciliation <span class="muted">(USD)</span></h2><button id="export">Export CSV</button></div>
 <div class="scroll"><table><thead><tr><th>Month</th><th>Phase</th><th>Budget</th><th>Volume</th><th>Mix</th><th>Price</th><th>Unit cost</th><th>Fixed cost</th><th>Profit</th><th>Variance</th></tr></thead><tbody id="rows"></tbody><tfoot id="total"></tfoot></table></div>
 </section>
 <footer>Illustrative parcel business in US dollars. Volume uses budget mix and contribution per parcel. Mix uses revised volume and budget contribution. Prices and variable costs use revised service volumes. Figures round for display only.</footer>
 </main>
+<script type="application/json" id="stress">[{"launch":"2026-07-01","response":0,"forecast_units":"1024000.00","repriced_units":"681199.60","full_uplift_units":"506024.80","lost_units":"0.00","price_effect":"59361.22","lost_contribution":"0.00","setup_cost":"10000.00","savings_units":"1024000.00","required_saving":"0.17","variance_at_16c":"-4193.53","variance_at_threshold":"6046.47"},{"launch":"2026-07-01","response":1,"forecast_units":"1024000.00","repriced_units":"681199.60","full_uplift_units":"506024.80","lost_units":"5963.89","price_effect":"58809.25","lost_contribution":"-22053.55","setup_cost":"10000.00","savings_units":"1018036.11","required_saving":"0.19","variance_at_16c":"-27753.27","variance_at_threshold":"2787.81"},{"launch":"2026-07-01","response":2,"forecast_units":"1024000.00","repriced_units":"681199.60","full_uplift_units":"506024.80","lost_units":"11927.77","price_effect":"58257.29","lost_contribution":"-44107.11","setup_cost":"10000.00","savings_units":"1012072.23","required_saving":"0.22","variance_at_16c":"-51313.01","variance_at_threshold":"9411.32"},{"launch":"2026-09-01","response":0,"forecast_units":"1024000.00","repriced_units":"552812.00","full_uplift_units":"427272.80","lost_units":"0.00","price_effect":"49004.24","lost_contribution":"0.00","setup_cost":"10000.00","savings_units":"735000.00","required_saving":"0.25","variance_at_16c":"-60790.51","variance_at_threshold":"5359.49"},{"launch":"2026-09-01","response":1,"forecast_units":"1024000.00","repriced_units":"552812.00","full_uplift_units":"427272.80","lost_units":"4885.63","price_effect":"48547.34","lost_contribution":"-18265.29","setup_cost":"10000.00","savings_units":"730114.37","required_saving":"0.27","variance_at_16c":"-80294.39","variance_at_threshold":"18.19"},{"launch":"2026-09-01","response":2,"forecast_units":"1024000.00","repriced_units":"552812.00","full_uplift_units":"427272.80","lost_units":"9771.25","price_effect":"48090.45","lost_contribution":"-36530.57","setup_cost":"10000.00","savings_units":"725228.75","required_saving":"0.30","variance_at_16c":"-99798.27","variance_at_threshold":"1733.75"},{"launch":"2026-11-01","response":0,"forecast_units":"1024000.00","repriced_units":"340938.00","full_uplift_units":"269481.00","lost_units":"0.00","price_effect":"30520.95","lost_contribution":"0.00","setup_cost":"10000.00","savings_units":"419000.00","required_saving":"0.47","variance_at_16c":"-129833.80","variance_at_threshold":"56.20"},{"launch":"2026-11-01","response":1,"forecast_units":"1024000.00","repriced_units":"340938.00","full_uplift_units":"269481.00","lost_units":"3013.63","price_effect":"30237.52","lost_contribution":"-11350.68","setup_cost":"10000.00","savings_units":"415986.37","required_saving":"0.51","variance_at_16c":"-141950.09","variance_at_threshold":"3645.14"},{"launch":"2026-11-01","response":2,"forecast_units":"1024000.00","repriced_units":"340938.00","full_uplift_units":"269481.00","lost_units":"6027.26","price_effect":"29954.09","lost_contribution":"-22701.36","setup_cost":"10000.00","savings_units":"412972.74","required_saving":"0.54","variance_at_16c":"-154066.38","variance_at_threshold":"2863.26"}]</script>
 <script type="application/json" id="data">[{"month":"2026-01-01","phase":"Actual","budget_units":125000.0,"budget_share":0.3,"budget_standard_price":8.5,"budget_priority_price":14.2,"budget_standard_cost":5.35,"budget_priority_cost":8.1,"budget_fixed":343000.0,"units":129500.0,"share":0.29,"standard_price":8.58,"priority_price":14.3,"standard_cost":5.43,"priority_cost":8.25,"fixed":345000.0},{"month":"2026-02-01","phase":"Actual","budget_units":122000.0,"budget_share":0.3,"budget_standard_price":8.5,"budget_priority_price":14.2,"budget_standard_cost":5.35,"budget_priority_cost":8.1,"budget_fixed":343000.0,"units":125000.0,"share":0.28,"standard_price":8.57,"priority_price":14.3,"standard_cost":5.48,"priority_cost":8.29,"fixed":344500.0},{"month":"2026-03-01","phase":"Actual","budget_units":134000.0,"budget_share":0.31,"budget_standard_price":8.5,"budget_priority_price":14.2,"budget_standard_cost":5.35,"budget_priority_cost":8.1,"budget_fixed":348000.0,"units":136500.0,"share":0.28,"standard_price":8.6,"priority_price":14.25,"standard_cost":5.5,"priority_cost":8.35,"fixed":350000.0},{"month":"2026-04-01","phase":"Actual","budget_units":131000.0,"budget_share":0.31,"budget_standard_price":8.55,"budget_priority_price":14.3,"budget_standard_cost":5.38,"budget_priority_cost":8.15,"budget_fixed":351000.0,"units":136000.0,"share":0.26,"standard_price":8.65,"priority_price":14.4,"standard_cost":5.58,"priority_cost":8.45,"fixed":356000.0},{"month":"2026-05-01","phase":"Actual","budget_units":138000.0,"budget_share":0.32,"budget_standard_price":8.55,"budget_priority_price":14.3,"budget_standard_cost":5.38,"budget_priority_cost":8.15,"budget_fixed":351000.0,"units":144500.0,"share":0.27,"standard_price":8.64,"priority_price":14.45,"standard_cost":5.63,"priority_cost":8.55,"fixed":356500.0},{"month":"2026-06-01","phase":"Actual","budget_units":142000.0,"budget_share":0.32,"budget_standard_price":8.55,"budget_priority_price":14.3,"budget_standard_cost":5.38,"budget_priority_cost":8.15,"budget_fixed":355000.0,"units":150000.0,"share":0.26,"standard_price":8.65,"priority_price":14.45,"standard_cost":5.65,"priority_cost":8.6,"fixed":358000.0},{"month":"2026-07-01","phase":"Forecast","budget_units":137000.0,"budget_share":0.32,"budget_standard_price":8.7,"budget_priority_price":14.5,"budget_standard_cost":5.45,"budget_priority_cost":8.2,"budget_fixed":359000.0,"units":144000.0,"share":0.27,"standard_price":8.8,"priority_price":14.6,"standard_cost":5.7,"priority_cost":8.59,"fixed":362000.0},{"month":"2026-08-01","phase":"Forecast","budget_units":139000.0,"budget_share":0.32,"budget_standard_price":8.7,"budget_priority_price":14.5,"budget_standard_cost":5.45,"budget_priority_cost":8.2,"budget_fixed":359000.0,"units":145000.0,"share":0.28,"standard_price":8.8,"priority_price":14.6,"standard_cost":5.68,"priority_cost":8.58,"fixed":362000.0},{"month":"2026-09-01","phase":"Forecast","budget_units":148000.0,"budget_share":0.33,"budget_standard_price":8.7,"budget_priority_price":14.5,"budget_standard_cost":5.45,"budget_priority_cost":8.2,"budget_fixed":362000.0,"units":154000.0,"share":0.29,"standard_price":8.8,"priority_price":14.65,"standard_cost":5.66,"priority_cost":8.53,"fixed":364000.0},{"month":"2026-10-01","phase":"Forecast","budget_units":157000.0,"budget_share":0.34,"budget_standard_price":8.75,"budget_priority_price":14.65,"budget_standard_cost":5.5,"budget_priority_cost":8.3,"budget_fixed":370000.0,"units":162000.0,"share":0.3,"standard_price":8.85,"priority_price":14.8,"standard_cost":5.68,"priority_cost":8.55,"fixed":371000.0},{"month":"2026-11-01","phase":"Forecast","budget_units":190000.0,"budget_share":0.35,"budget_standard_price":8.75,"budget_priority_price":14.65,"budget_standard_cost":5.5,"budget_priority_cost":8.3,"budget_fixed":395000.0,"units":198000.0,"share":0.31,"standard_price":8.85,"priority_price":14.8,"standard_cost":5.7,"priority_cost":8.6,"fixed":399000.0},{"month":"2026-12-01","phase":"Forecast","budget_units":213000.0,"budget_share":0.36,"budget_standard_price":8.75,"budget_priority_price":14.65,"budget_standard_cost":5.5,"budget_priority_cost":8.3,"budget_fixed":429000.0,"units":221000.0,"share":0.32,"standard_price":8.85,"priority_price":14.8,"standard_cost":5.76,"priority_cost":8.72,"fixed":435000.0}]</script>
 <script>
 'use strict';
@@ -200,6 +228,21 @@ $('export').onclick=()=>{
   a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
 };
 render();
+const stress=JSON.parse($('stress').textContent);
+function contractResult(){
+  const r=stress.find(c=>c.launch===$('launch').value&&c.response===Number($('response').value));
+  $('eligible').textContent=(100*r.repriced_units/r.forecast_units).toFixed(1)+'%';
+  $('lost').textContent=fmt(r.lost_units);
+  $('at16').textContent=money(+r.variance_at_16c);
+  $('at16').className=sign(+r.variance_at_16c);
+  $('needed').textContent=money(+r.required_saving,2);
+  $('contract-note').textContent='A price benefit of '+money(+r.price_effect)+' is offset by '+
+    money(-r.lost_contribution)+' of lost contribution and '+money(+r.setup_cost)+
+    ' in setup costs. The required saving applies to '+fmt(r.savings_units)+' remaining parcels after launch.';
+}
+$('launch').onchange=contractResult;
+$('response').onchange=contractResult;
+contractResult();
 </script>
 </body>
 </html>
