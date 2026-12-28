@@ -68,5 +68,20 @@
     "repository": "Meta-Ad-Analysis",
     "dashboard_commit": "0c021e8739bf01289d5aea485c91147d2d9b9869",
     "sha256": "a7a11acd48a4f4d9e02fd5547d2b19adc7ed6de41ea752ed51afc404ee95d6e7"
+  },
+  "experiments": {
+    "repository": "experimentation-lab",
+    "dashboard_commit": "afd9a46ca403ac21d5a2b8b45f635c0df9955da6",
+    "sha256": "97bf5f473b0f76c3853f4900e67a57054b0ed977c5f0681d746410bebc6aba08"
+  },
+  "support-ai": {
+    "repository": "support-ai-evaluation",
+    "dashboard_commit": "78f11c9038078f96462a47453c8d84427a293f08",
+    "sha256": "6f9b509f4912dfcefb5f8a8e95fe5e1b50a44b0156e268ae6aee283b4b845572"
+  },
+  "market-intelligence": {
+    "repository": "saas-market-intelligence",
+    "dashboard_commit": "6ecd149cd4c49cf9fd5d539d8d134fa123d8b5db",
+    "sha256": "76230430bdce6a547899f5085660c59d6460c36fad9939637abec0660e2309dd"
   }
 }

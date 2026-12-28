@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud infrastructure | Buyer research priorities</title>
+<style>
+:root { --ink:#102d38;--muted:#506a72;--green:#006953;--fog:#eef3f1;--rule:#d5e1df;--blue:#1c6084;--amber:#8a4c08 }
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f5;color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div,footer{width:min(1200px,93%);margin:auto}
+header{background:#102d38;color:#fff}
+header>div,.flex{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header>div{padding:15px 0}
+.brand{display:flex;align-items:center;gap:11px;color:#ccede5}
+.brand svg{width:35px}
+.kicker,.brand,th,.cap{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:750}
+.cap{color:var(--muted);letter-spacing:1px}
+button,select,input{cursor:pointer;font:inherit;accent-color:var(--green)}
+button,select{border:1px solid #b2c8c6;background:white;padding:8px 12px;border-radius:8px;color:var(--ink);font-weight:600;font-size:14px}
+button:hover,select:hover{border-color:#006953;background:#eff8f5}
+:focus-visible{outline:3px solid #c27512;outline-offset:3px}
+header button{background:#c2edd9;color:#103a34;border:none;display:flex;align-items:center;gap:8px}
+header button:hover{background:#fff}
+main{padding-top:22px}
+p,h1,h2,h3{margin:0}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.2}
+h1{font-size:clamp(26px,3vw,39px);margin:4px 0 9px}
+h2{font-size:23px}h3{font-size:19px}
+small,.muted,footer{color:var(--muted);font-size:13px}
+.kicker,.textlink,a{color:var(--green)}
+a{text-underline-offset:3px}
+main>.flex{margin:2px 0 18px}
+#context{display:flex;align-items:center;gap:8px}
+#context label{display:grid;gap:4px}
+.layout{display:grid;grid-template-columns:272px minmax(0,1fr);gap:16px}
+section,aside{background:white;border:1px solid var(--rule);border-radius:16px;min-width:0;overflow:hidden}
+aside{padding:20px}
+aside>label{display:block;font-weight:600;font-size:14px;margin-top:18px}
+aside select{margin-top:6px;width:100%}
+input[type=range]{display:block;width:100%;margin:10px 0 0}
+output{color:var(--green);font-size:16px}
+.toggle{display:flex;align-items:start;gap:8px;line-height:1.42}
+.toggle input{margin:2px 0 0;width:17px;height:17px;flex-shrink:0}
+aside .muted{padding-top:15px;margin-top:16px;border-top:1px solid var(--rule)}
+.textlink{padding:0;border:none;background:transparent;text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.signal{background:#e0f3e9;display:grid;grid-template-columns:auto 1fr;gap:16px;padding:19px 24px;align-items:center}
+.signal.empty{background:#fff0dd}
+.signal .mark{color:#fff;background:#006953;width:45px;height:45px;display:grid;place-items:center;border-radius:50%;font-size:26px}
+.signal.empty .mark{background:#875213}
+.signal h2{margin:1px 0 4px;font-size:clamp(24px,2.4vw,30px)}
+.signal p{font-size:14px}
+.chart{padding:18px 24px}
+.key,.swatch,.tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.key,.swatch{font-size:12px;color:#435e65}
+.swatch{gap:6px}
+.swatch:before{content:"";display:inline-block;width:13px;height:8px;background:var(--blue);border-radius:2px}
+.swatch.gp:before,.fill.gp{background:#168169}
+.axis,.pair{display:grid;grid-template-columns:147px minmax(0,1fr) 58px 112px;align-items:center;column-gap:13px}
+.axis{margin-top:14px;font-size:11px;color:var(--muted)}
+.ticks{display:flex;justify-content:space-between}
+.pair{padding:13px 0;border-bottom:1px solid #e3eae9}
+.pair:last-child{border:0}
+.company{font-size:16px;font-weight:720;line-height:1.25}
+.company small{display:block;color:#526b71;font-weight:500;font-size:12px;margin-top:4px}
+.plot,.values{display:grid;gap:9px}
+.plot{background:repeating-linear-gradient(to right,#dfe8e6 0,#dfe8e6 1px,transparent 1px,transparent 25%);border-right:1px solid var(--rule);padding:3px 0}
+.fill{height:12px;border-radius:0 3px 3px 0;background:var(--blue)}
+.values{gap:4px;line-height:1.25;font-size:13px;font-weight:650;text-align:right}
+.flag{font-size:12px;color:var(--muted);text-align:right;font-weight:650}
+.flag b{display:inline-block;background:#dff3e8;color:var(--green);padding:4px 9px;border-radius:20px}
+.fail{color:var(--amber)}
+.detail{padding:22px 24px;margin-top:16px}
+.detail>p{margin:7px 0 14px}
+table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font-size:14px}
+th{color:var(--muted);font-size:10px;letter-spacing:.8px;vertical-align:bottom;background:#f3f7f6}
+th,td{padding:11px 12px;border-bottom:1px solid #e1e9e7}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:650}
+.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.read{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;margin-top:22px}
+.read>div{border-radius:12px;background:#f4f8f7;padding:18px}
+.read p{font-size:14px;margin-top:9px}.read p:last-child{margin-bottom:0}
+.read h3{margin-top:5px}
+details{border-top:1px solid var(--rule);padding:17px 0 0;margin-top:18px}
+summary{font-weight:650;cursor:pointer}
+details p{margin:12px 0 0;overflow-wrap:anywhere}
+.sources{display:grid;gap:8px;margin-top:13px}
+.sources a{font-size:13px}
+footer{padding:23px 0 40px;display:flex;gap:20px;justify-content:space-between}
+footer p{max-width:800px}
+@media(max-width:1080px){
+.layout{grid-template-columns:239px minmax(0,1fr)}
+.axis,.pair{grid-template-columns:125px minmax(0,1fr) 55px 95px;column-gap:9px}
+.detail,.chart{padding:18px}
+th,td{padding:10px 6px}
+.chart>.flex{display:grid;gap:5px}
+h1{font-size:30px}
+}
+@media(max-width:900px){
+main>.flex,.detail>.flex{align-items:start;flex-direction:column}
+.layout{display:flex;flex-direction:column}
+aside{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px}
+aside>.flex{grid-column:1/-1}
+aside>label{margin:0}
+aside .muted{display:none}
+.read{grid-template-columns:1fr;gap:12px}
+header .muted{display:none}
+}
+@media(max-width:780px){
+thead{display:none}table,tbody{display:block}
+tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 15px;border-bottom:1px solid var(--rule);padding:9px 0}
+tr:last-child{border:0}
+td{display:flex;justify-content:space-between;padding:3px 0;border:none;gap:5px}
+td:first-child{grid-column:1/-1;font-size:16px}
+td:before{content:attr(data-label);color:var(--muted);font-size:12px}
+td:first-child:before{display:none}
+}
+@media(max-width:600px){
+header>div{padding:11px 0}
+.brand{font-size:10px;letter-spacing:1px;gap:7px}
+.brand svg{width:27px}
+h1{font-size:26px}
+main{padding-top:16px}
+main>.flex{margin-bottom:13px}
+aside{padding:15px;gap:13px}
+aside>label,.toggle,button,select{font-size:13px}
+aside>label:nth-of-type(1){grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+aside select{width:auto;margin-top:0}
+.toggle{grid-column:1/-1}
+aside>label .flex{gap:3px;font-size:12px;flex-wrap:wrap}
+output{font-size:14px}
+.signal{padding:16px;display:block}
+.signal .mark{display:none}
+.signal p{font-size:13px}
+.chart,.detail{padding:16px}
+.axis{display:none}
+.pair{grid-template-columns:minmax(0,1fr) 57px;gap:9px}
+.company,.flag{grid-row:1;grid-column:1/-1}
+.company{font-size:15px}
+.company small{display:inline;margin-left:8px}
+.flag{justify-self:end;font-size:11px;max-width:105px}
+.plot{grid-column:1;grid-row:2}
+.values{grid-column:2;grid-row:2}
+h2{font-size:21px}
+.tabs{gap:6px}
+.tabs button{padding:8px 9px;font-size:12px}
+td{flex-direction:column;text-align:left;gap:0}
+.read>div{padding:14px}
+footer{display:block}
+footer a{display:inline-block;margin-top:10px}
+}
+@media(max-width:370px){.company small{display:none}.brand svg{display:none}.tabs{gap:3px}.tabs button{padding:6px 5px}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="brand"><svg viewBox="0 0 40 36" aria-hidden="true"><path d="M3 32V16H12V32Z M16 32V8H25V32Z M29 32V2H38V32Z" fill="#7edad1"/><path d="M2 23L18 18L26 20L39 11" fill="none" stroke="#102d38" stroke-width="4"/></svg>Market intelligence</div>
+<button type="button" id="export"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v10M4 7l4 4 4-4M2 11v3h12v-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Export CSV</button>
+</div></header>
+<main>
+<div class="flex">
+<div><div class="kicker">Cloud infrastructure &nbsp; / &nbsp; 2026</div>
+<h1>Which platform should we study first?</h1>
+<p class="muted">Buyer interviews · Three public companies · US GAAP · USD millions</p></div>
+<div id="context">
+<label><span class="cap">Period</span><select id="quarter"><option value="1">Q1 2026</option><option value="2">Q2 2026</option><option value="3" selected>Q3 2026</option></select></label>
+<label><span class="cap">Window</span><select id="basis"><option value="quarter">Quarter only</option><option value="ytd">Year to date</option></select></label>
+</div>
+</div>
+<div class="layout">
+<aside>
+<div class="flex"><h3>Research criteria</h3><button type="button" id="reset" class="textlink">Reset</button></div>
+<label>Rank by<select id="priority"><option value="revenue">Revenue growth</option><option value="gross">Gross profit growth</option></select></label>
+<label><span class="flex">Min. gross margin <output id="gm" for="gross"></output></span><input type="range" id="gross" min="45" max="85" value="65" aria-label="Minimum gross margin percent"></label>
+<label><span class="flex">Min. cash margin <output id="cm" for="cash"></output></span><input type="range" id="cash" min="0" max="55" value="20" aria-label="Minimum operating cash margin percent"></label>
+<label class="toggle"><input type="checkbox" id="profitable">Require nonnegative operating income</label>
+<p class="muted">Both sliders set minimums. Cash margin uses operating cash flow divided by revenue. The thresholds are planning assumptions.</p>
+</aside>
+<section aria-label="Priorities">
+<div id="signal" class="signal" aria-live="polite"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="27" height="27"><path d="M4 20L19 5M5 5H19V19" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><div><div class="cap" id="periodLabel"></div><h2 id="winner"></h2><p id="rationale"></p></div></div>
+<div class="chart">
+<div class="flex"><h3>Growth vs. last year</h3><div class="key"><span class="swatch">Revenue</span><span class="swatch gp">Gross profit</span></div></div>
+<div class="axis"><span>Company</span><div class="ticks"><span>0%</span><span>10</span><span>20</span><span>30</span><span>40%</span></div><span></span><span style="text-align:right">Criteria</span></div>
+<div id="bars"></div>
+<div class="muted" id="summary"></div>
+</div>
+</section>
+</div>
+<section class="detail">
+<h2>Economics behind the ranking</h2>
+<p class="muted">Revenue and cash flow in USD millions. All margins and selling expense use revenue as the denominator. The gross margin change is in percentage points.</p>
+<table><thead><tr><th>Company</th><th>Revenue</th><th>Gross margin</th><th>Change</th><th>Operating<br>cash flow</th><th>Cash margin</th><th>Operating<br>margin</th><th>Sales &amp;<br>marketing</th></tr></thead><tbody id="metrics"></tbody></table>
+</section>
+<section class="detail">
+<div class="flex"><h2>Trace the figures</h2><div id="tabs" class="tabs" role="group" aria-label="Review filings for a company"></div></div>
+<div class="read" id="audit"></div>
+<p id="discussion" style="margin-top:17px;font-size:14px"></p>
+<details id="source"><summary>Open filings and XBRL definitions</summary><div id="citations"></div></details>
+</section>
+</main>
+<footer><p>SEC CompanyFacts · Retrieved 2026-12-28. Consolidated results combine different services and buyer groups. Cash collection timing can move the quarterly comparison. These figures support research planning only.</p><a href="https://github.com/Galilio1208/saas-market-intelligence" target="_blank" rel="noopener">Methods and data</a></footer>
+<script>
+const dataset={"rows":[{"company":"Cloudflare","yr":2026,"q":1,"basis":"quarter","revenue_usd":639755000,"cost_usd":184158000,"gross_profit_usd":455597000,"selling_usd":271600000,"operating_income_usd":-61994000,"operating_cash_usd":158330000,"prior_revenue_usd":479087000,"prior_gross_profit_usd":363511000,"prior_operating_cash_usd":145784000,"scale_effect_usd":121908099,"margin_effect_usd":-29822099,"revenue_growth_pct":33.53628882,"gross_growth_pct":25.33238334,"gross_margin_pct":71.21429297,"gross_change_pp":-4.66148742,"sales_marketing_pct":42.45375183,"operating_margin_pct":-9.69027206,"cash_margin_pct":24.74853655},{"company":"Datadog","yr":2026,"q":1,"basis":"quarter","revenue_usd":1006426000,"cost_usd":209228000,"gross_profit_usd":797198000,"selling_usd":279823000,"operating_income_usd":7327000,"operating_cash_usd":334622000,"prior_revenue_usd":761553000,"prior_gross_profit_usd":603925000,"prior_operating_cash_usd":271541000,"scale_effect_usd":194188621,"margin_effect_usd":-915621,"revenue_growth_pct":32.15442655,"gross_growth_pct":32.00281492,"gross_margin_pct":79.21079145,"gross_change_pp":-0.09097743,"sales_marketing_pct":27.80363385,"operating_margin_pct":0.72802173,"cash_margin_pct":33.24854485},{"company":"DigitalOcean","yr":2026,"q":1,"basis":"quarter","revenue_usd":257905000,"cost_usd":113195000,"gross_profit_usd":144710000,"selling_usd":21669000,"operating_income_usd":36571000,"operating_cash_usd":46921000,"prior_revenue_usd":210703000,"prior_gross_profit_usd":129444000,"prior_operating_cash_usd":64090000,"scale_effect_usd":28998238,"margin_effect_usd":-13732238,"revenue_growth_pct":22.402149,"gross_growth_pct":11.79351689,"gross_margin_pct":56.10980787,"gross_change_pp":-5.32453335,"sales_marketing_pct":8.40193094,"operating_margin_pct":14.18002753,"cash_margin_pct":18.19313313},{"company":"Cloudflare","yr":2026,"q":1,"basis":"ytd","revenue_usd":639755000,"cost_usd":184158000,"gross_profit_usd":455597000,"selling_usd":271600000,"operating_income_usd":-61994000,"operating_cash_usd":158330000,"prior_revenue_usd":479087000,"prior_gross_profit_usd":363511000,"prior_operating_cash_usd":145784000,"scale_effect_usd":121908099,"margin_effect_usd":-29822099,"revenue_growth_pct":33.53628882,"gross_growth_pct":25.33238334,"gross_margin_pct":71.21429297,"gross_change_pp":-4.66148742,"sales_marketing_pct":42.45375183,"operating_margin_pct":-9.69027206,"cash_margin_pct":24.74853655},{"company":"Datadog","yr":2026,"q":1,"basis":"ytd","revenue_usd":1006426000,"cost_usd":209228000,"gross_profit_usd":797198000,"selling_usd":279823000,"operating_income_usd":7327000,"operating_cash_usd":334622000,"prior_revenue_usd":761553000,"prior_gross_profit_usd":603925000,"prior_operating_cash_usd":271541000,"scale_effect_usd":194188621,"margin_effect_usd":-915621,"revenue_growth_pct":32.15442655,"gross_growth_pct":32.00281492,"gross_margin_pct":79.21079145,"gross_change_pp":-0.09097743,"sales_marketing_pct":27.80363385,"operating_margin_pct":0.72802173,"cash_margin_pct":33.24854485},{"company":"DigitalOcean","yr":2026,"q":1,"basis":"ytd","revenue_usd":257905000,"cost_usd":113195000,"gross_profit_usd":144710000,"selling_usd":21669000,"operating_income_usd":36571000,"operating_cash_usd":46921000,"prior_revenue_usd":210703000,"prior_gross_profit_usd":129444000,"prior_operating_cash_usd":64090000,"scale_effect_usd":28998238,"margin_effect_usd":-13732238,"revenue_growth_pct":22.402149,"gross_growth_pct":11.79351689,"gross_margin_pct":56.10980787,"gross_change_pp":-5.32453335,"sales_marketing_pct":8.40193094,"operating_margin_pct":14.18002753,"cash_margin_pct":18.19313313},{"company":"Cloudflare","yr":2026,"q":2,"basis":"quarter","revenue_usd":696061000,"cost_usd":196544000,"gross_profit_usd":499517000,"selling_usd":276122000,"operating_income_usd":-205696000,"operating_cash_usd":117564000,"prior_revenue_usd":512316000,"prior_gross_profit_usd":383639000,"prior_operating_cash_usd":99796000,"scale_effect_usd":137594274,"margin_effect_usd":-21716274,"revenue_growth_pct":35.86555954,"gross_growth_pct":30.20495831,"gross_margin_pct":71.7633943,"gross_change_pp":-3.11988087,"sales_marketing_pct":39.66922439,"operating_margin_pct":-29.55143299,"cash_margin_pct":16.88989902},{"company":"Datadog","yr":2026,"q":2,"basis":"quarter","revenue_usd":1121454000,"cost_usd":240113000,"gross_profit_usd":881341000,"selling_usd":311519000,"operating_income_usd":5455000,"operating_cash_usd":315873000,"prior_revenue_usd":826760000,"prior_gross_profit_usd":660782000,"prior_operating_cash_usd":200055000,"scale_effect_usd":235532066,"margin_effect_usd":-14973066,"revenue_growth_pct":35.64444337,"gross_growth_pct":33.37848186,"gross_margin_pct":78.58913518,"gross_change_pp":-1.33514757,"sales_marketing_pct":27.77813446,"operating_margin_pct":0.48642209,"cash_margin_pct":28.16638043},{"company":"DigitalOcean","yr":2026,"q":2,"basis":"quarter","revenue_usd":281184000,"cost_usd":126522000,"gross_profit_usd":154662000,"selling_usd":22568000,"operating_income_usd":29371000,"operating_cash_usd":109968000,"prior_revenue_usd":218700000,"prior_gross_profit_usd":130945000,"prior_operating_cash_usd":92447000,"scale_effect_usd":37411831,"margin_effect_usd":-13694831,"revenue_growth_pct":28.57064472,"gross_growth_pct":18.1121845,"gross_margin_pct":55.0038409,"gross_change_pp":-4.87041607,"sales_marketing_pct":8.02606123,"operating_margin_pct":10.44547343,"cash_margin_pct":39.10891089},{"company":"Cloudflare","yr":2026,"q":2,"basis":"ytd","revenue_usd":1335816000,"cost_usd":380702000,"gross_profit_usd":955114000,"selling_usd":547722000,"operating_income_usd":-267690000,"operating_cash_usd":275894000,"prior_revenue_usd":991403000,"prior_gross_profit_usd":747150000,"prior_operating_cash_usd":245580000,"scale_effect_usd":259559607,"margin_effect_usd":-51595607,"revenue_growth_pct":34.73995943,"gross_growth_pct":27.83430369,"gross_margin_pct":71.50041622,"gross_change_pp":-3.86247858,"sales_marketing_pct":41.00280278,"operating_margin_pct":-20.03943657,"cash_margin_pct":20.65359301},{"company":"Datadog","yr":2026,"q":2,"basis":"ytd","revenue_usd":2127880000,"cost_usd":449341000,"gross_profit_usd":1678539000,"selling_usd":591342000,"operating_income_usd":12782000,"operating_cash_usd":650495000,"prior_revenue_usd":1588313000,"prior_gross_profit_usd":1264707000,"prior_operating_cash_usd":471596000,"scale_effect_usd":429634563,"margin_effect_usd":-15802563,"revenue_growth_pct":33.97107497,"gross_growth_pct":32.72157108,"gross_margin_pct":78.8831607,"gross_change_pp":-0.74264353,"sales_marketing_pct":27.79019494,"operating_margin_pct":0.60069177,"cash_margin_pct":30.57009794},{"company":"DigitalOcean","yr":2026,"q":2,"basis":"ytd","revenue_usd":539089000,"cost_usd":239717000,"gross_profit_usd":299372000,"selling_usd":44237000,"operating_income_usd":65942000,"operating_cash_usd":156889000,"prior_revenue_usd":429403000,"prior_gross_profit_usd":260389000,"prior_operating_cash_usd":156537000,"scale_effect_usd":66513340,"margin_effect_usd":-27530340,"revenue_growth_pct":25.54383644,"gross_growth_pct":14.97106253,"gross_margin_pct":55.53294539,"gross_change_pp":-5.10682657,"sales_marketing_pct":8.20588066,"operating_margin_pct":12.23211752,"cash_margin_pct":29.10261571},{"company":"Cloudflare","yr":2026,"q":3,"basis":"quarter","revenue_usd":782513000,"cost_usd":225279000,"gross_profit_usd":557234000,"selling_usd":337987000,"operating_income_usd":-67926000,"operating_cash_usd":215365000,"prior_revenue_usd":562027000,"prior_gross_profit_usd":415711000,"prior_operating_cash_usd":167123000,"scale_effect_usd":163085502,"margin_effect_usd":-21562502,"revenue_growth_pct":39.2304996,"gross_growth_pct":34.04360241,"gross_margin_pct":71.21082972,"gross_change_pp":-2.75554556,"sales_marketing_pct":43.19250926,"operating_margin_pct":-8.68049476,"cash_margin_pct":27.52222647},{"company":"Datadog","yr":2026,"q":3,"basis":"quarter","revenue_usd":1197090000,"cost_usd":237167000,"gross_profit_usd":959923000,"selling_usd":303298000,"operating_income_usd":74706000,"operating_cash_usd":289951000,"prior_revenue_usd":885651000,"prior_gross_profit_usd":709194000,"prior_operating_cash_usd":251470000,"scale_effect_usd":249387931,"margin_effect_usd":1341069,"revenue_growth_pct":35.16498034,"gross_growth_pct":35.35407801,"gross_margin_pct":80.18803933,"gross_change_pp":0.11202745,"sales_marketing_pct":25.3362738,"operating_margin_pct":6.24063354,"cash_margin_pct":24.22132003},{"company":"DigitalOcean","yr":2026,"q":3,"basis":"quarter","revenue_usd":321192000,"cost_usd":160122000,"gross_profit_usd":161070000,"selling_usd":24207000,"operating_income_usd":33025000,"operating_cash_usd":161227000,"prior_revenue_usd":229634000,"prior_gross_profit_usd":136933000,"prior_operating_cash_usd":95787000,"scale_effect_usd":54596931,"margin_effect_usd":-30459931,"revenue_growth_pct":39.87127342,"gross_growth_pct":17.62686861,"gross_margin_pct":50.14757528,"gross_change_pp":-9.48340271,"sales_marketing_pct":7.53661361,"operating_margin_pct":10.28201201,"cash_margin_pct":50.1964557},{"company":"Cloudflare","yr":2026,"q":3,"basis":"ytd","revenue_usd":2118329000,"cost_usd":605981000,"gross_profit_usd":1512348000,"selling_usd":885709000,"operating_income_usd":-335616000,"operating_cash_usd":491259000,"prior_revenue_usd":1553430000,"prior_gross_profit_usd":1162861000,"prior_operating_cash_usd":412703000,"scale_effect_usd":422870046,"margin_effect_usd":-73383046,"revenue_growth_pct":36.36462538,"gross_growth_pct":30.05406493,"gross_margin_pct":71.39344266,"gross_change_pp":-3.46419495,"sales_marketing_pct":41.8116827,"operating_margin_pct":-15.84343131,"cash_margin_pct":23.19087356},{"company":"Datadog","yr":2026,"q":3,"basis":"ytd","revenue_usd":3324970000,"cost_usd":686508000,"gross_profit_usd":2638462000,"selling_usd":894640000,"operating_income_usd":87488000,"operating_cash_usd":940446000,"prior_revenue_usd":2473964000,"prior_gross_profit_usd":1973901000,"prior_operating_cash_usd":723066000,"scale_effect_usd":678991931,"margin_effect_usd":-14430931,"revenue_growth_pct":34.39847953,"gross_growth_pct":33.66739264,"gross_margin_pct":79.35295657,"gross_change_pp":-0.43401689,"sales_marketing_pct":26.90670893,"operating_margin_pct":2.63124179,"cash_margin_pct":28.28434542},{"company":"DigitalOcean","yr":2026,"q":3,"basis":"ytd","revenue_usd":860281000,"cost_usd":399839000,"gross_profit_usd":460442000,"selling_usd":68444000,"operating_income_usd":98967000,"operating_cash_usd":318116000,"prior_revenue_usd":659037000,"prior_gross_profit_usd":397322000,"prior_operating_cash_usd":252324000,"scale_effect_usd":121326524,"margin_effect_usd":-58206524,"revenue_growth_pct":30.53607005,"gross_growth_pct":15.88635917,"gross_margin_pct":53.52227935,"gross_change_pp":-6.76598975,"sales_marketing_pct":7.95600507,"operating_margin_pct":11.50403182,"cash_margin_pct":36.97815016}],"evidence":{"Cloudflare":{"cash":[{"company":"Cloudflare","metric":"operating_cash","yr":2026,"q":1,"ytd_usd":158330000,"previous_ytd_usd":0,"accession":"0001477333-26-000038","previous_accession":null,"quarter_usd":158330000,"direct_usd":158330000,"residual_usd":0},{"company":"Cloudflare","metric":"operating_cash","yr":2026,"q":2,"ytd_usd":275894000,"previous_ytd_usd":158330000,"accession":"0001477333-26-000054","previous_accession":"0001477333-26-000038","quarter_usd":117564000,"direct_usd":null,"residual_usd":null},{"company":"Cloudflare","metric":"operating_cash","yr":2026,"q":3,"ytd_usd":491259000,"previous_ytd_usd":275894000,"accession":"0001477333-26-000061","previous_accession":"0001477333-26-000054","quarter_usd":215365000,"direct_usd":null,"residual_usd":null}],"tags":["RevenueFromContractWithCustomerExcludingAssessedTax","CostOfRevenue","GrossProfit","SellingAndMarketingExpense","OperatingIncomeLoss","NetCashProvidedByUsedInOperatingActivities"],"filings":[{"company":"Cloudflare","accession":"0001477333-26-000061","filed":"2026-11-05","form":"10-Q","url":"https://www.sec.gov/Archives/edgar/data/1477333/000147733326000061/0001477333-26-000061-index.html","observations":22,"year":2026,"q":3},{"company":"Cloudflare","accession":"0001477333-26-000054","filed":"2026-08-06","form":"10-Q","url":"https://www.sec.gov/Archives/edgar/data/1477333/000147733326000054/0001477333-26-000054-index.html","observations":22,"year":2026,"q":2},{"company":"Cloudflare","accession":"0001477333-26-000038","filed":"2026-05-08","form":"10-Q","url":"https://www.sec.gov/Archives/edgar/data/1477333/000147733326000038/0001477333-26-000038-index.html","observations":12,"year":2026,"q":1},{"company":"Cloudflare","accession":"0001477333-25-000141","filed":"2025-10-30","form":"10-Q","url":"https://www.sec.gov/Archives/edgar/data/1477333/000147733325000141/0001477333-25-000141-index.html","observations":11,"year":2025,"q":3},{"company":"Cloudflare","accession":"0001477333-25-000137","filed":"2025-07-31","form":"10-Q","url":"https://www.sec.gov/Archives/edgar/data/1477333/000147733325000137/0001477333-25-000137-index.html","observations":11,"year":2025,"q":2},{"company":"Cloudflare","accession":"0001477333-25-000082","filed":"2025-05-08","form":"10-Q","url":"https://www.sec.gov/Archives/edgar/data/1477333/000147733325000082/0001477333-25-000082-index.html","observations":6,"year":2025,"q":1}],"note":{"company":"Cloudflare","accession":"0001477333-26-000061","url":"https://www.sec.gov/Archives/edgar/data/1477333/000147733326000061/cloud-20260930.htm","pages":"49\u201350","management_note":"The number of paying customers above $100,000 in annualized revenue rose from 4,009 to 5,006 year over year. Management also cited expansion in existing accounts.","question":"which requirements changed as they expanded from one service to several","retrieved_utc":"2026-12-28T22:37:37+00:00","document_sha256":"57ecd999e243acb41a6fbefb60acb1d2ebeef317c2ba6e0ae9d66754de419592"}},"Datadog":{"cash":[{"company":"Datadog","metric":"operating_cash","yr":2026,"q":1,"ytd_usd":334622000,"previous_ytd_usd":0,"accession":"0001628280-26-032328","previous_accession":null,"quarter_usd":334622000,"direct_usd":334622000,"residual_usd":0},{"company":"Datadog","metric":"operating_cash","yr":2026,"q":2,"ytd_usd":650495000,"previous_ytd_usd":334622000,"accession":"0001628280-26-054458","previous_accession":"0001628280-26-032328","quarter_usd":315873000,"direct_usd":null,"residual_usd":null},{"company":"Datadog","metric":"operating_cash","yr":2026,"q":3,"ytd_usd":940446000,"previous_ytd_usd":650495000,"accession":"0001628280-26-070292","previous_accession":"0001628280-26-054458","quarter_usd":289951000,"direct_usd":null,"residual_usd":null}],"tags":["RevenueFromContractWithCustomerExcludingAssessedTax","CostOfGoodsAndServicesSold","GrossProfit","SellingAndMarketingExpense","OperatingIncomeLoss","NetCashProvidedByUsedInOperatingActivities"],"filings":[{"company":"Datadog","accession":"0001628280-26-070292","filed":"2026-11-04","form":"10-Q","url":"https://www.sec.gov/Archives/edgar/data/1561550/000162828026070292/0001628280-26-070292-index.html","observations":22,"year":2026,"q":3},{"company":"Datadog","accession":"0001628280-26-054458","filed":"2026-08-06","form":"10-Q","url":"https://www.sec.gov/Archives/edgar/data/1561550/000162828026054458/0001628280-26-054458-index.html","observations":22,"year":2026,"q":2},{"company":"Datadog","accession":"0001628280-26-032328","filed":"2026-05-07","form":"10-Q","url":"https://www.sec.gov/Archives/edgar/data/1561550/000162828026032328/0001628280-26-032328-index.html","observations":12,"year":2026,"q":1},{"company":"Datadog","accession":"0001561550-25-000313","filed":"2025-11-07","form":"10-Q","url":"https://www.sec.gov/Archives/edgar/data/1561550/000156155025000313/0001561550-25-000313-index.html","observations":11,"year":2025,"q":3},{"company":"Datadog","accession":"0001561550-25-000220","filed":"2025-08-08","form":"10-Q","url":"https://www.sec.gov/Archives/edgar/data/1561550/000156155025000220/0001561550-25-000220-index.html","observations":11,"year":2025,"q":2},{"company":"Datadog","accession":"0001561550-25-000123","filed":"2025-05-07","form":"10-Q","url":"https://www.sec.gov/Archives/edgar/data/1561550/000156155025000123/0001561550-25-000123-index.html","observations":6,"year":2025,"q":1}],"note":{"company":"Datadog","accession":"0001628280-26-070292","url":"https://www.sec.gov/Archives/edgar/data/1561550/000162828026070292/ddog-20260930.htm","pages":"32","management_note":"Management attributed about 70% of the revenue increase to existing customers. It also reported that usage by the largest customer fell.","question":"which observability requirements led to a paid expansion","retrieved_utc":"2026-12-28T22:37:40+00:00","document_sha256":"085daa60dd164216d6640454a4e987a798a57b47c23ad5190e21f89d018155aa"}},"DigitalOcean":{"cash":[{"company":"DigitalOcean","metric":"operating_cash","yr":2026,"q":1,"ytd_usd":46921000,"previous_ytd_usd":0,"accession":"0001582961-26-000049","previous_accession":null,"quarter_usd":46921000,"direct_usd":46921000,"residual_usd":0},{"company":"DigitalOcean","metric":"operating_cash","yr":2026,"q":2,"ytd_usd":156889000,"previous_ytd_usd":46921000,"accession":"0001628280-26-052556","previous_accession":"0001582961-26-000049","quarter_usd":109968000,"direct_usd":null,"residual_usd":null},{"company":"DigitalOcean","metric":"operating_cash","yr":2026,"q":3,"ytd_usd":318116000,"previous_ytd_usd":156889000,"accession":"0001628280-26-069141","previous_accession":"0001628280-26-052556","quarter_usd":161227000,"direct_usd":null,"residual_usd":null}],"tags":["RevenueFromContractWithCustomerExcludingAssessedTax","CostOfRevenue","GrossProfit","SellingAndMarketingExpense","OperatingIncomeLoss","NetCashProvidedByUsedInOperatingActivities"],"filings":[{"company":"DigitalOcean","accession":"0001628280-26-069141","filed":"2026-11-03","form":"10-Q","url":"https://www.sec.gov/Archives/edgar/data/1582961/000162828026069141/0001628280-26-069141-index.html","observations":22,"year":2026,"q":3},{"company":"DigitalOcean","accession":"0001628280-26-052556","filed":"2026-08-04","form":"10-Q","url":"https://www.sec.gov/Archives/edgar/data/1582961/000162828026052556/0001628280-26-052556-index.html","observations":22,"year":2026,"q":2},{"company":"DigitalOcean","accession":"0001582961-26-000049","filed":"2026-05-05","form":"10-Q","url":"https://www.sec.gov/Archives/edgar/data/1582961/000158296126000049/0001582961-26-000049-index.html","observations":12,"year":2026,"q":1},{"company":"DigitalOcean","accession":"0001582961-25-000150","filed":"2025-11-05","form":"10-Q","url":"https://www.sec.gov/Archives/edgar/data/1582961/000158296125000150/0001582961-25-000150-index.html","observations":11,"year":2025,"q":3},{"company":"DigitalOcean","accession":"0001582961-25-000138","filed":"2025-08-05","form":"10-Q","url":"https://www.sec.gov/Archives/edgar/data/1582961/000158296125000138/0001582961-25-000138-index.html","observations":11,"year":2025,"q":2},{"company":"DigitalOcean","accession":"0001582961-25-000087","filed":"2025-05-06","form":"10-Q","url":"https://www.sec.gov/Archives/edgar/data/1582961/000158296125000087/0001582961-25-000087-index.html","observations":6,"year":2025,"q":1}],"note":{"company":"DigitalOcean","accession":"0001628280-26-069141","url":"https://www.sec.gov/Archives/edgar/data/1582961/000162828026069141/docn-20260930.htm","pages":"32","management_note":"Management attributed the margin decline to data center costs preceding revenue. It reported an additional $38.2m of infrastructure depreciation and amortization.","question":"what capacity commitments they required before moving a workload","retrieved_utc":"2026-12-28T22:37:38+00:00","document_sha256":"7af556952e0bb551d91c08604f8b7170504f640f84e404887652fb966d7d774a"}}}};
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const pct = x => x.toFixed(2) + '%';
+const usd = x => (x < 0 ? '−' : '') + '$' + (Math.abs(x)/1e6).toLocaleString('en-US', {minimumFractionDigits:3, maximumFractionDigits:3});
+const signed = x => (x > 0 ? '+' : '−') + Math.abs(x).toFixed(2);
+let selected = 'Cloudflare';
+
+function decide(rows, gross, cash, profitable, priority) {
+  const ranked = rows.map(r => {
+    const misses = [];
+    if (100*r.gross_profit_usd < gross*r.revenue_usd) misses.push('gross');
+    if (100*r.operating_cash_usd < cash*r.revenue_usd) misses.push('cash');
+    if (profitable && r.operating_income_usd < 0) misses.push('loss');
+    const ratio = priority === 'revenue' ? r.revenue_usd/r.prior_revenue_usd : r.gross_profit_usd/r.prior_gross_profit_usd;
+    return {...r, misses, ratio};
+  }).sort((a,b) => b.ratio - a.ratio);
+  const eligible = ranked.filter(r => !r.misses.length);
+  const leaders = eligible.filter(r => r.ratio === eligible[0].ratio);
+  return {ranked, eligible, leaders};
+}
+
+function selection() {
+  const q = Number($('quarter').value), basis = $('basis').value;
+  const gross = Number($('gross').value), cash = Number($('cash').value);
+  const priority = $('priority').value, profitable = $('profitable').checked;
+  const rows = dataset.rows.filter(r => r.q === q && r.basis === basis);
+  return {q, basis, gross, cash, priority, profitable, ...decide(rows,gross,cash,profitable,priority)};
+}
+
+function growth(r, key) {
+  return 100*((key === 'revenue' ? r.revenue_usd/r.prior_revenue_usd : r.gross_profit_usd/r.prior_gross_profit_usd) - 1);
+}
+
+function trace() {
+  const {q, basis, ranked} = selection();
+  const r = ranked.find(x => x.company === selected);
+  const facts = dataset.evidence[selected];
+  const anchor = facts.cash.find(x => x.q === q);
+  const difference = basis === 'quarter' && q > 1;
+  const calc = difference ? `${usd(anchor.ytd_usd)}m − ${usd(anchor.previous_ytd_usd)}m = ${usd(r.operating_cash_usd)}m` : usd(r.operating_cash_usd)+'m';
+  const periods = difference ? [q,q-1] : [q];
+  const links = facts.filings.filter(x => periods.includes(x.q));
+  $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.textContent===selected));
+  $('audit').innerHTML = `<div><div class="cap">${selected} · Gross profit</div>
+    <h3>${usd(r.prior_gross_profit_usd)}m → ${usd(r.gross_profit_usd)}m</h3>
+    <p>At last year’s gross margin, higher revenue adds <b>${usd(r.scale_effect_usd)}m</b>. The margin change of ${signed(r.gross_change_pp)} points contributes <b>${usd(r.margin_effect_usd)}m</b>.</p>
+    <p>Revenue moved from ${usd(r.prior_revenue_usd)}m to ${usd(r.revenue_usd)}m. Current cost of revenue was ${usd(r.cost_usd)}m.</p>
+    <p class="muted">The two effects explain the arithmetic. The filings alone cannot isolate price, mix or volume.</p></div>
+    <div><div class="cap">Operating cash flow · ${difference?'Quarter from cumulative figures':'Reported year to date'}</div>
+    <h3>${calc}</h3>
+    <p>${difference?'Subtract the previous cumulative total from the current one.':'Use the cumulative figure from the selected 10-Q.'} Divide by ${usd(r.revenue_usd)}m revenue for a <b>${pct(r.cash_margin_pct)} cash margin</b>.</p>
+    <p>Operating income was ${usd(r.operating_income_usd)}m. Sales and marketing expense was ${usd(r.selling_usd)}m.</p>
+    <p class="muted">Ask buyers about ${facts.note.question}.</p></div>`;
+  const discussion = $('discussion');
+  discussion.hidden = q !== 3 || basis !== 'quarter';
+  if (!discussion.hidden) {
+    discussion.innerHTML = `<b>Management’s explanation · Q3 2026</b> ${facts.note.management_note} <a target="_blank" rel="noopener" href="${facts.note.url}">10-Q, p. ${facts.note.pages}</a>`;
+  }
+  $('citations').innerHTML = `<p>${selected} · SEC filing index links open online. The figures used here are included in this file. The 2026 filings carry the 2025 comparisons, which agree with the original filings.</p>
+    <div class="sources">${links.map(x=>`<a target="_blank" rel="noopener" href="${x.url}">Q${x.q} ${x.year} · ${x.form} · ${x.filed} · ${x.accession}</a>`).join('')}</div>
+    <p class="muted">US GAAP tags · ${facts.tags.join(' · ')}</p>
+    <p class="muted">USD in the source files. Revenue excludes assessed tax. The five income statement measures tie to the changes in cumulative values. Operating cash flow precedes capital expenditure.</p>`;
+}
+
+function paint() {
+  const {q, basis, gross, cash, priority, profitable, ranked, eligible, leaders} = selection();
+  const top = leaders[0];
+  const metric = priority === 'revenue' ? 'revenue' : 'gross profit';
+  $('gm').textContent = gross+'%';
+  $('cm').textContent = cash+'%';
+  $('periodLabel').textContent = `Q${q} 2026 · ${basis==='ytd'?'Year to date':'Quarter only'} · ${eligible.length} of 3 eligible`;
+  $('signal').classList.toggle('empty',!top);
+  $('winner').textContent = top ? 'Study '+leaders.map(r=>r.company).join(' and ')+' first' : 'Hold the interview round';
+  $('rationale').textContent = top ? `${pct(growth(top,priority))} ${metric} growth with ${pct(top.gross_margin_pct)} gross margin and ${pct(top.cash_margin_pct)} operating cash margin.` :
+    'No company meets all the criteria. Review the assumptions before committing research time.';
+  $('summary').textContent = top && top.operating_income_usd < 0 ?
+    `${top.company} reported a ${usd(-top.operating_income_usd)}m operating loss. Test the income requirement before choosing a peer.` :
+    'The screen ranks consolidated companies. Confirm buyer overlap before recruiting.';
+  const reason = r => r.misses.length > 1 ? r.misses.length + ' criteria missed' :
+    ({gross:'Low gross margin',cash:'Low cash margin',loss:'Operating loss'})[r.misses[0]];
+  $('bars').innerHTML = ranked.map(r => {
+    const rev = growth(r,'revenue'), gp = growth(r,'gross');
+    const status = leaders.includes(r) ? '<b>First review</b>' : !r.misses.length ? 'Eligible' :
+      '<span class="fail">'+reason(r)+'</span>';
+    return `<div class="pair"><div class="company">${r.company}<small>${usd(r.revenue_usd)}m</small></div>
+      <div class="plot" aria-hidden="true"><div class="fill" style="width:${rev*2.5}%"></div><div class="fill gp" style="width:${gp*2.5}%"></div></div>
+      <div class="values"><span aria-label="Revenue growth ${pct(rev)}">${pct(rev)}</span><span aria-label="Gross profit growth ${pct(gp)}">${pct(gp)}</span></div>
+      <div class="flag">${status}</div></div>`;
+  }).join('');
+  $('metrics').innerHTML = ranked.map(r => `<tr><td>${r.company}</td>
+    <td data-label="Revenue">${usd(r.revenue_usd)}</td>
+    <td data-label="Gross margin">${pct(r.gross_margin_pct)}</td>
+    <td data-label="Change">${signed(r.gross_change_pp)} pp</td>
+    <td data-label="Operating cash flow">${usd(r.operating_cash_usd)}</td>
+    <td data-label="Cash margin">${pct(r.cash_margin_pct)}</td>
+    <td data-label="Operating margin">${pct(r.operating_margin_pct)}</td>
+    <td data-label="Sales and marketing">${pct(r.sales_marketing_pct)}</td></tr>`).join('');
+  selected = (top || ranked[0]).company;
+  trace();
+}
+
+function download() {
+  const {gross,cash,priority,profitable,ranked,leaders} = selection();
+  const rows = ranked.map(r => {
+    const {misses,ratio,...amounts} = r;
+    return {...amounts,gross_floor_pct:gross,cash_floor_pct:cash,require_nonnegative_income:profitable,
+      priority,eligible:!misses.length,missed:misses.join(' '),first_review:leaders.includes(r),
+      accession:dataset.evidence[r.company].cash.find(x=>x.q===r.q).accession};
+  });
+  const text = [Object.keys(rows[0]),...rows.map(r=>Object.values(r))].map(line=>line.join(',')).join('\r\n')+'\r\n';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));
+  a.download='cloud-research-Q'+rows[0].q+'-2026-'+rows[0].basis+'.csv';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+Object.keys(dataset.evidence).forEach(name=>{
+  const b = document.createElement('button');
+  b.textContent=name;
+  b.addEventListener('click',()=>{selected=name;trace()});
+  $('tabs').append(b);
+});
+['quarter','basis','gross','cash','profitable','priority'].forEach(id=> $(id).addEventListener('input',paint));
+$('reset').addEventListener('click',()=>{
+  $('quarter').value='3'; $('basis').value='quarter'; $('priority').value='revenue';
+  $('gross').value='65'; $('cash').value='20'; $('profitable').checked=false; paint();
+});
+$('export').addEventListener('click',download);
+paint();
+
+</script>
+</body>
+</html>

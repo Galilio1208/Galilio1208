@@ -145,3 +145,31 @@ details p{margin-top:18px;max-width:760px}
 .paths{gap:12px;align-items:stretch}.paths button{font-size:14px;line-height:1.25}.filters button{grid-column:1/3;height:38px}.row{display:block;padding:21px 0}.row p{margin:6px 0 16px}.row .actions{gap:21px}.btn{padding:12px 15px;gap:12px}.actions{font-size:15px}.workflow ol{grid-template-columns:1fr}.workflow li{padding:15px}.workflow li small{display:inline;margin-right:14px}.workflow li:not(:last-child):after{content:"↓";top:13px}
 .scopebox{padding:20px}#scope{margin:6px 0 0;font-size:14px}.workflow h2,#dashboard h2,#film h2{font-size:33px}iframe{height:76vh;min-height:495px}#film,.workflow,#dashboard{padding:34px 0}.casehero{padding-bottom:40px}.casehero .eyebrow{margin-top:32px}
 }
+.research-link{display:inline-block;font-size:15px;font-weight:550;color:var(--green);margin-top:22px}
+#research .notes{margin-top:20px}
+#research .note{border-color:var(--green)}
+#research h2{max-width:770px}
+.market .casehero{padding-bottom:40px}
+.survey{display:grid;grid-template-columns:2fr 3fr;gap:7%;background:var(--dark);color:var(--paper);border-radius:17px;padding:clamp(20px,4vw,46px);align-items:center}
+.survey>*{min-width:0}
+.survey .eyebrow{color:var(--mint)}
+.survey .fine{color:#c5dcd6;margin-top:16px;font-size:15px}
+.survey h2{font-size:clamp(32px,3vw,48px);margin:16px 0 22px}
+.survey label{font-size:14px}
+.signals{display:grid;gap:19px}
+.signals>div{display:grid;align-items:center;gap:12px;grid-template-columns:160px 1fr 72px}
+.signals b{text-align:right;font:600 16px monospace;color:var(--mint)}
+.track{height:11px;background:#315657;border-radius:2px}
+.track i{display:block;background:var(--mint);height:100%;border-radius:2px}
+.signals>div:first-child i{background:var(--orange)}
+.sample{margin:24px 0 44px}
+.sample ul{margin:16px 0;padding:0}
+.sample li{display:grid;grid-template-columns:1fr 4fr auto;gap:15px;padding:18px 0;border-top:1px solid var(--edge)}
+.sample small{display:block;color:var(--muted);margin-top:6px}
+.market .twocol a{color:var(--green);font-weight:550}
+.market .twocol .btn{color:var(--paper)}
+.market .twocol>div>a{display:inline-block;margin-top:18px}
+@media(max-width:850px){.survey{grid-template-columns:1fr;gap:30px}.sample li{grid-template-columns:1fr;gap:5px}.market .casehero h1{font-size:clamp(38px,8vw,63px)}}
+@media(max-width:530px){.signals>div{grid-template-columns:1fr auto;gap:6px;font-size:15px}.signals b{grid-row:1;grid-column:2;font-size:14px}.track{grid-column:1/-1}.survey select{font-size:15px;padding-left:5px}}
+.proof .note small{text-transform:none;letter-spacing:.02em;overflow-wrap:anywhere}
+.proof .note{padding-bottom:0}

@@ -5,6 +5,7 @@ from html import escape
 from urllib.parse import urlsplit
 from catalog import BASE, GIT, EMAIL, LINKEDIN, studies, checks
 from articles import notes
+from market import evidence, report, spotlight
 HERE=Path(__file__).resolve().parent
 DOCS=HERE.parent/'docs'
 data=json.loads((HERE/'peaks.json').read_text())
@@ -77,7 +78,7 @@ def story(c):
 <section class="workflow"><h2>From source to decision</h2><ol>{flow}</ol>
 <div class="twocol"><h3>Data analysis</h3><div><p>{c['approach']}</p><p>{c['detail']}</p><a href="{repo}/blob/main/{c['evidence']}">Inspect results {A}</a></div></div>
 <div class="twocol"><h3>Business analysis</h3><div><p>{checks[slug]}</p><p>{c['caveat']}</p><div class="actions"><a href="{repo}/blob/main/IMPLEMENTATION.md">Requirements &amp; acceptance tests {A}</a><a href="{repo}/actions/workflows/analysis.yml">Automated checks {A}</a></div></div></div></section>
-<section id="film"><div class="sectiontitle"><h2>Case walkthrough</h2><span>2 minutes · On-screen text · No audio</span></div>
+{evidence(slug,repo,A)}<section id="film"><div class="sectiontitle"><h2>Case walkthrough</h2><span>2 minutes · On-screen text · No audio</span></div>
 <video controls preload="none" playsinline poster="../films/{slug}.jpg" width="1600" height="900" src="../films/{slug}.mp4"></video>
 <details><summary>Read the walkthrough</summary>{''.join('<p>'+escape(t)+'</p>' for t in transcript(c))}</details></section>
 <a class="next" href="{n['slug']}.html"><span>Next study</span><b>{n['title']} {NEXT}</b></a></div>'''
@@ -110,7 +111,8 @@ def home():
 <section class="hero">
 <div><p class="eyebrow">Analytics portfolio</p><h1>Data &amp; business<br><em>analyst.</em></h1>
 <p class="lede">I’m Saurabh Malik. I use SQL, Python and Power BI to help teams plan capacity, understand revenue and catch reporting errors.</p>
-<div class="actions"><a class="btn" href="#work">Explore my work ↓</a><a href="saurabh-malik.pdf">Portfolio brief {A}</a></div></div>
+<div class="actions"><a class="btn" href="#work">Explore my work ↓</a><a href="saurabh-malik.pdf">Portfolio brief {A}</a></div>
+<a class="research-link" href="#research">Hiring research and three new studies {NEXT}</a></div>
 <div class="hero-chart">
 <div class="pair"><span class="chip"><i></i> Interactive study</span><a href="cases/energy.html">Energy case {A}</a></div>
 <h2>California’s summer peaks</h2>
@@ -120,26 +122,28 @@ def home():
 <div class="pair chartfoot"><span>Daily peak demand · MW</span><a href="{GIT}Energy-Demand-Optimization-Analytics/blob/main/outputs/daily_decisions.csv">EIA data {A}</a></div></div></section>
 <script type="application/json" id="values">{json.dumps(data)}</script>
 <section class="band" id="work"><div class="sectiontitle"><div><p class="eyebrow">01 / Featured projects</p><h2>Selected work</h2></div>
-<a href="#library">All 14 projects {NEXT}</a></div><div class="featured">{''.join(map(feature,studies[:6]))}</div></section></div>
+<a href="#library">All {len(studies)} projects {NEXT}</a></div><div class="featured">{''.join(map(feature,studies[:6]))}</div></section>
+{spotlight(NEXT)}</div>
 <section class="gallery" id="library"><div class="wrap">
-<div id="dashboards" class="sectiontitle"><div><p class="eyebrow">02 / Project library</p><h2>Explore all projects</h2></div><span id="count" aria-live="polite">14 projects</span></div>
+<div id="dashboards" class="sectiontitle"><div><p class="eyebrow">03 / Project library</p><h2>Explore all projects</h2></div><span id="count" aria-live="polite">{len(studies)} projects</span></div>
 <div class="paths" role="group" aria-label="Filter by primary discipline"><button aria-pressed="true">All projects</button><button aria-pressed="false">Data analysis</button><button aria-pressed="false">Business analysis</button></div>
 <div class="filters"><label>Search<input id="search" type="search" placeholder="Search titles, topics or tools"></label>
 {select('Industry','All industries',[c['industry'] for c in studies])}
 {select('Tool','All tools',[t for c in studies for t in c['tools']])}<button id="clear">Reset filters</button></div>
 <div id="list">{''.join(map(row,studies))}</div><p id="empty" hidden>No matches. Try a different industry or reset the filters.</p></div></section>
-<div class="wrap"><section class="band" id="writing"><p class="eyebrow">03 / Writing</p><h2>Field notes</h2><div class="notes">{writing}</div></section>
-<section class="twocol" id="about"><div><p class="eyebrow">04 / About me</p><h2>Experience <br>&amp; contact</h2>
+<div class="wrap"><section class="band" id="writing"><p class="eyebrow">04 / Writing</p><h2>Field notes</h2><div class="notes">{writing}</div><a class="research-link" href="notes/market-research.html">Hiring research · What do companies ask analysts to decide? {NEXT}</a></section>
+<section class="twocol" id="about"><div><p class="eyebrow">05 / About me</p><h2>Experience <br>&amp; contact</h2>
 <a class="contact" href="mailto:{EMAIL}">{EMAIL}</a><div class="actions"><a class="btn" href="saurabh-malik-resume.pdf">View résumé {A}</a><a href="{LINKEDIN}">LinkedIn {A}</a></div></div>
 <div><p>I have 3+ years of experience in business intelligence, data quality and reporting automation.</p>
 <p>At <strong>Emonics</strong>, I track candidates from submission to interview, offer and start. I use SQL and Power Query to count each person once per opening so repeat submissions don’t inflate the hiring pipeline.</p>
 <p>At <strong>Infosys</strong>, I reviewed execution plans and tuned indexes to cut query time from 12 seconds to 4. Automating scheduled reports reduced manual engineering effort by about 40%.</p>
 <p>I also research education funders for <strong>Top Parent</strong>, checking prior outreach and identifying potential introductions.</p>
-<p class="fine">These studies are independent of my employers. The credit, SaaS, parcel, service and invoice examples use simulated records. Each case describes its evidence and limitations.</p></div></section></div>'''
-    layout('index.html','Saurabh Malik | Data & Business Analyst','Explore 14 analytics projects with interactive dashboards, two-minute walkthroughs, business requirements and reproducible analysis in SQL, Python, Excel, Power BI and Tableau.',body)
+<p class="fine">These studies are independent of my employers. The credit, subscription, parcel, service and invoice studies use simulated records. The support evaluation uses synthetic questions. Each case describes its evidence and limitations.</p></div></section></div>'''
+    layout('index.html','Saurabh Malik | Data & Business Analyst',f'Explore {len(studies)} analytics projects with interactive dashboards, two-minute walkthroughs, business requirements and reproducible analysis in SQL, Python, Excel, Power BI and Tableau.',body)
 
 def build():
     home()
+    report(layout,GIT,NEXT)
     for c in studies:story(c)
     for slug,category,title,desc,source,content in notes:
         blocks=''.join(f'<h2>{h}</h2><p>{p}</p>' for h,p in content)

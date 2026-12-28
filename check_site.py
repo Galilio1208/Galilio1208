@@ -1,4 +1,5 @@
 """Run without external dependencies, including in GitHub Actions."""
+import csv
 import hashlib
 import json
 import re
@@ -38,7 +39,7 @@ def repositories(block):
 def check():
     sources = json.loads((ROOT / 'projects/sources.json').read_text())
     repos = [item['repository'] for item in sources.values()]
-    assert len(sources) == len(set(repos)) == 14
+    assert len(sources) == len(set(repos)) == 17
     site = {p: Targets(p) for p in SITE.rglob('*.html') if 'dashboards' not in p.parts}
     home = SITE / 'index.html'
     for path, page in site.items():
@@ -55,13 +56,14 @@ def check():
     assert {el.text for el in pages} == {
         PAGES + ('' if p == home else p.relative_to(SITE).as_posix()) for p in site
     }
-    assert len(site) == 18
+    assert len(site) == 22
     profile = (ROOT / 'README.md').read_text()
     featured = profile.split('## Selected work\n', 1)[1].split('\n## ', 1)[0]
     cards = re.findall(r'<article class="feature">(.*?)</article>', home.read_text(), re.S)
     assert repositories(featured) == repos[:6]
     assert [repositories(card) for card in cards] == [[n] for n in repos[:6]]
-    assert repositories(profile) == repositories(home.read_text()) == repos
+    assert repositories(profile) == repos[:6] + repos[-3:] + repos[6:-3]
+    assert repositories(home.read_text()) == repos
     for md in ROOT.rglob('README.md'):
         if '.venv' in md.parts:
             continue
@@ -75,6 +77,20 @@ def check():
                 origin = md.parent
             target = origin / unquote(urlsplit(href).path)
             assert target.exists(), (md, href)
+    research = SITE / 'notes/market-research.html'
+    with (SITE / 'assets/hiring-sample.csv').open(encoding='utf-8') as sample:
+        roles = list(csv.DictReader(sample))
+    assert len(roles) == len({r['url'] for r in roles}) == 104
+    assert len({r['employer'] for r in roles}) == 29
+    assert {r['snapshot'] for r in roles} == {'2026-12-28'}
+    assert all(r['url'] in site[research].links for r in roles)
+    assert 'notes/market-research.html' in site[home].links
+    analysts = [r for r in roles if r['group'] == 'Analysts']
+    scientists = [r for r in roles if r['group'] == 'Data science and evaluation']
+    assert len(analysts) == 15 and len(scientists) == 74
+    assert [sum(int(r[key]) for r in analysts) for key in
+            ['SQL', 'Reporting', 'Quality controls', 'Experimentation', 'Evaluation methods']] == [9, 13, 7, 5, 0]
+    assert sum(int(r['Experimentation']) for r in scientists) == 61
     for slug, row in sources.items():
         file = f'dashboards/{slug}.html'
         case = f'cases/{slug}.html'
@@ -98,7 +114,7 @@ def check():
     peaks = json.loads((ROOT / 'portfolio/peaks.json').read_text())
     assert [max(seq) for seq in peaks.values()] == [51104, 44007, 47571, 43860]
     assert all(len(seq) == 92 for seq in peaks.values())
-    print('Verified 14 studies, 6 features, 14 dashboards and films, 3 articles, profiles, PDFs and all internal links.')
+    print('Verified 17 studies, 6 features, 17 dashboards and films, 4 articles, profiles, PDFs and all internal links.')
 
 
 if __name__ == '__main__':

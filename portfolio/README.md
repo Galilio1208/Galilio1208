@@ -12,7 +12,7 @@ python check_site.py
 git diff --exit-code -- docs
 ```
 
-Use a local HTTP server to check media playback and embedded dashboards. Review the narrow layout, the four summer peaks, discipline and tool filters, every case dashboard and the order scope selector in the ecommerce case. Confirm that the reset button restores all 14 projects.
+Use a local HTTP server to check media playback and embedded dashboards. Review the narrow layout, the four summer peaks, discipline and tool filters, every case dashboard and the order scope selector in the ecommerce case. Confirm that the reset button restores all 17 projects.
 
 ## Updating an analysis
 
@@ -20,6 +20,10 @@ Use a local HTTP server to check media playback and embedded dashboards. Review 
 2. Record the reviewed repository commit and SHA-256 digest in [the release manifest](../projects/sources.json). Compare the copied file byte for byte with that commit.
 3. Update the [case catalog](catalog.py), [walkthrough transcript](scenarios.json), video and poster. Refresh the corresponding profile chart and project thumbnail if the measures changed. The six featured projects follow the order of the manifest and profile. The remaining entries keep their original dashboard addresses.
 4. Regenerate pages, check the site and review the diff. The homepage peaks are daily maxima from the [California ISO analysis](https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics/blob/main/outputs/daily_decisions.csv), using one policy to avoid duplicated dates.
+
+## Sharing preview
+
+After changing the project count or the California demand series, run `python portfolio/preview.py` with Playwright and Chromium installed. Set `CHROMIUM_PATH` if using a system browser. Inspect the card and include the updated PNG with the site.
 
 ## Optional publishing settings
 
@@ -31,3 +35,9 @@ The public site runs without analytics, external fonts or BI sign-ins. Use **set
 Rebuild after editing the settings. Confirm the intended viewer can open the report and that no protected data is exposed. Analytics services and domain settings are managed separately from this repository.
 
 The self-hosted Newsreader, Manrope and IBM Plex Sans fonts are distributed with their respective SIL Open Font License files in docs/assets.
+
+## Hiring research
+
+The [dated role sample](../docs/assets/hiring-sample.csv) stores posting URLs, title, employer, date metadata and one flag per term group. The [collector](hiring.py) applies title filters, removes duplicate titles within an employer, then searches each retained description. It does not save the body text in the public snapshot.
+
+Run `python portfolio/hiring.py --output fresh-roles.csv` to collect a new sample from the same boards. Review flagged examples, posting availability, group totals and title matches before updating any claims. A later collection will differ as jobs change. The published note builds offline from the reviewed snapshot. Check every role filter and the role list against the CSV after a change.

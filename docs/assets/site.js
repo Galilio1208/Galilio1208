@@ -66,3 +66,20 @@ if(byId('scope')){
   }
   byId('scope').addEventListener('change',compare);compare();
 }
+if (byId('family')) {
+  const select = byId('family');
+  function filterRoles() {
+    const all = select.value === 'All roles';
+    document.querySelectorAll('.signals').forEach((section,i) => {
+      section.hidden = i !== select.selectedIndex;
+    });
+    let shown = 0;
+    document.querySelectorAll('.sample li').forEach(row => {
+      row.hidden = !all && row.dataset.group !== select.value;
+      if (!row.hidden) shown++;
+    });
+    byId('role-total').textContent = String(shown);
+  }
+  select.addEventListener('change', filterRoles);
+  filterRoles();
+}

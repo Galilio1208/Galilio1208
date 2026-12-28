@@ -168,3 +168,48 @@ checks = {
     'field-service': 'Limiting the Harbor shift to priority jobs changes the result. At 25% avoidance, the shortfall is about $894 per month. At 40%, the scenario earns $970 per month.',
     'advertising': 'When I split the saved views by creative format, the direction changed for carousel ads. At the displayed rates, Instagram can pay about 3.4% more per thousand carousel impressions and still match Facebook.',
 }
+
+case('experiments', 'experimentation-lab', 'Digital media', 'Data analysis',
+     'Python, SQL, SQLite, SciPy, A/B testing',
+     'Headline experiments and launch costs',
+     'Do the extra clicks pay for editing?',
+     'Across 2,055 held-out tests, longer headlines earned 6.30 more clicks per 10,000 impressions on average. The estimate is positive, but a £1,000 review budget is still at risk.',
+     'The Upworthy Research Archive contains randomized headline and image tests. The held-out comparison covers 14,930,459 impressions. Review costs and click values are assumptions.',
+     'Pair headlines by image > Cut the review cost > Test a higher cost > Plan a pilot',
+     'I paired the shortest and longest eligible headlines with the same image in each test. After checking traffic splits, I gave each test equal weight and clustered uncertainty by week.',
+     'The exploratory estimate was 6.70 extra clicks per 10,000. In the separate holdout, the 95% interval ran from 3.56 to 9.05. The five extra clicks needed to break even fall inside that range.',
+     'Hold the rollout at £1,000. At £500, run a controlled pilot and measure engaged reading alongside clicks. A headline that wins the click can still lose the reader.',
+     'The wording changed along with length. The comparison tests a choice between actual headlines. It cannot tell an editor what happens if they simply add words to a headline.',
+     'results/effects.csv')
+
+case('support-ai', 'support-ai-evaluation', 'Customer support', 'Data analysis',
+     'Python, SQL, SQLite, AI evaluation, BM25, TF-IDF, FastAPI',
+     'AI support quality and escalation',
+     'When should support hand off to a person?',
+     'The selected search method answered 32 of 78 held-out questions. It got 28 right but answered one request that required a human. I would keep a reviewer in the loop.',
+     'I paired 23 public Ask CFPB articles with 148 synthetic questions. I used 70 to choose the policy and reserved 78 for evaluation. The system retrieves source text without generating advice.',
+     'Label support requests > Compare retrievers > Remove the cutoff > Review failures',
+     'I compared BM25 and TF-IDF, two ways to rank documents by their words. I selected the method and score cutoff on the development questions, then evaluated the frozen policy in SQL.',
+     'Of 16 restricted requests, 14 reached the secure queue. One went to general review. The system answered the last one with an article about card terms when the customer wanted to change them.',
+     'Use the results to help an agent find a source. Keep replies under human review and add new examples of missed handoffs before considering automatic answers.',
+     'The questions are synthetic and the cost assumptions are illustrative. Live use would need independently labeled, privacy-reviewed cases and fresh testing on unseen requests.',
+     'output/comparison.csv')
+
+case('market-intelligence', 'saas-market-intelligence', 'Cloud software', 'Business analysis',
+     'SQL, Python, DuckDB, SEC XBRL, Market research',
+     'Cloud software competitor research',
+     'Whose customers should we interview first?',
+     'DigitalOcean grew revenue fastest at 39.87% year over year. With a 65% gross margin floor and a 20% operating cash flow margin floor, Cloudflare leads the eligible group at 39.23%.',
+     'I compared Cloudflare, Datadog and DigitalOcean using 252 financial observations from 18 SEC quarterly filings. The comparison covers calendar Q3 2026 and the same period a year earlier.',
+     'Match filing periods > Raise the margin floor > Relax the margin floor > Choose interviews',
+     'I used SQL window functions to match filings by economic period. To isolate Cloudflare’s third quarter, I subtracted $275.894 million of first-half operating cash flow from $491.259 million for nine months.',
+     'Cloudflare generated $215.365 million in operating cash flow for the quarter but recorded a $67.926 million operating loss. Requiring operating profitability switches the choice to Datadog.',
+     'Start with six buyer interviews about Cloudflare. Ask what triggered a purchase, which alternatives buyers considered and where they faced switching costs.',
+     'Product lines and infrastructure costs differ. The screen prioritizes a research question. It cannot measure market share, explain customer choices or determine a valuation.',
+     'outputs/benchmarks.csv')
+
+checks.update({
+    'experiments': 'At 10 million impressions and £0.20 per extra click, the point estimate implies £261 after a £1,000 review cost. The lower end implies a £287 loss. At £500, even the lower end covers the cost.',
+    'support-ai': 'At $3 per manual review, checking all 78 requests costs $234. Including retrieval, remaining reviews and assumed error costs brings the selected policy to $396.90. The reply to a restricted request alone adds $150.',
+    'market-intelligence': 'Ranking by gross profit growth instead puts Datadog first at 35.35%. DigitalOcean’s gross margin fell 9.48 percentage points. Revenue growth alone misses how much revenue remains after direct costs.',
+})
